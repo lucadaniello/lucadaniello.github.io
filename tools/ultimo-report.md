@@ -64,6 +64,9 @@ Fonte: `CV_LucaDAniello_EN_v4.tex` (nome invariato). Ultimo aggiornamento preced
 
 ## News create
 
+- **Aggiunta su richiesta di Luca (17/12, dopo il primo giro):** `nomophobia-demetra-award`, tipo `award`, datata 17 December 2026. Il post unisce il premio Demetra Research Support 2026 (ASA 2026, Teramo) e l'indagine parallela sugli studenti di cui Luca è responsabile scientifico. Immagini (caso 1, fornite da Luca): `locandina_nomofobia_A3_ampliata_anteprima.png`. Da questa ho ricavato `nomophobia-demetra-award-cover.png` (fascia del titolo, `cover-doc`) e `nomophobia-demetra-award-poster.png` (locandina intera ridotta a 1040 px, figura nel testo, QR leggibile). Il pulsante "Take the survey" porta all'URL del QR: https://k-synth.com/survey/index.php/481926?lang=it. In homepage la news "TALL" (6 Mar 2026) è uscita dal carousel per restare a 8.
+
+Al primo giro:
 Nessuna. Non ci sono nuove pubblicazioni Fascia A, premi nuovi, traguardi di carriera o nuovi pacchetti software. Le nuove voci sono un articolo non Fascia A, un articolo medico e un proceeding, che per regola non generano news.
 
 ## Da decidere
