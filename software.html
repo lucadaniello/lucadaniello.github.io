@@ -2,257 +2,186 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Software and tools: TALL and bibliometrix by Luca D'Aniello.">
-    <title>Software | Luca D'Aniello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Software · Luca D'Aniello</title>
+    <meta name="description" content="TALL, bibliometrix and themescopeR: open-source R packages for text analysis and science mapping.">
+    <script>(function(){try{var t=localStorage.getItem('ld-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
-<body class="inner-page">
-
-    <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">Luca D'Aniello</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="research.html" class="nav-link">Research</a></li>
-                <li><a href="software.html" class="nav-link active">Software</a></li>
-                <li><a href="teaching.html" class="nav-link">Teaching</a></li>
-                <li><a href="outreach.html" class="nav-link">Outreach</a></li>
-                <li><a href="blog.html" class="nav-link">Blog</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="page-header">
-        <div class="page-header-bg"></div>
-        <div class="container">
-            <span class="page-tag reveal-up">Open Source</span>
-            <h1 class="page-title reveal-up delay-1">Software &amp; Tools</h1>
+<body data-page="software" data-root="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html" aria-label="Luca D'Aniello, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="m-tile" width="40" height="40" rx="9"/><path class="m-txt" d="M5.735999999999997 27.4V12.639999999999999H8.892999999999997V27.4ZM7.211999999999996 27.4V24.980999999999998H15.985999999999997V27.4Z M19.142999999999994 27.4V24.939999999999998H22.873999999999995Q24.472999999999995 24.939999999999998 25.590249999999997 24.294249999999998Q26.707499999999996 23.6485 27.291749999999997 22.521Q27.875999999999998 21.3935 27.875999999999998 19.938Q27.875999999999998 18.503 27.301999999999996 17.4165Q26.727999999999994 16.33 25.610749999999996 15.714999999999998Q24.493499999999997 15.099999999999998 22.873999999999995 15.099999999999998H19.204499999999996V12.639999999999999H22.873999999999995Q25.354499999999994 12.639999999999999 27.199499999999993 13.531749999999999Q29.044499999999996 14.423499999999999 30.05925 16.073749999999997Q31.073999999999998 17.723999999999997 31.073999999999998 19.979Q31.073999999999998 22.233999999999998 30.048999999999996 23.90475Q29.023999999999994 25.575499999999998 27.189249999999994 26.48775Q25.354499999999994 27.4 22.894499999999994 27.4ZM17.215999999999994 27.4V12.639999999999999H20.372999999999998V27.4Z"/><circle class="m-dot" cx="33.4" cy="25.4" r="2.4"/></svg><span class="brand-name">Luca D’Aniello</span></a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="software.html" aria-current="page">Software</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="outreach.html">Outreach</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button class="tool" type="button" data-find aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+                <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+            </div>
         </div>
     </header>
 
-    <!-- TALL -->
-    <section class="section">
-        <div class="container">
-            <div class="software-feature reveal-up">
-                <div class="sf-header">
-                    <div class="sf-logo-wrap">
-                        <img src="loghi/tall.png" alt="TALL logo" class="sf-logo">
+    <main id="main">
+        <header class="page-head wrap">
+            <p class="kicker hero-fade">§ Software</p>
+            <h1 class="page-title" data-reveal>Open tools for <em>text</em> and <em>science</em></h1>
+            <p class="page-lede" data-reveal>Three R packages I develop or co-develop. All free, all open source, all usable without writing code thanks to their Shiny interfaces.</p>
+        </header>
+
+        <section class="pkg" id="tall">
+            <div class="wrap pkg-grid">
+                <aside class="pkg-side" data-reveal>
+                    <div class="pkg-logo pad"><img src="loghi/tall.png" alt="TALL logo" width="112" height="112"></div>
+                    <h2 class="pkg-name">TALL</h2>
+                    <p class="pkg-tag">Text Analysis for ALL</p>
+                    <dl class="spec">
+                        <div><dt>Type</dt><dd>R package · Shiny web app</dd></div>
+                        <div><dt>Installs</dt><dd><span data-count="6000" data-suffix="+">6,000+</span> from CRAN</dd></div>
+                        <div><dt>Licence</dt><dd>MIT</dd></div>
+                        <div><dt>With</dt><dd>M. Aria, M. Spano, C. Cuccurullo, C. Misuraca</dd></div>
+                    </dl>
+                    <div class="pkg-actions">
+                        <a class="btn btn-ink" href="https://www.tall-app.com" target="_blank" rel="noopener">tall-app.com <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="arrow-link" href="https://doi.org/10.1016/j.softx.2026.102590" target="_blank" rel="noopener"><span>Paper in SoftwareX (2026)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
-                    <div>
-                        <h2 class="sf-name">TALL</h2>
-                        <p class="sf-tagline">Text Analysis for ALL</p>
-                        <div class="software-pills">
-                            <span class="pill"><i class="fab fa-r-project"></i> R Package</span>
-                            <span class="pill"><i class="fas fa-laptop-code"></i> Shiny Web App</span>
-                            <span class="pill"><i class="fas fa-download"></i> 6,000+ CRAN installs</span>
-                            <span class="pill"><i class="fas fa-balance-scale"></i> MIT License</span>
-                        </div>
+                </aside>
+                <div class="prose">
+                    <p class="lead" data-reveal>TALL is an interactive R package and Shiny app for quantitative and qualitative text analysis, from topic modelling to social media mining, <span class="hl">without any coding</span>.</p>
+                    <p data-reveal>Released on CRAN in February 2025, it offers a graphical interface for exploring, modelling and visualising textual data with the most recent methods in the literature. It is designed for researchers, students and professionals who need rigorous text analysis without programming.</p>
+                    <div class="code" data-reveal><div class="code-top"><span>Install from CRAN</span><button class="copy" type="button" data-copy="#inst-tall2">Copy</button></div><code id="inst-tall2"><span class="fn">install.packages</span>(<span class="str">"tall"</span>)</code></div>
+                    <div class="features" data-reveal>
+                        <div><b>Text exploration</b><span>Frequencies, n-grams, word clouds and corpus statistics</span></div>
+                        <div><b>Topic modelling</b><span>LDA and STM with interactive tuning and visualisation</span></div>
+                        <div><b>Semantic networks</b><span>Co-occurrence networks and thematic clustering</span></div>
+                        <div><b>Social media mining</b><span>Import and analyse data from several platforms</span></div>
                     </div>
+                    <figure class="shot" data-reveal>
+                        <div class="shot-frame"><img src="assets/blog/tall-workflow.png" alt="The TALL workflow, from import to analysis" width="1250" height="714" loading="lazy"></div>
+                        <figcaption>The TALL workflow, from importing a corpus to the analyses.</figcaption>
+                    </figure>
                 </div>
-                <div class="sf-body">
-                    <p class="lead">TALL is an interactive R package and Shiny web application for accessible quantitative and qualitative text analysis, from topic modeling to social media mining, without requiring any coding skills.</p>
-                    <p>Co-authored with M. Aria, M. Spano, C. Cuccurullo, and C. Misuraca, TALL was officially released on CRAN in February 2025. It offers a user-friendly graphical interface for exploring, modeling, and visualizing textual data, incorporating the most recent methods proposed in the literature. With over 6,000 installations, it has attracted growing interest in the scientific community for accessible, robust, and transparent text analysis solutions.</p>
-                    <p>TALL supports a wide range of analytical tasks: frequency analysis, sentiment analysis, topic modeling (LDA, STM), thematic maps, network analysis of co-occurrences, and social media analytics. It is designed for researchers, students, and professionals who need to perform rigorous text analysis without programming expertise.</p>
+            </div>
+        </section>
 
-                    <div class="sf-features">
-                        <div class="sf-feature">
-                            <i class="fas fa-chart-bar"></i>
-                            <div>
-                                <strong>Text Exploration</strong>
-                                <p>Frequency analysis, word clouds, n-gram analysis, and corpus statistics</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-brain"></i>
-                            <div>
-                                <strong>Topic Modeling</strong>
-                                <p>LDA and STM topic models with interactive visualization and parameter tuning</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-project-diagram"></i>
-                            <div>
-                                <strong>Semantic Networks</strong>
-                                <p>Co-occurrence networks and thematic clustering of textual data</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fab fa-twitter"></i>
-                            <div>
-                                <strong>Social Media Mining</strong>
-                                <p>Import and analyse social media data from multiple platforms</p>
-                            </div>
-                        </div>
+        <section class="pkg" id="bibliometrix">
+            <div class="wrap pkg-grid">
+                <aside class="pkg-side" data-reveal>
+                    <div class="pkg-logo"><img src="loghi/bibliometrix.jpg" alt="bibliometrix logo" width="112" height="112"></div>
+                    <h2 class="pkg-name">bibliometrix</h2>
+                    <p class="pkg-tag">Science mapping in R</p>
+                    <dl class="spec">
+                        <div><dt>Type</dt><dd>R package · Biblioshiny app</dd></div>
+                        <div><dt>Installs</dt><dd>1,000,000+ from CRAN</dd></div>
+                        <div><dt>Role</dt><dd>Development team, since 2020</dd></div>
+                        <div><dt>Licence</dt><dd>Open source</dd></div>
+                    </dl>
+                    <div class="pkg-actions">
+                        <a class="btn btn-ink" href="https://www.bibliometrix.org" target="_blank" rel="noopener">bibliometrix.org <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="arrow-link" href="https://doi.org/10.1016/j.joi.2026.101837" target="_blank" rel="noopener"><span>Paper in J. of Informetrics (2026)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
+                </aside>
+                <div class="prose">
+                    <p class="lead" data-reveal>bibliometrix is a comprehensive open-source tool for quantitative research in scientometrics: performance analysis and science mapping, used by researchers in <span class="hl">more than 150 countries</span>.</p>
+                    <p data-reveal>Created by M. Aria and C. Cuccurullo and released on CRAN in 2016, it supports systematic literature reviews, co-citation and keyword co-occurrence analysis, historiography and thematic mapping. Since 2020 I contribute to its analytical features and to Biblioshiny, its interactive interface.</p>
+                    <div class="code" data-reveal><div class="code-top"><span>Install from CRAN</span><button class="copy" type="button" data-copy="#inst-bx">Copy</button></div><code id="inst-bx"><span class="fn">install.packages</span>(<span class="str">"bibliometrix"</span>)</code></div>
+                    <figure class="shot" data-reveal>
+                        <div class="shot-frame"><img src="assets/blog/biblioshiny-app.png" alt="The Biblioshiny interface" width="2078" height="1538" loading="lazy"></div>
+                        <figcaption>Biblioshiny, the no-code interface of bibliometrix.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-                    <div class="sf-actions">
-                        <a href="https://www.tall-app.com" target="_blank" rel="noopener" class="btn btn-primary">
-                            <i class="fas fa-globe"></i> Visit tall-app.com
-                        </a>
-                        <a href="https://doi.org/10.1016/j.softx.2026.102590" target="_blank" rel="noopener" class="btn btn-outline">
-                            <i class="fas fa-file-alt"></i> Read the paper (SoftwareX 2026)
-                        </a>
+        <section class="pkg" id="themescoper">
+            <div class="wrap pkg-grid">
+                <aside class="pkg-side" data-reveal>
+                    <div class="pkg-logo pad"><img src="loghi/themescoper.svg" alt="themescopeR logo" width="112" height="112"></div>
+                    <h2 class="pkg-name">themescopeR</h2>
+                    <p class="pkg-tag">Social representations, mapped</p>
+                    <dl class="spec">
+                        <div><dt>Type</dt><dd>R package · Shiny GUI</dd></div>
+                        <div><dt>Licence</dt><dd>MIT</dd></div>
+                        <div><dt>Method</dt><dd>ThemeScope (<em>J. of Information Science</em>)</dd></div>
+                    </dl>
+                    <div class="pkg-actions">
+                        <a class="btn btn-ink" href="https://cran.r-project.org/package=themescopeR" target="_blank" rel="noopener">View on CRAN <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="arrow-link" href="https://doi.org/10.1177/01655515261454276" target="_blank" rel="noopener"><span>Paper in J. of Information Science (2026)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="arrow-link" href="https://github.com/lucadaniello/themescopeR" target="_blank" rel="noopener"><span>Source on GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </aside>
+                <div class="prose">
+                    <p class="lead" data-reveal>themescopeR finds social representations in large text corpora: it builds sentence-level co-occurrence networks, detects thematic communities and places them on a <span class="hl">strategic diagram</span>.</p>
+                    <p data-reveal>Two indicators from Social Representation Theory position each theme: the Prototypical Salience Index, for anchoring, and the Concreteness Score, for objectification. The package implements the method of our paper in the <em>Journal of Information Science</em> and scales to hundreds of thousands of documents, such as online discussions.</p>
+                    <div class="code" data-reveal><div class="code-top"><span>Install from CRAN</span><button class="copy" type="button" data-copy="#inst-ts">Copy</button></div><code id="inst-ts"><span class="fn">install.packages</span>(<span class="str">"themescopeR"</span>)</code></div>
+                    <div class="features" data-reveal>
+                        <div><b>Any corpus</b><span>Import CSV, XLSX, TXT or ZIP files, with linguistic annotation</span></div>
+                        <div><b>Semantic networks</b><span>Sentence-level co-occurrence networks of words</span></div>
+                        <div><b>Thematic communities</b><span>Walktrap, Louvain or Leiden community detection</span></div>
+                        <div><b>Strategic diagram</b><span>Themes placed by PSI and CS, from the console or a Shiny GUI</span></div>
+                    </div>
+                    <div class="cite-box" data-reveal>
+                        <h4>Reference paper <button class="copy" type="button" data-copy="#cite-ts">Copy</button></h4>
+                        <p id="cite-ts">Misuraca, M., Spano, M., &amp; D'Aniello, L. (2026). ThemeScope: A quantitative thematic analysis for depicting social representations in digital arenas. <em>Journal of Information Science</em>. https://doi.org/10.1177/01655515261454276</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- bibliometrix -->
-    <section class="section section-alt">
-        <div class="container">
-            <div class="software-feature reveal-up">
-                <div class="sf-header">
-                    <div class="sf-logo-wrap">
-                        <img src="loghi/bibliometrix.jpg" alt="bibliometrix logo" class="sf-logo">
-                    </div>
-                    <div>
-                        <h2 class="sf-name">bibliometrix</h2>
-                        <p class="sf-tagline">Comprehensive Scientometric Analysis in R</p>
-                        <div class="software-pills">
-                            <span class="pill"><i class="fab fa-r-project"></i> R Package</span>
-                            <span class="pill"><i class="fas fa-globe"></i> Adopted worldwide</span>
-                            <span class="pill"><i class="fab fa-osi"></i> Open Source</span>
-                        </div>
-                    </div>
+    <footer class="colophon">
+        <div class="wrap">
+            <div class="colo-grid">
+                <div>
+                    <p class="colo-name">Luca D’Aniello</p>
+                    <p>Assistant Professor (RTD-A) in Statistics for the Social Sciences, Department of Economics and Statistics, University of Naples Federico II.</p>
+                    <a class="colo-mail" href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a>
                 </div>
-                <div class="sf-body">
-                    <p class="lead">bibliometrix is a comprehensive open-source R tool for quantitative research in scientometrics and bibliometrics, including performance analysis and science mapping. It is one of the most widely used tools for scientometric analysis globally.</p>
-                    <p>Originally developed by M. Aria &amp; C. Cuccurullo (2017), bibliometrix provides a framework for bibliometric data management and analysis. I am a member of the core development team since 2020, contributing to the expansion of its analytical capabilities and the development of biblioshiny, its interactive Shiny interface.</p>
-                    <p>bibliometrix and its Shiny counterpart, Biblioshiny, are used by researchers in more than 150 countries. They support systematic literature reviews, co-citation analysis, keyword co-occurrence analysis, historiographic analysis, thematic mapping, and science mapping at a global scale.</p>
-
-                    <div class="sf-features">
-                        <div class="sf-feature">
-                            <i class="fas fa-map"></i>
-                            <div>
-                                <strong>Science Mapping</strong>
-                                <p>Keyword co-occurrence, co-citation, and bibliographic coupling analysis</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <div>
-                                <strong>Performance Analysis</strong>
-                                <p>Productivity and impact indicators for authors, journals, institutions, and countries</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-book"></i>
-                            <div>
-                                <strong>Systematic Reviews</strong>
-                                <p>Support for PRISMA-compliant systematic literature reviews with automated tools</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-desktop"></i>
-                            <div>
-                                <strong>Biblioshiny Interface</strong>
-                                <p>Interactive no-code Shiny web app for visual bibliometric analysis</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sf-actions">
-                        <a href="https://www.bibliometrix.org" target="_blank" rel="noopener" class="btn btn-secondary">
-                            <i class="fas fa-globe"></i> Visit bibliometrix.org
-                        </a>
-                    </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="teaching.html">Teaching</a></li>
+                        <li><a href="outreach.html">Outreach</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Elsewhere</h4>
+                    <ul>
+                        <li><a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0000-0003-1019-9212" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://www.researchgate.net/profile/Luca-Daniello" target="_blank" rel="noopener">ResearchGate</a></li>
+                        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" target="_blank" rel="noopener">Scopus</a></li>
+                        <li><a href="https://github.com/lucadaniello" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- themescopeR -->
-    <section class="section">
-        <div class="container">
-            <div class="software-feature reveal-up">
-                <div class="sf-header">
-                    <div class="sf-logo-wrap themescope-logo">
-                        <img src="loghi/themescoper.svg" alt="themescopeR logo" class="sf-logo">
-                    </div>
-                    <div>
-                        <h2 class="sf-name">themescopeR</h2>
-                        <p class="sf-tagline">Social Representation Analysis via Semantic Network Mapping</p>
-                        <div class="software-pills">
-                            <span class="pill"><i class="fab fa-r-project"></i> R Package</span>
-                            <span class="pill"><i class="fas fa-laptop-code"></i> Shiny GUI</span>
-                            <span class="pill"><i class="fab fa-github"></i> Open Source</span>
-                            <span class="pill"><i class="fas fa-balance-scale"></i> MIT License</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="sf-body">
-                    <p class="lead">themescopeR detects and visualises social representations in large-scale digital text corpora by building sentence-level word co-occurrence networks, identifying thematic communities, and mapping them onto a strategic diagram grounded in Social Representation Theory.</p>
-                    <p>The package implements the <em>ThemeScope</em> method (Misuraca, Spano &amp; D'Aniello, <em>Journal of Information Science</em>), transforming raw documents into interpretable thematic structures through a transparent pipeline, from linguistic annotation and vocabulary building to co-occurrence analysis, community detection, and visualisation. It is designed for researchers who need a reproducible, quantitative way to explore how meaning circulates in online discourse.</p>
-                    <p>Two indicators drawn from Social Representation Theory position each theme on the strategic diagram: the <strong>Prototypical Salience Index (PSI)</strong>, capturing structural centrality and frequency (anchoring), and the <strong>Concreteness Score (CS)</strong>, quantifying the use of concrete, imageable vocabulary (objectification).</p>
-
-                    <div class="sf-features">
-                        <div class="sf-feature">
-                            <i class="fas fa-project-diagram"></i>
-                            <div>
-                                <strong>Co-occurrence Networks</strong>
-                                <p>Sentence-level term associations built into thresholded semantic networks</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-object-group"></i>
-                            <div>
-                                <strong>Community Detection</strong>
-                                <p>Thematic communities via walktrap, Louvain, or Leiden algorithms</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-compass"></i>
-                            <div>
-                                <strong>SRT Indicators</strong>
-                                <p>Prototypical Salience Index (PSI) and Concreteness Score (CS) on a strategic diagram</p>
-                            </div>
-                        </div>
-                        <div class="sf-feature">
-                            <i class="fas fa-laptop-code"></i>
-                            <div>
-                                <strong>Console &amp; Shiny GUI</strong>
-                                <p>End-to-end analysis from the R console or an optional no-code Shiny interface</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sf-actions">
-                        <a href="https://cran.r-project.org/package=themescopeR" target="_blank" rel="noopener" class="btn btn-primary">
-                            <i class="fab fa-r-project"></i> View on CRAN
-                        </a>
-                        <a href="https://github.com/lucadaniello/themescopeR" target="_blank" rel="noopener" class="btn btn-outline">
-                            <i class="fab fa-github"></i> View on GitHub
-                        </a>
-                        <a href="https://journals.sagepub.com/doi/abs/10.1177/01655515261454276" target="_blank" rel="noopener" class="btn btn-outline">
-                            <i class="fas fa-file-alt"></i> Read the paper (J. of Information Science)
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <p class="footer-name">Luca D'Aniello</p>
-                <p class="footer-sub">Assistant Professor (RTD-A) · University of Naples Federico II<br>
-                <a href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a></p>
-                <p class="footer-copy">&copy; <span class="year"></span> Luca D'Aniello</p>
+            <div class="colo-base">
+                <span>© <span data-this-year>2026</span> Luca D’Aniello · Last updated December 2026</span>
+                <span>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

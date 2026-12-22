@@ -2,248 +2,154 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Luca D'Aniello, Assistant Professor (RTD-A) in Statistics for Social Sciences at the University of Naples Federico II. Expert in bibliometrics, scientometrics, and text mining.">
-    <title>Luca D'Aniello | Assistant Professor in Statistics for Social Sciences</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Luca D'Aniello · Statistics for the Social Sciences</title>
+    <meta name="description" content="Luca D'Aniello, Assistant Professor in Statistics for the Social Sciences at the University of Naples Federico II: bibliometrics, science mapping, text mining and open-source R tools.">
+    <script>(function(){try{var t=localStorage.getItem('ld-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
-<body>
-
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">Luca D'Aniello</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="research.html" class="nav-link">Research</a></li>
-                <li><a href="software.html" class="nav-link">Software</a></li>
-                <li><a href="teaching.html" class="nav-link">Teaching</a></li>
-                <li><a href="outreach.html" class="nav-link">Outreach</a></li>
-                <li><a href="blog.html" class="nav-link">Blog</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-bg-pattern"></div>
-        <div class="hero-container">
-
-            <div class="hero-content">
-                <h1 class="hero-name reveal-up delay-1">
-                    Luca<br>
-                    <span class="name-accent">D'Aniello</span>
-                </h1>
-                <p class="hero-role reveal-up delay-2">Assistant Professor (RTD-A) · Statistics for Social Sciences (STAT-03/B)</p>
-                <p class="hero-institution reveal-up delay-2">
-                    <i class="fas fa-university"></i>
-                    <a href="https://www.dises.unina.it/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Department of Economics and Statistics (DiSES)<br>
-                    University of Naples Federico II</a>
-                </p>
-
-                <div class="hero-actions reveal-up delay-3">
-                    <a href="#about" class="btn btn-light">
-                        <i class="fas fa-user"></i> About Me
-                    </a>
-                    <a href="research.html" class="btn btn-outline-light">
-                        <i class="fas fa-flask"></i> Research Interests
-                    </a>
-                </div>
-
-                <div class="hero-social reveal-up delay-4">
-                    <a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=it&oi=ao" class="hero-social-link" target="_blank" rel="noopener" title="Google Scholar">
-                        <i class="fas fa-graduation-cap"></i>
-                    </a>
-                    <a href="https://orcid.org/my-orcid?orcid=0000-0003-1019-9212" class="hero-social-link" target="_blank" rel="noopener" title="ORCID">
-                        <i class="fab fa-orcid"></i>
-                    </a>
-                    <a href="https://www.researchgate.net/profile/Luca-Daniello" class="hero-social-link" target="_blank" rel="noopener" title="ResearchGate">
-                        <i class="fab fa-researchgate"></i>
-                    </a>
-                    <a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" class="hero-social-link" target="_blank" rel="noopener" title="Scopus">
-                        <i class="fas fa-database"></i>
-                    </a>
-                    <a href="https://github.com/lucadaniello" class="hero-social-link" target="_blank" rel="noopener" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" class="hero-social-link" target="_blank" rel="noopener" title="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-photo reveal-right delay-2">
-                <div class="photo-wrapper">
-                    <img src="assets/photo.jpg" alt="Luca D'Aniello">
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Latest News -->
-        <div class="latest-news reveal-up">
-            <div class="latest-news-head">
-                <span class="latest-news-label"><i class="fas fa-bullhorn"></i> Latest News</span>
-                <a href="blog.html" class="latest-news-all">View all <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="news-viewport">
-                <div class="news-track" id="newsTrack">
-
-                    <a href="blog/nomophobia-demetra-award/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-award">Award</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 17 Dec 2026</span>
-                            </div>
-                            <span class="news-title">Nomophobia: an award and a survey</span>
-                            <span class="news-excerpt">Demetra Research Support 2026 award at ASA 2026, and a parallel survey on nomophobia among students in Italy.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/thematic-evolution/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-paper">Paper</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 14 Sep 2026</span>
-                            </div>
-                            <span class="news-title">Rethinking thematic evolution in science mapping</span>
-                            <span class="news-excerpt">An integrated framework for longitudinal science mapping, published open access in the Journal of Informetrics.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/energy-transition/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-paper">Paper</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 5 Sep 2026</span>
-                            </div>
-                            <span class="news-title">Energy transition as the core of climate discourse</span>
-                            <span class="news-excerpt">Mapping social representations of climate change on Reddit with ThemeScope, in Energy Research &amp; Social Science.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/reference-matching/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-paper">Paper</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 8 Aug 2026</span>
-                            </div>
-                            <span class="news-title">A multi-phase reference matching algorithm</span>
-                            <span class="news-excerpt">An unsupervised, ISO 4-aware pipeline that consolidates cited-reference variants, published in Scientometrics and already in bibliometrix.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/themescope/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-paper">Paper</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 17 Jul 2026</span>
-                            </div>
-                            <span class="news-title">ThemeScope: mapping social representations in digital arenas</span>
-                            <span class="news-excerpt">A new quantitative thematic-analysis method, and the themescopeR package, published in Journal of Information Science.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/jadt-2026-award/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-award">Award</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 10 Jul 2026</span>
-                            </div>
-                            <span class="news-title">VADISTAT – Per Simona Balbi Young Award at JADT 2026</span>
-                            <span class="news-excerpt">Honoured with the Young Award at JADT 2026 in Palermo for our work on social representations of climate change.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/asn-associate-professor/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-milestone">Milestone</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 12 Jun 2026</span>
-                            </div>
-                            <span class="news-title">National Scientific Qualification as Associate Professor</span>
-                            <span class="news-excerpt">Achieved the Italian ASN as Associate Professor in field 13/D3 — Demography and Social Statistics.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                    <a href="blog/biblioshiny-saas/" class="news-card">
-                        <div class="news-body">
-                            <div class="news-meta">
-                                <span class="news-tag tag-paper">Paper</span>
-                                <span class="news-date"><i class="far fa-calendar"></i> 1 Jun 2026</span>
-                            </div>
-                            <span class="news-title">Biblioshiny &amp; the SAAS Workflow</span>
-                            <span class="news-excerpt">A framework for transparent and reproducible science mapping, demonstrated by replicating a study, in Journal of Informetrics.</span>
-                            <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-
-                </div>
+<body data-page="home" data-root="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html" aria-label="Luca D'Aniello, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="m-tile" width="40" height="40" rx="9"/><path class="m-txt" d="M5.735999999999997 27.4V12.639999999999999H8.892999999999997V27.4ZM7.211999999999996 27.4V24.980999999999998H15.985999999999997V27.4Z M19.142999999999994 27.4V24.939999999999998H22.873999999999995Q24.472999999999995 24.939999999999998 25.590249999999997 24.294249999999998Q26.707499999999996 23.6485 27.291749999999997 22.521Q27.875999999999998 21.3935 27.875999999999998 19.938Q27.875999999999998 18.503 27.301999999999996 17.4165Q26.727999999999994 16.33 25.610749999999996 15.714999999999998Q24.493499999999997 15.099999999999998 22.873999999999995 15.099999999999998H19.204499999999996V12.639999999999999H22.873999999999995Q25.354499999999994 12.639999999999999 27.199499999999993 13.531749999999999Q29.044499999999996 14.423499999999999 30.05925 16.073749999999997Q31.073999999999998 17.723999999999997 31.073999999999998 19.979Q31.073999999999998 22.233999999999998 30.048999999999996 23.90475Q29.023999999999994 25.575499999999998 27.189249999999994 26.48775Q25.354499999999994 27.4 22.894499999999994 27.4ZM17.215999999999994 27.4V12.639999999999999H20.372999999999998V27.4Z"/><circle class="m-dot" cx="33.4" cy="25.4" r="2.4"/></svg><span class="brand-name">Luca D’Aniello</span></a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="software.html">Software</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="outreach.html">Outreach</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button class="tool" type="button" data-find aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+                <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
             </div>
         </div>
+    </header>
 
-        <a href="#about" class="scroll-hint" aria-label="Biosketch">
-            <span>Biosketch</span>
-            <i class="fas fa-chevron-down"></i>
-        </a>
-    </section>
+    <main id="main">
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="bio-main reveal-up" style="max-width:820px;">
-                <p class="lead">I am an Assistant Professor (RTD-A, S.S.D. STAT-03/B) in Statistics for Social Sciences at the <a href="https://www.dises.unina.it/" target="_blank" rel="noopener">Department of Economics and Statistics (DiSES)</a>, University of Naples Federico II, and I hold the National Scientific Qualification (ASN) as Associate Professor in field 13/D3 – Demography and Social Statistics (valid until June 2038).</p>
-                <p>My scientific activity sits at the intersection of advanced statistical methods, text mining, and data science, with applications spanning the mapping of scientific knowledge, the development of decision-support tools in academic, healthcare, and economic policy contexts.</p>
-                <p>I obtained my PhD in Social and Statistical Sciences (Dept. of Social Sciences, University of Naples Federico II) in 2025, with a thesis titled <em>"From Scientific Knowledge Synthesis to Cutting-Edge Discovery: The Innovative Potential of Automatic Text Summarization in Scientific Literature"</em> (Supervisor: Prof. Rosanna Cataldo).</p>
-                <p>I am a member of the academic spin-off <a href="https://www.k-synth.unina.it" target="_blank" rel="noopener">K-Synth</a> and co-author of the software <a href="https://www.tall-app.com" target="_blank" rel="noopener">TALL – Text Analysis for ALL</a>, an R package and Shiny application officially released on CRAN with over 6,000 installations, and of <a href="software.html">themescopeR</a>, an open-source R package for mapping social representations, also released on CRAN. I also contribute to the development of <a href="https://www.bibliometrix.org" target="_blank" rel="noopener">bibliometrix</a>, one of the leading tools for scientometric analysis globally.</p>
-                <p>I have authored several scientific publications, including papers in Fascia A international journals, and presented at national and international conferences. I am also active in the scientific community as Associate Editor and reviewer for leading indexed journals.</p>
+        <section class="hero" aria-label="Introduction">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <a class="latest hero-fade" href="blog/nomophobia-demetra-award/"><span class="latest-k">Latest</span><span class="latest-t">Nomophobia: an award and a survey</span><span class="latest-d">17 Dec 2026</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <h1 class="hero-name"><span class="line"><span>Luca</span></span><span class="line"><span>D’Aniello</span></span></h1>
+                    <p class="hero-lede hero-fade d1">I map how knowledge grows and how people talk about it, with statistics, text mining and <span class="hl">open-source tools</span>.</p>
+                    <p class="hero-role hero-fade d2">Assistant Professor (RTD-A) · STAT-03/B<br><a class="link" href="https://www.dises.unina.it/" target="_blank" rel="noopener">Department of Economics and Statistics</a>, University of Naples Federico II</p>
+                    <div class="hero-actions hero-fade d3">
+                        <a class="btn btn-ink" href="#abstract">Read the biosketch <svg class="arr-d" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="btn btn-line" href="contact.html">Get in touch <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                </div>
+                <figure class="tmap" id="tmap">
+                    <div class="tm-head">
+                        <figcaption class="tm-title">A thematic map of my research</figcaption>
+                        <div class="tm-seg" role="group" aria-label="Period">
+                            <button type="button" data-period="2021–23" aria-pressed="false">2021–23</button>
+                            <button type="button" data-period="2024–26" aria-pressed="true">2024–26</button>
+                            <button type="button" data-period="All years" aria-pressed="false">All years</button>
+                        </div>
+                    </div>
+                    <div class="tm-plot">
+                        <svg viewBox="0 0 600 440" role="img" aria-describedby="tm-desc"></svg>
+                        <div class="tm-tip" aria-hidden="true"></div>
+                    </div>
+                    <p class="tm-note">The topics of my 59 publications, from their titles. Bubble size is the number of works; click a topic to see its papers.</p>
+                    <dl class="tm-key">
+                        <div><dt>Niche</dt><dd>specialised, on the margins</dd></div>
+                        <div><dt>Motor</dt><dd>central and well developed</dd></div>
+                        <div><dt>Emerging or declining</dt><dd>marginal, still thin</dd></div>
+                        <div><dt>Basic</dt><dd>central, cutting across my work</dd></div>
+                    </dl>
+                    <p class="visually-hidden" id="tm-desc">Thematic map, 2024–26. Niche themes: Science mapping (8), Academic health centres (3), Oral medicine (11). Basic themes: Bibliometrics (9), Text mining & NLP (11), Research evaluation (8). Motor themes: Social representations (5), Open-source tools (6). Emerging or declining themes: Knowledge synthesis (6), AI & machine learning (4).</p>
+                    <script type="application/json" id="tmap-data">{"periods": {"2021–23": {"from": 2021, "to": 2023, "works": 23, "mc": 48.33, "md": 34.52, "themes": [{"theme": "Science mapping", "slug": "science-mapping", "n": 3, "c": 38.75, "d": 50.0, "q": "Niche", "kw": ["evolution", "mapping", "longitudinal"]}, {"theme": "Bibliometrics", "slug": "bibliometrics", "n": 3, "c": 48.33, "d": 0.0, "q": "Basic", "kw": ["scientific productivity", "literature review", "scientific production"]}, {"theme": "Text mining & NLP", "slug": "text-mining-nlp", "n": 2, "c": 55.0, "d": 0.0, "q": "Basic", "kw": ["thematic analysis", "text analysis"]}, {"theme": "Academic health centres", "slug": "academic-health-centres", "n": 6, "c": 84.17, "d": 34.52, "q": "Motor", "kw": ["academic health", "health", "health science centres"]}, {"theme": "Research evaluation", "slug": "research-evaluation", "n": 3, "c": 54.92, "d": 16.67, "q": "Basic", "kw": ["impact", "quality", "indicators"]}, {"theme": "Tourism & sustainability", "slug": "tourism-sustainability", "n": 3, "c": 0.0, "d": 50.0, "q": "Niche", "kw": ["tourism", "sustainability", "conservation"]}, {"theme": "Oral medicine", "slug": "oral-medicine", "n": 11, "c": 28.67, "d": 66.25, "q": "Niche", "kw": ["burning mouth", "patients", "case-control"]}]}, "2024–26": {"from": 2024, "to": 2026, "works": 36, "mc": 65.875, "md": 41.03, "themes": [{"theme": "Science mapping", "slug": "science-mapping", "n": 8, "c": 47.58, "d": 48.73, "q": "Niche", "kw": ["mapping", "science mapping", "longitudinal"]}, {"theme": "Bibliometrics", "slug": "bibliometrics", "n": 9, "c": 118.83, "d": 10.71, "q": "Basic", "kw": ["bibliometrics", "scientific literature", "reference matching"]}, {"theme": "Text mining & NLP", "slug": "text-mining-nlp", "n": 11, "c": 174.17, "d": 25.76, "q": "Basic", "kw": ["text analysis", "computational", "frames"]}, {"theme": "Social representations", "slug": "social-representations", "n": 5, "c": 71.33, "d": 119.44, "q": "Motor", "kw": ["social representations", "discourse", "climate"]}, {"theme": "Academic health centres", "slug": "academic-health-centres", "n": 3, "c": 60.42, "d": 50.0, "q": "Niche", "kw": ["health", "academic health", "health science centres"]}, {"theme": "Research evaluation", "slug": "research-evaluation", "n": 8, "c": 172.44, "d": 33.33, "q": "Basic", "kw": ["evaluation", "impact", "dashboard"]}, {"theme": "Knowledge synthesis", "slug": "knowledge-synthesis", "n": 6, "c": 32.92, "d": 21.88, "q": "Emerging or declining", "kw": ["knowledge", "summarization", "conoscenza"]}, {"theme": "Open-source tools", "slug": "open-source-tools", "n": 6, "c": 97.83, "d": 50.0, "q": "Motor", "kw": ["Shiny", "TALL", "app"]}, {"theme": "AI & machine learning", "slug": "ai-machine-learning", "n": 4, "c": 53.33, "d": 0.0, "q": "Emerging or declining", "kw": ["AI", "artificial intelligence", "PLS-SEM"]}, {"theme": "Oral medicine", "slug": "oral-medicine", "n": 11, "c": 26.19, "d": 61.34, "q": "Niche", "kw": ["burning mouth", "cross-sectional", "pain"]}]}, "All years": {"from": 2021, "to": 2026, "works": 59, "mc": 83.89, "md": 32.0, "themes": [{"theme": "Science mapping", "slug": "science-mapping", "n": 11, "c": 70.56, "d": 35.42, "q": "Niche", "kw": ["mapping", "evolution", "longitudinal"]}, {"theme": "Bibliometrics", "slug": "bibliometrics", "n": 12, "c": 130.03, "d": 8.33, "q": "Basic", "kw": ["bibliometrics", "scientific literature", "scientific production"]}, {"theme": "Text mining & NLP", "slug": "text-mining-nlp", "n": 13, "c": 178.33, "d": 25.0, "q": "Basic", "kw": ["text analysis", "computational", "thematic analysis"]}, {"theme": "Social representations", "slug": "social-representations", "n": 6, "c": 83.89, "d": 104.01, "q": "Motor", "kw": ["social representations", "discourse", "climate"]}, {"theme": "Academic health centres", "slug": "academic-health-centres", "n": 9, "c": 88.13, "d": 32.0, "q": "Motor", "kw": ["academic health", "health", "health science centres"]}, {"theme": "Research evaluation", "slug": "research-evaluation", "n": 11, "c": 150.56, "d": 27.5, "q": "Basic", "kw": ["impact", "evaluation", "quality"]}, {"theme": "Knowledge synthesis", "slug": "knowledge-synthesis", "n": 7, "c": 25.36, "d": 21.88, "q": "Emerging or declining", "kw": ["knowledge", "summarization", "extraction"]}, {"theme": "Open-source tools", "slug": "open-source-tools", "n": 7, "c": 96.0, "d": 50.0, "q": "Motor", "kw": ["Shiny", "TALL", "app"]}, {"theme": "AI & machine learning", "slug": "ai-machine-learning", "n": 5, "c": 58.33, "d": 0.0, "q": "Emerging or declining", "kw": ["AI", "artificial intelligence", "PLS-SEM"]}, {"theme": "Tourism & sustainability", "slug": "tourism-sustainability", "n": 3, "c": 0.0, "d": 50.0, "q": "Niche", "kw": ["tourism", "sustainability", "conservation"]}, {"theme": "Oral medicine", "slug": "oral-medicine", "n": 22, "c": 24.53, "d": 49.03, "q": "Niche", "kw": ["burning mouth", "patients", "pain"]}]}}, "order": ["2021–23", "2024–26", "All years"], "total": 59}</script>
+                </figure>
+            </div>
+            <div class="wrap">
+                <div class="floor" aria-hidden="true"></div>
+                <ul class="hero-stats hero-fade d4" aria-label="At a glance">
+                    <li><a class="stat" href="publications.html"><span class="stat-n" data-count="57">57</span><span class="stat-l">Publications <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                    <li><a class="stat" href="research.html#netfig"><span class="stat-n" data-count="80" data-suffix="+">80+</span><span class="stat-l">Co-authors <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                    <li><a class="stat" href="outreach.html#talks"><span class="stat-n" data-count="25" data-suffix="+">25+</span><span class="stat-l">Conference talks <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                    <li><a class="stat" href="software.html"><span class="stat-n" data-count="3">3</span><span class="stat-l">Open-source R packages <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+                </ul>
+            </div>
+        </section>
 
-                <div class="sidebar-block" style="margin-top:32px;">
-                    <h3 class="sidebar-title"><i class="fas fa-crosshairs"></i> Research Interests</h3>
-                    <div class="tags-cloud">
-                        <span class="tag">Bibliometrics</span>
-                        <span class="tag">Scientometrics</span>
-                        <span class="tag">Text Mining</span>
-                        <span class="tag">Science Mapping</span>
-                        <span class="tag">Data Science</span>
-                        <span class="tag">Research Evaluation</span>
-                        <span class="tag">Knowledge Synthesis</span>
-                        <span class="tag">NLP</span>
-                        <span class="tag">Statistical Methods</span>
-                        <span class="tag">Academic Health Centers</span>
-                        <span class="tag">Social Statistics</span>
+        <section class="sec" id="abstract">
+            <div class="wrap sec-grid">
+                <div class="rail"><span class="rail-label">Abstract</span></div>
+                <div class="abstract">
+                    <figure class="portrait" data-reveal>
+                        <div class="portrait-frame"><img src="assets/luca-portrait.jpg" alt="Portrait of Luca D'Aniello, smiling, arms crossed, in front of an ivy wall" width="680" height="842"></div>
+                    </figure>
+                    <div class="prose">
+                        <h2 class="sec-title" data-reveal>A short <em>biosketch</em></h2>
+                        <p class="lead" data-reveal>I am an Assistant Professor in Statistics for the Social Sciences at the <a href="https://www.dises.unina.it/" target="_blank" rel="noopener">Department of Economics and Statistics</a> of the University of Naples Federico II, and I hold the National Scientific Qualification as <span class="hl">Associate Professor</span>.</p>
+                        <p data-reveal>My work sits where advanced statistical methods, text mining and data science meet: mapping scientific knowledge, and building decision-support tools for universities, healthcare and economic policy.</p>
+                        <p data-reveal>I received my PhD in Social and Statistical Sciences from Federico II in 2025, with a thesis on automatic text summarization of the scientific literature.</p>
+                        <p data-reveal>I co-author <a href="https://www.tall-app.com" target="_blank" rel="noopener">TALL</a>, an R package and Shiny app for text analysis with more than 6,000 installations, and <a href="software.html#themescoper">themescopeR</a>; I contribute to <a href="https://www.bibliometrix.org" target="_blank" rel="noopener">bibliometrix</a> and I am a member of the academic spin-off <a href="https://www.k-synth.unina.it" target="_blank" rel="noopener">K-Synth</a>. I also serve as Associate Editor for statistics of the <em>Journal of Oral Pathology &amp; Medicine</em>.</p>
+                        <dl class="facts" data-reveal>
+                            <div><dt>Position</dt><dd>Assistant Professor (RTD-A), STAT-03/B, DiSES</dd></div>
+                            <div><dt>Qualification</dt><dd>ASN Associate Professor, 13/D3</dd></div>
+                            <div><dt>PhD</dt><dd>Social and Statistical Sciences, Federico II, 2025</dd></div>
+                        </dl>
+                        <p class="keywords" data-reveal><span class="kw-label">Keywords</span>Bibliometrics; Scientometrics; Text mining; Science mapping; Data science; Research evaluation; Knowledge synthesis; NLP; Statistical methods; Academic health centres; Social statistics.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <p class="footer-name">Luca D'Aniello</p>
-                <p class="footer-sub">Assistant Professor (RTD-A) · University of Naples Federico II<br>
-                <a href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a></p>
-                <p class="footer-copy">&copy; <span class="year"></span> Luca D'Aniello</p>
+    </main>
+
+    <footer class="colophon">
+        <div class="wrap">
+            <div class="colo-grid">
+                <div>
+                    <p class="colo-name">Luca D’Aniello</p>
+                    <p>Assistant Professor (RTD-A) in Statistics for the Social Sciences, Department of Economics and Statistics, University of Naples Federico II.</p>
+                    <a class="colo-mail" href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="teaching.html">Teaching</a></li>
+                        <li><a href="outreach.html">Outreach</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Elsewhere</h4>
+                    <ul>
+                        <li><a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0000-0003-1019-9212" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://www.researchgate.net/profile/Luca-Daniello" target="_blank" rel="noopener">ResearchGate</a></li>
+                        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" target="_blank" rel="noopener">Scopus</a></li>
+                        <li><a href="https://github.com/lucadaniello" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="colo-base">
+                <span>© <span data-this-year>2026</span> Luca D’Aniello · Last updated December 2026</span>
+                <span>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
-    <script src="js/network.js"></script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

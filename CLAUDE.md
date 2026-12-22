@@ -3,6 +3,8 @@
 Sito accademico personale, statico (HTML/CSS/JS puro, nessuna build), pubblicato con GitHub Pages su <https://lucadaniello.github.io>.
 Una volta al mese un'attività programmata di Claude legge il CV LaTeX di Luca e aggiorna il sito in autonomia. Questo file contiene tutto quello che serve per farlo.
 
+Il sito attuale è online dal 21 dicembre 2026 (carta calda, inchiostro, giallo di Napoli; font Fraunces, Instrument Sans, IBM Plex Mono). Il sito precedente non è più nel repository: resta nella storia git (ultimo commit del vecchio sito: `e61fec9`) e in una copia che Luca conserva fuori dal repo. Non va ripristinato né aggiornato.
+
 ## 1. Dove gira il task e come si lavora
 
 Il task gira in una sessione collegata al Mac di Luca tramite l'app desktop di Claude, che deve essere aperta e online. I file stanno **sul Mac**: lavora lì con la shell del Mac (`device_bash`), dove le cartelle collegate sono montate in `$HOME/mnt/<nome cartella>`.
@@ -40,11 +42,12 @@ Il task è programmato **ogni settimana**, così se il Mac è spento il lunedì,
 - **Non creare sezioni nuove.** Se il CV contiene un tipo di informazione che sul sito non ha una sezione e che non è tra le esclusioni (sezione 6), proponila nel report.
 - **Nessun duplicato.** Prima di aggiungere qualcosa, controlla che non ci sia già: le pubblicazioni per DOI (o titolo), i convegni per sigla, anno **e** nome (esistono due "ASA 2021" diversi), i corsi per titolo.
 - **Se un'informazione è ambigua**, non indovinare: lascia il sito com'è e mettila in "Da decidere" nel report.
+- **Numeri e dati calcolati non si scrivono a mano:** li ricalcola `tools/site/refresh.py` (sezione 14).
 
 ## 4. Input
 
 - **CV:** `$HOME/mnt/CV_LaTeX/CV_LucaDAniello_EN_v4.tex`. È il sorgente LaTeX del CV in inglese, sempre aggiornato, ed è l'unica fonte da leggere.
-  - `CV_LucaDAniello_IT_v4.tex` (stessa cartella) serve **solo** per i titoli italiani dei corsi (`.teaching-card-it`).
+  - `CV_LucaDAniello_IT_v4.tex` (stessa cartella) serve **solo** per i titoli italiani dei corsi (`.it` in Teaching).
   - Ignora i PDF, i `.log`, i file `cvstyle*.sty`, le cartelle `Archive/` e `img/`.
   - Se il nome del file cambia (es. `_v5.tex`), usa il `.tex` inglese più recente in quella cartella e segnalalo nel report.
 - **PDF delle pubblicazioni:** `$HOME/mnt/06. Pubblicazioni/`.
@@ -52,11 +55,11 @@ Il task è programmato **ogni settimana**, così se il Mac è spento il lunedì,
   - I preprint stanno in cartelle `ARXIV - …`, i proceedings in `CONVEGNO …` o `<SIGLA CONVEGNO> - Proceedings`.
   - Se in una cartella ci sono più file, usa la versione pubblicata dall'editore (es. `1-s2.0-…-main.pdf` per Elsevier, oppure il file col titolo dell'articolo). Controlla sulla prima pagina che il titolo corrisponda.
   - Non usare `Importanti da leggere/` (lavori di altri autori), `Papers pubblicati/`, `Pubblicazioni.xlsx`, `Editorial Plan 2023.docx`.
-- **Google Scholar** (fonte di H-index e citazioni): <https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en>. Vedi "H-index e citazioni" per come leggerlo.
+- **Google Scholar** (fonte di h-index e citazioni): <https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en>. Vedi "h-index e citazioni" per come leggerlo.
 
 ## 5. Leggere il CV
 
-Il file `.tex` è testo: leggilo direttamente (`cat`, `grep`, `sed -n`), senza compilarlo né convertirlo. Lo script `tools/cv_extract.py` serviva per il vecchio `.docx` e non va più usato. Com'è fatto il file:
+Il file `.tex` è testo: leggilo direttamente (`cat`, `grep`, `sed -n`), senza compilarlo né convertirlo. Com'è fatto il file:
 
 - **Intestazione** (prima di `\cvsection{Profile}`): ruolo, indirizzo, telefono, codice fiscale, email e profili. Da qui prendi solo ruolo e link ai profili; il resto è privato.
 - **Raggruppamenti e sezioni:** `\cvpart{…}` (macro-blocchi: Academic Professional Experience, Research, Teaching), `\cvsection{…}` e `\cvsubsection{…}`.
@@ -72,111 +75,141 @@ Il file `.tex` è testo: leggilo direttamente (`cat`, `grep`, `sed -n`), senza c
 - Le righe che iniziano con `%` sono commenti: ignorale.
 - Il blocco "Research" con `\metric{…}` riporta valori **Scopus**: non usarli sul sito.
 
-## 6. Mappa del sito: dove va ogni sezione del CV
+## 6. Le pagine e dove va ogni sezione del CV
+
+| Pagina | Contenuto |
+|---|---|
+| `index.html` | hero (nome, riga "Latest", ruolo, mappa tematica delle pubblicazioni), quattro cifre, biosketch (`#abstract`) |
+| `research.html` | aree di ricerca, rete dei coautori (`#network`), progetti (`#projects`) |
+| `publications.html` | h-index e citazioni, lista completa delle pubblicazioni |
+| `software.html` | una sezione per pacchetto R (TALL, bibliometrix, themescopeR) |
+| `teaching.html` | corsi universitari (`#courses`), corsi di dottorato, scuole e seminari (`#seminars`) |
+| `outreach.html` | convegni con mappa e grafico (`#talks`), organizzazione e ruoli editoriali (`#roles`), gruppi (`#groups`) |
+| `blog.html` | "On my desk" (`#now`) e lista dei post (`#posts`) |
+| `blog/<slug>/index.html` | un articolo per post |
+| `contact.html` | email, ufficio, profili, siti dei progetti |
 
 | Sezione del CV | Dove va sul sito |
 |---|---|
-| Intestazione, Profile, Current Position, Education | `index.html`: hero (ruolo) e biosketch (`#about`) |
-| Working Papers | `research.html` › Working Papers & Preprints (solo quelli con DOI/arXiv) |
-| Journal Articles | `research.html` › Scientific Articles |
-| Books and Monographs | `research.html` › Books & Monographs |
-| Conference Proceedings | `research.html` › Conference Proceedings |
-| Participation in Research Projects | `research.html` › Research Projects (`#projects`) |
+| Intestazione, Profile, Current Position, Education | `index.html`: `.hero-role` e biosketch (`#abstract`: paragrafi e `.facts`) |
+| Working Papers | `publications.html` › gruppo `preprint` (solo quelli con DOI/arXiv) |
+| Journal Articles | `publications.html` › gruppo `journal` |
+| Books and Monographs | `publications.html` › gruppo `book` |
+| Conference Proceedings | `publications.html` › gruppo `conference` |
+| Participation in Research Projects | `research.html` › `#projects` |
 | Software and R Packages | `software.html` (+ cifre di installazione nel biosketch) |
-| Teaching Activities › Courses taught, Teaching assistance | `teaching.html` › University Courses |
-| Teaching Activities › Other teaching activities (solo corsi come ENAIP/IFTS) | `teaching.html` › Doctoral Courses & Seminars |
-| Teaching and Talks in PhD Programmes, Advanced Training, Workshops and Seminars | `teaching.html` › Doctoral Courses & Seminars |
-| Talks at International and National Conferences | `outreach.html` › Conference Participation |
-| Organization of International and National Conferences | `outreach.html` › Conference Organization & Chairs › "Local Organizing Committees" |
-| Organization and Chairing of Sessions | `outreach.html` › Conference Organization & Chairs › "Session Chairs" |
-| Summer School in Science Mapping (prima voce di "Participation in … Research Groups") | `outreach.html` › "Summer School Organization" |
-| Editorial Board Membership | `outreach.html` › riquadro "Editorial Roles" |
-| Membership of Scientific Societies | `outreach.html` › riquadro "Scientific Societies" |
-| Participation in National and International Research Groups (le altre voci) | `outreach.html` › Research Group Memberships |
-| Link ai profili (intestazione e blocco Research) | `contact.html`, icone social in `index.html` |
-| National and International Awards and Honours for Research | solo come news + post del blog (sezione 13) |
+| Teaching Activities › Courses taught, Teaching assistance | `teaching.html` › `#courses` |
+| Teaching Activities › Other teaching activities (solo corsi come ENAIP/IFTS) | `teaching.html` › `#seminars` |
+| Teaching and Talks in PhD Programmes, Advanced Training, Workshops and Seminars | `teaching.html` › `#seminars` |
+| Talks at International and National Conferences | `outreach.html` › `#talks` |
+| Organization of International and National Conferences | `outreach.html` › `#roles` › "Organising committees" |
+| Organization and Chairing of Sessions | `outreach.html` › `#roles` › "Session chairs" |
+| Summer School in Science Mapping (prima voce di "Participation in … Research Groups") | `outreach.html` › `#roles` › "Organising committees" (voce Summer School) |
+| Editorial Board Membership, Membership of Scientific Societies | `outreach.html` › `#roles` › "Editorial & societies" |
+| Participation in National and International Research Groups (le altre voci) | `outreach.html` › `#groups` |
+| Link ai profili (intestazione e blocco Research) | `contact.html` (Profiles) e colonna "Elsewhere" del footer di tutte le pagine |
+| National and International Awards and Honours for Research | solo come post del blog (sezione 13) |
 
 **Non vanno sul sito:** Academic Professional Experience (assegni, contratti, visiting), Reviewing Activity, Roles in Examination, Graduation and Selection Committees, "Subject expert / Cultore della materia", le metriche Scopus, i dati anagrafici e di contatto privati, la dichiarazione privacy e la firma in fondo.
 
 ## 7. Elementi condivisi
 
-- **Navbar e footer** sono copiati in ogni pagina, compresi `blog/*/index.html` (lì con percorsi `../../`). Se cambia qualcosa che compare in tutte le pagine (es. il ruolo "Assistant Professor (RTD-A)" nel footer, nel `<title>` o nella `meta description`), aggiornalo ovunque con un find/replace su tutti i file `.html`.
-- **Animazioni:** gli elementi hanno la classe `reveal-up` (con `delay-1`…`delay-3` facoltativi). Mettila anche sugli elementi nuovi.
-- **CSS:** tutto in `css/style.css`. **JS:** `js/main.js` (contatori, filtri, pulsante Cite, carousel), `js/network.js` (animazione dell'hero). Per aggiornare i contenuti non serve toccarli.
+- **Masthead e footer** (`.masthead`, `.colophon`) sono copiati in ogni pagina, compresi `blog/*/index.html` (lì con percorsi `../../`). Se cambia qualcosa che compare in tutte le pagine (es. il ruolo "Assistant Professor (RTD-A)" nel paragrafo del footer, nel `<title>` o nella `meta description`, un profilo nella colonna "Elsewhere"), aggiornalo ovunque con un find/replace su tutti i file `.html` del sito.
+- **Animazioni:** gli elementi che entrano in scena hanno l'attributo `data-reveal`. Mettilo anche sugli elementi nuovi dello stesso tipo (card, righe, voci di lista), copiando le voci vicine.
+- **Icone:** frecce e simboli sono piccoli `<svg>` già presenti nelle pagine: copiali da una voce dello stesso tipo. Non c'è Font Awesome.
+- **CSS:** tutto in `css/site.css`. **JS:** `js/site.js` (tema chiaro/scuro, mappa tematica, filtri, Cite, rete dei coautori, mappa dei convegni, ricerca con "/"), `js/geo.js` (base della mappa dei convegni, generata). Per aggiornare i contenuti non serve toccarli, salvo la tabella dei corsi della ricerca rapida (sezione 10) e il colore di un tipo nuovo di post (sezione 13).
+- **Dati calcolati:** mappa tematica, rete dei coautori, cifre della homepage, contatori, riga "Latest", post nella ricerca rapida e "Last updated" nel footer li aggiorna `python3 tools/site/refresh.py` (sezione 14). Non modificarli a mano.
 
-## 8. Research (`research.html`)
+## 8. Research e Publications
 
-### Pubblicazioni
+### Pubblicazioni (`publications.html`)
 
-Quattro sottosezioni `.subsection` con `data-pub-group` = `journal` | `book` | `conference` | `preprint`. Dentro ognuna, le card sono in ordine di anno decrescente.
+Quattro blocchi `<div class="pub-group" data-pub-group="…">` = `journal` | `book` | `conference` | `preprint`. Dentro ognuno le card sono in ordine di anno decrescente. Il numero nel titolo del gruppo (`data-group-count`) lo aggiorna lo script.
 
 **Template della card:**
 
 ```html
-<!-- Nome breve -->
-<div class="pub-card reveal-up">
-    <div class="pub-year">2026</div>
-    <div class="pub-body">
-        <div class="pub-badges"><span class="badge badge-journal">Journal</span><span class="badge badge-fascia">FASCIA A - AREA 13 STAT-03/B</span></div>
-        <h4 class="pub-title">Titolo completo</h4>
-        <p class="pub-meta">Aria, M., <strong>D'Aniello, L.</strong>, &amp; Spano, M.</p>
-        <p class="pub-venue"><em>Scientometrics</em>, 129(11), 7055–7081 · Springer · DOI: 10.1007/s11192-024-05161-6</p>
-        <a href="https://doi.org/10.1007/s11192-024-05161-6" target="_blank" rel="noopener" class="pub-link"><i class="fas fa-external-link-alt"></i> View</a>
-    </div>
-</div>
+                    <article class="pub-card" data-reveal>
+                        <div class="pub-year">2026</div>
+                        <div class="pub-body">
+                            <h3 class="pub-title">Titolo completo</h3>
+                            <p class="pub-meta">Aria, M., <strong>D'Aniello, L.</strong>, &amp; Spano, M.</p>
+                            <p class="pub-venue"><em>Scientometrics</em>, 129(11), 7055–7081 · Springer · DOI: 10.1007/s11192-024-05161-6</p>
+                            <div class="pub-actions">
+                                <span class="badge-fascia" title="ANVUR Class A journal · Area 13 · STAT-03/B">Fascia A</span>
+                                <a class="pub-link" href="https://doi.org/10.1007/s11192-024-05161-6" target="_blank" rel="noopener">DOI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </div>
+                    </article>
 ```
 
-- **Autori:** come nel CV, con `<strong>D'Aniello, L.</strong>` e `&amp;`. Per le liste lunghe usa `…` come nel CV.
-- **Venue:** `<em>Rivista</em>`, poi volume(numero) e pagine se ci sono, poi editore e `DOI: …`, separati da ` · `. Mantieni esattamente questo formato: il pulsante "Cite" (`js/main.js`) ricava rivista, volume, pagine, DOI e ISBN proprio da qui. Se il CV non indica l'editore, ricavalo dal prefisso del DOI (`10.1016` Elsevier, `10.1007` Springer, `10.1177` SAGE, `10.1111` Wiley, `10.3389` Frontiers, `10.1038` Springer Nature, `10.5281` Zenodo).
-- **Link:** `https://doi.org/<DOI>`. Se non c'è un DOI, niente link.
-- **Badge:**
-  - `badge-journal` "Journal", `badge-book` "Book", `badge-conf` "Proceedings";
-  - per i preprint `badge-preprint` "Preprint" + `badge-arXiv` "arXiv", oppure solo `badge-preprint` "Under Review";
-  - `badge-software` "Software" per i paper che presentano un software;
-  - **`badge-fascia` "FASCIA A - AREA 13 STAT-03/B" c'è se e solo se la voce del CV inizia con `\item \fasciaA`.** Se sito e CV non coincidono, allinea al CV e indicalo nel report.
-- **Scientific Articles** è divisa in blocchi segnati da commenti HTML:
-  1. un blocco iniziale con i lavori più recenti;
-  2. `<!-- Fascia A -->` (Fascia A meno recenti);
-  3. `<!-- Statistica -->` (altri lavori statistici);
-  4. `<!-- Medicina -->`.
-
-  Un nuovo articolo non medico va in cima alla lista, preceduto da un commento col nome breve. Un nuovo articolo medico va in cima al blocco `<!-- Medicina -->`. Sono medici gli articoli con **Adamo, D.** tra gli autori, quelli del gruppo Burning Mouth Syndrome / SIPMO e quelli su riviste di odontoiatria o medicina orale.
+- **Autori:** come nel CV, con `<strong>D'Aniello, L.</strong>` e `&amp;`. Per le liste lunghe usa `…` come nel CV. La rete dei coautori legge gli autori da qui: scrivili sempre "Cognome, I.".
+- **Venue:** `<em>Rivista</em>`, poi volume(numero) e pagine se ci sono, poi editore e `DOI: …`, separati da ` · `. Mantieni esattamente questo formato: il pulsante "Cite" (`js/site.js`) ricava rivista, volume, pagine, DOI e ISBN proprio da qui. Se il CV non indica l'editore, ricavalo dal prefisso del DOI (`10.1016` Elsevier, `10.1007` Springer, `10.1177` SAGE, `10.1111` Wiley, `10.3389` Frontiers, `10.1038` Springer Nature, `10.5281` Zenodo).
+- **Link:** `https://doi.org/<DOI>` con etichetta `DOI`; per un preprint arXiv l'etichetta è `Preprint`. Se non c'è un DOI, niente link.
+- **Etichette** (dentro `.pub-actions`, prima del link):
+  - `<span class="badge-fascia" …>Fascia A</span>` c'è **se e solo se** la voce del CV inizia con `\item \fasciaA`. Se sito e CV non coincidono, allinea al CV e indicalo nel report;
+  - `<span class="badge-soft">Software</span>` per i paper che presentano un software;
+  - per i working paper `<span class="badge-pre">arXiv</span>`, oppure `<span class="badge-pre">Under Review</span>`.
+- **Riassunto e post:** se una pubblicazione ha un post nel blog, aggiungi dopo `.pub-venue` un `<p class="pub-short">…</p>` di una o due frasi (dal post) e, in fondo a `.pub-actions`, `<a href="blog/<slug>/">Blog post →</a>`.
+- **Articoli su rivista:** il gruppo `journal` ha due sottotitoli. I lavori non medici vanno sotto `<p class="pub-sub">Statistics, bibliometrics &amp; text mining</p>`, il nuovo in cima. I lavori medici vanno sotto `<p class="pub-sub">Collaborations in oral medicine · statistical analysis</p>`, in cima, con `data-med="1"` sull'`<article>` (`<article class="pub-card" data-med="1" data-reveal>`). Sono medici gli articoli con **Adamo, D.** tra gli autori, quelli del gruppo Burning Mouth Syndrome / SIPMO e quelli su riviste di odontoiatria o medicina orale.
 - **Dati cambiati:** se una pubblicazione già sul sito ha nel CV volume, numero, pagine o DOI diversi (es. un articolo "online first" che ha ricevuto il fascicolo), aggiorna la card e indicalo in "Modificato".
-- **Da preprint a pubblicato:** se un lavoro che sul sito è tra i preprint compare nel CV come articolo su rivista, togli la card dai preprint e crea la card in Scientific Articles. Per le news conta come nuova pubblicazione.
-- **Contatori:** il totale delle pubblicazioni e il dettaglio (articles · books · proceedings) sono calcolati da `js/main.js` contando le card; i preprint sono esclusi. Non modificarli a mano.
+- **Da preprint a pubblicato:** se un lavoro che sul sito è tra i working paper compare nel CV come articolo su rivista, togli la card dal gruppo `preprint` e crea la card in `journal`. Per le news conta come nuova pubblicazione.
+- **Mappa tematica e filtri per tema:** sono calcolati dai titoli con il dizionario in `tools/site/themes.py`. Non modificare il dizionario in autonomia: se un nuovo lavoro non ricade in nessun tema, segnalalo nel report.
 
-### H-index e citazioni
+### h-index e citazioni
 
-Vengono da **Google Scholar**, non dal CV. Google blocca spesso gli accessi automatici, quindi:
+Stanno nel righello in cima a `publications.html` (`.ruler`) e vengono da **Google Scholar**, non dal CV. Google blocca spesso gli accessi automatici, quindi:
 
 1. Apri il profilo Scholar con il browser integrato (`Claude_Browser__preview_start` con l'URL del profilo) e leggi la tabella delle metriche con `Claude_Browser__get_page_text`. Prendi la colonna **"All"** di *Citations* e *h-index*. Poi chiudi la scheda.
 2. Se compare un captcha, una pagina "unusual traffic" / `google.com/sorry`, un errore 429 o il browser non è disponibile, **non insistere e non provare altre strade**: lascia i valori come sono e scrivi nel report "Metriche Scholar non aggiornate: <motivo>", con i valori attuali del sito, così Luca le aggiorna a mano.
-3. Se li hai letti, nel banner aggiorna i due `data-target` ("H-index" e "Citations") e la riga `Metrics updated <Month YYYY>` col mese corrente in inglese.
+3. Se li hai letti, aggiorna i due blocchi del righello: `<div class="n" data-count="15">15</div><div class="l">h-index</div>` e quello delle citazioni (valore esatto, es. `<div class="n" data-count="1234">1,234</div><div class="l">Citations</div>`, senza `data-suffix`). Nel testo `.src` accanto aggiorna "Google Scholar, <Month YYYY>" col mese corrente in inglese.
 
-### Research Projects
+### Research Projects (`research.html` › `#projects`)
 
-Card `.project-card` dentro `.projects-grid`: badge del programma (`project-badge`; aggiungi la classe `pnrr` per i PNRR), anni, titolo, una frase di descrizione in inglese, link al sito del progetto se esiste, ruolo e PI. Nuovi progetti in testa; aggiorna gli anni se cambiano nel CV.
+Un `<article class="project" data-reveal>` per progetto, il più recente in testa:
 
-### Research Areas & Interests
+```html
+                        <article class="project" data-reveal>
+                            <div class="when"><span class="prog">PRIN 2022</span>2023 – 2026</div>
+                            <div><h3>Titolo del progetto</h3><p>Una frase di descrizione in inglese.</p><a class="arrow-link" href="https://…" target="_blank" rel="noopener"><span>Project website</span><svg …></svg></a></div>
+                            <div class="who"><b>Junior Researcher</b>PI: Prof. Nome Cognome</div>
+                        </article>
+```
 
-Non modificarle in autonomia. Se il profilo del CV introduce un'area nuova, proponila nel report. I tag degli interessi sono duplicati anche in `index.html`.
+Per i PNRR la classe è `prog pnrr`. Senza sito del progetto, niente `arrow-link`. Aggiorna gli anni se cambiano nel CV.
+
+### Aree di ricerca e rete dei coautori
+
+- **Aree** (`.areas` in `research.html`) e **parole chiave** del biosketch: non modificarle in autonomia. Se il profilo del CV introduce un'area nuova, proponila nel report.
+- **Rete dei coautori:** si aggiorna da sola con `tools/site/refresh.py`. In medicina orale sono scritti solo i nomi di Adamo, Calabria, Canfora e Celentano (`SHOW_MED` in `js/site.js`): non cambiarli.
 
 ## 9. Software (`software.html`)
 
-Una `<section>` per pacchetto (TALL, bibliometrix, themescopeR), con sfondo alternato (`section` / `section section-alt`). Ogni sezione contiene: intestazione (logo in `loghi/`, nome, tagline, `.software-pills` con tipo, numero di installazioni e licenza), testo descrittivo, `.sf-features`, `.sf-actions` (sito del pacchetto, paper).
+Una `<section class="pkg" id="…">` per pacchetto (TALL, bibliometrix, themescopeR); lo sfondo alternato è automatico. Ogni sezione ha:
 
-- **Aggiorna** le cifre di installazione (pill, testo descrittivo e biosketch in `index.html`), i link e il paper di riferimento quando il CV li cambia.
-- **Pacchetto nuovo:** aggiungi una sezione con la stessa struttura, rispettando l'alternanza degli sfondi. Il logo va preso dal sito o dal repository del pacchetto e salvato in `loghi/`; se non lo trovi, usa un'icona Font Awesome dentro `.sf-logo-wrap`.
+- a sinistra `.pkg-side`: logo (`loghi/`), nome (`.pkg-name`), motto (`.pkg-tag`), scheda `.spec` (righe `<div><dt>Installs</dt><dd>…</dd></div>`: tipo, installazioni, licenza, coautori o ruolo), `.pkg-actions` (sito del pacchetto e paper di riferimento);
+- a destra `.prose`: frase d'apertura (`.lead`), testo, riquadro di installazione (`.code`), funzioni (`.features`), figura (`.shot`) o riquadro del paper (`.cite-box`).
+
+- **Aggiorna** le cifre di installazione (riga `Installs` della scheda, testo, biosketch in `index.html` e voce del pacchetto nella ricerca rapida in `js/site.js`, es. `'R package & Shiny app · 6,000+ installs'`), i link e il paper di riferimento quando il CV li cambia.
+- **Pacchetto nuovo:** aggiungi una sezione con la stessa struttura, in fondo. Il logo va preso dal sito o dal repository del pacchetto e salvato in `loghi/`; se non lo trovi, metti nel riquadro `.pkg-logo` il nome del pacchetto in testo. La cifra "Open-source R packages" della homepage la aggiorna lo script.
 
 ## 10. Teaching (`teaching.html`)
 
-### University Courses
+### Corsi universitari (`#courses`)
 
-Una `.teaching-card` per insegnamento, con titolo inglese in `.teaching-card-title` e titolo italiano in `.teaching-card-it`. Un insegnamento compare una sola volta, anche se tenuto in più anni o sia come titolare sia come assistente (es. Sample Surveys). Comprende titolarità e assistenza. I nuovi insegnamenti vanno in coda alla griglia, con il titolo italiano preso dalla stessa riga della tabella in `CV_LucaDAniello_IT_v4.tex`.
+Un `<li>` per insegnamento nella lista `.course-index`, con titolo inglese (`.en`), titolo italiano (`.it`) e una riga `.meta` con ruolo, anni accademici e corso di laurea:
+
+```html
+                        <li data-reveal><div><div class="en">Sample Survey Methods <span class="now">This year</span></div><div class="it">Indagini Campionarie</div><div class="meta">Lecturer since 2026/27 · assistant 2023/24–2025/26 · Economics and Business</div></div></li>
+```
+
+- Un insegnamento compare una sola volta, anche se tenuto in più anni o sia come titolare sia come assistente (es. Sample Surveys): unisci i ruoli nella riga `.meta` ("Lecturer since …", "Assistant 2020/21–2024/25").
+- `<span class="now">This year</span>` va sui corsi tenuti nell'anno accademico in corso (nel CV "– ongoing"); toglilo quando il corso non è più in corso.
+- I nuovi insegnamenti vanno in coda, con il titolo italiano preso dalla stessa riga della tabella in `CV_LucaDAniello_IT_v4.tex`.
 
 Corrispondenza tra titoli del CV e titoli del sito (usa sempre quelli del sito):
 
-| Titolo nel CV | `.teaching-card-title` sul sito | `.teaching-card-it` |
+| Titolo nel CV | `.en` sul sito | `.it` |
 |---|---|---|
 | Sample Surveys | Sample Survey Methods | Indagini Campionarie |
 | Quantitative Methods (Statistics module) | Quantitative Methods | Metodi Quantitativi |
@@ -192,100 +225,103 @@ Corrispondenza tra titoli del CV e titoli del sito (usa sempre quelli del sito):
 | Social Statistics | Social Statistics | Statistica Sociale |
 | Statistics (supplementary teaching contract) | Statistics | Statistica |
 
-### Doctoral Courses & Seminars
+Un corso nuovo va aggiunto anche alla ricerca rapida in `js/site.js` (righe `['Course', 'Titolo', 'Titolo italiano', 'teaching.html#courses']`).
 
-`.timeline-item`, dal più recente:
+### Corsi di dottorato, scuole e seminari (`#seminars`)
 
-- `.timeline-marker blue`;
-- data in `.timeline-years` (`Jan 2026`, `May 2026`; per gli anni accademici `2026/27`);
-- titolo `<h3>`;
-- `.timeline-place` = "Programma o evento · Istituzione";
-- `<p>` con il tipo: `Lecture`, `Lecturer`, `Seminar`, `Invited talk`, `Keynote`, `Doctoral course`.
+Una riga della tabella `.ledger`, dalla più recente:
 
-Qui vanno anche summer school, master e corsi di alta formazione (es. ENAIP/IFTS).
+```html
+                            <tr data-reveal><td class="d">Nov 2026</td><td class="t"><b>Titolo</b>Programma o evento · Istituzione · 4 hours</td><td class="k"><span class="type">Seminar</span></td></tr>
+```
+
+- Data: `Nov 2026`; per gli anni accademici `2026/27`.
+- Tipo: `Lecture`, `Lecturer`, `Seminar`, `Invited seminar`, `Keynote`, `Doctoral course`.
+- Qui vanno anche summer school, master e corsi di alta formazione (es. ENAIP/IFTS). Il conteggio accanto al titolo lo aggiorna lo script.
 
 ## 11. Outreach (`outreach.html`)
 
-- **Conference Participation:** una `.conf-card` per evento, dal più recente:
-  - in `.conf-top`, `conf-acronym` (es. `JADT 2026`) e il badge `badge-conf` "International" o "National";
-  - `.conf-name` con il nome completo;
-  - `.conf-meta` con data (`8&ndash;10 July 2026`) e luogo (`Palermo, Italy`).
+### Convegni (`#talks`)
 
-  Se a un evento ci sono più relazioni (es. due talk a SIS/DIAS 2025), la card resta una sola.
-- **Conference Organization & Chairs:** voci `<li><i class="fas fa-circle-dot"></i><span>…</span></li>` nelle liste "Local Organizing Committees", "Session Chairs" e "Summer School Organization", dalla più recente.
-- **Editorial Roles** e **Scientific Societies:** riquadri laterali; aggiungi o aggiorna le voci seguendo il formato di quelle esistenti.
-- **Research Group Memberships:** `.project-card` con badge `From <anno>`, nome, descrizione, ambito (International / Institutional) e sede.
+Un blocco `<details class="conf-year" data-year="AAAA">` per anno, dal più recente; dentro, un `<li>` per convegno. La mappa, il grafico per anno e i filtri leggono gli attributi del `<li>`.
+
+```html
+                        <details class="conf-year" data-year="2026">
+                            <summary><span class="cy-y">2026</span><span class="cy-n">2 conferences</span><span class="cy-k">1 international · 1 national</span><span class="cy-i" aria-hidden="true"></span></summary>
+                            <ul class="conf-list">
+                                <li data-year="2026" data-kind="nat" data-city="Teramo" data-lat="42.6589" data-lon="13.7044" data-country="Italy"><span class="acr">ASA 2026<small>National</small></span><span class="nm">Nome completo del convegno<em class="talk">Titolo della relazione</em></span><span class="wh">16&ndash;18 September 2026<br>Teramo, Italy</span></li>
+                            </ul>
+                        </details>
+```
+
+- `data-kind`: `intl` (con `<small>International</small>`) o `nat` (con `<small>National</small>`).
+- `data-city`, `data-lat`, `data-lon` (4 decimali, coordinate della città) e `data-country` (nome inglese del paese: Italy, Germany, Belgium, Spain, France…) mettono il convegno sulla mappa. Per una città già presente copia le coordinate da un altro convegno; per una nuova cercale (es. su Wikipedia). Un convegno online ha `data-city="Online"`, senza coordinate né paese, e "Online" in `.wh`.
+- Un `<em class="talk">` per ogni relazione, col titolo dal CV. Se a un convegno ci sono più relazioni (es. due talk a SIS/DIAS 2025), il `<li>` resta uno solo con due `<em class="talk">`.
+- Anno nuovo: crea un nuovo blocco `<details>` in cima. I conteggi nel `<summary>`, nel titolo della sezione e nella didascalia li aggiorna lo script; un paese nuovo viene colorato sulla mappa allo stesso modo.
+
+### Organizzazione e ruoli (`#roles`)
+
+Tre colonne con voci `<li><b>Nome</b>Dettagli</li>`, dalla più recente: "Organising committees" (comitati organizzatori, comitati di programma, Summer School in Science Mapping), "Session chairs" (con il titolo della sessione in `<em>`), "Editorial & societies" (ruoli editoriali e società scientifiche).
+
+### Gruppi (`#groups`)
+
+```html
+                        <article class="group-card" data-reveal><span class="since">From 2022 · International</span><h3>Nome del gruppo</h3><p>Una o due frasi.</p><span class="where">Sede</span></article>
+```
 
 ## 12. Homepage (`index.html`) e Contact
 
-- **Hero:** nome, ruolo (`.hero-role`), dipartimento. Aggiornali se cambia la posizione (e in quel caso aggiorna anche i footer di tutte le pagine).
-- **Biosketch (`#about`):** allinea i fatti al CV (posizione, abilitazione, dottorato e supervisore, numero di installazioni dei software, ruoli) senza riscrivere lo stile del testo.
-- **Contact:** email istituzionale, profili accademici (Scholar, ORCID, ResearchGate, Scopus, GitHub, LinkedIn) e siti dei progetti. Aggiorna solo se il CV cambia un link.
+- **Hero:** nome, ruolo e dipartimento in `.hero-role`. Aggiornali se cambia la posizione (e in quel caso aggiorna anche il footer di tutte le pagine, sezione 7).
+- **Riga "Latest"** sopra il nome: punta sempre al post più recente di `blog.html`; la aggiorna lo script.
+- **Mappa tematica e quattro cifre** (Publications, Co-authors, Conference talks, Open-source R packages): le aggiorna lo script.
+- **Biosketch (`#abstract`):** allinea i fatti al CV (posizione, abilitazione, dottorato, numero di installazioni dei software, ruoli) senza riscrivere lo stile del testo. La riga `.facts` ha tre voci (Position, Qualification, PhD): aggiornale se cambiano.
+- **Contact (`contact.html`):** email istituzionale, indirizzo dell'ufficio, profili accademici (Scholar, ORCID, ResearchGate, Scopus, GitHub, LinkedIn) e siti dei progetti. Aggiorna solo se il CV cambia un link; i profili sono ripetuti nella colonna "Elsewhere" del footer di tutte le pagine.
 
 ## 13. News e blog
 
 ### Quando si crea una news
 
-| Evento nel CV | News + post del blog? |
+| Evento nel CV | Post nel blog? |
 |---|---|
-| **Nuova pubblicazione Fascia A (`\fasciaA`)** | **Sì, sempre**, oltre alla card in Research |
+| **Nuova pubblicazione Fascia A (`\fasciaA`)** | **Sì, sempre**, oltre alla card in Publications |
 | Nuovo premio per attività di ricerca | Sì (tipo `award`) |
 | Traguardo di carriera: nuova posizione, abilitazione | Sì (tipo `milestone`) |
-| Nuovo pacchetto software pubblicato | Sì (tipo `software`: alla prima occorrenza aggiungi colore e filtro, vedi sotto) |
-| **Qualsiasi lavoro con Adamo, D.** (medicina), anche se fosse Fascia A | **No**: solo la card in Research, blocco Medicina |
+| Nuovo pacchetto software pubblicato | Sì (tipo `software`) |
+| **Qualsiasi lavoro con Adamo, D.** (medicina), anche se fosse Fascia A | **No**: solo la card in Publications, sottotitolo di medicina orale |
 | Premi legati ai lavori di medicina (es. poster SIPMO) | No |
 | Altri articoli, proceedings, relazioni a convegni, didattica | No |
 
 Una news è "nuova" se non esiste già un post in `blog/` sullo stesso lavoro o evento (controlla titoli e DOI dentro `blog/*/index.html`). Le pubblicazioni Fascia A e i premi già presenti nel CV prima di questo aggiornamento, ma senza post, non generano news retroattive: segnalali nel report.
 
-### I tre posti di ogni news
-
-Sempre con la più recente in cima:
+### I due posti di ogni news
 
 1. `blog/<slug>/index.html`: l'articolo completo (slug breve, minuscolo, con trattini).
-2. `blog.html`: una card in cima a `.blog-list`, con `data-type` = `paper` | `award` | `milestone` | `talk` | `software`.
-3. `index.html`: una `.news-card` in cima a `#newsTrack` (carousel Latest News). Tieni in homepage le 8 news più recenti, togliendo dal carousel le più vecchie (restano nel blog).
+2. `blog.html`: una card in cima a `.post-list`, con `data-type` = `paper` | `award` | `milestone` | `talk` | `software`.
 
-Formato data: homepage `8 Aug 2026`; blog e articolo `8 August 2026 · New publication`. Usa la data di pubblicazione online dell'articolo (o dell'evento); se non la trovi, usa la data dell'aggiornamento.
+La riga "Latest" della homepage e la ricerca rapida si aggiornano da sole con lo script. Per una pubblicazione, aggiungi anche riassunto e link "Blog post →" nella sua card in Publications (sezione 8).
 
-Se introduci un tipo nuovo, aggiungi il colore in `css/style.css` (blocco "Cover type tags": `.news-tag.tag-x, .blog-cover-tag.tag-x, .blog-post-tag.tag-x`) e un bottone filtro in `blog.html`.
+Formato data: nella card e nell'articolo `8 August 2026`. Usa la data di pubblicazione online dell'articolo (o dell'evento); se non la trovi, usa la data dell'aggiornamento.
+
+Se introduci un tipo nuovo, aggiungi il colore in `css/site.css` (blocco `.type.t-paper::before …`: `.type.t-x::before { background: … }`) e un bottone filtro in `blog.html` (`#postFilters`: `<button class="chip" type="button" data-filter="x" aria-pressed="false">Xs</button>`).
 
 ### Scrivere il post
 
-- Copia la struttura da un post esistente (es. `blog/reference-matching/index.html`):
-  - `<title>`: `Titolo breve | Blog · Luca D'Aniello`;
-  - `meta description`;
-  - `page-tag`: es. "New Publication", "Award", "Career Milestone";
-  - `page-title` breve;
-  - `.article-meta`: data, rivista ed editore, autori;
+- **Copia la struttura** da un post esistente (es. `blog/themescope/index.html`):
+  - `<title>`: `Titolo breve · Blog · Luca D'Aniello`, e la `meta description`;
+  - `.kicker`: tipo e fonte, es. `New publication · Journal of Information Science · SAGE`, `Award`, `Career milestone`;
+  - `h1.article-title`: il titolo, con l'ultima parola dentro `<em>` (viene evidenziata);
+  - `.byline`: `<span><b>data</b></span>`, rivista ed editore, autori, `<span>N min read</span>` (parole / 200);
   - copertina (vedi regole sulle immagini);
-  - `.article-body` con paragrafi e `<h2>`;
-  - `.article-callout` con la citazione completa;
-  - `.article-actions` con i pulsanti "Read the paper" (DOI) ed eventuali link a software o progetti.
+  - `.article-body`: paragrafi, `<h2 id="…">` (id brevi in minuscolo con trattini), figure `<figure><img …><figcaption>…</figcaption></figure>`, poi `.cite-box` con la citazione completa e il pulsante Copy, poi `.article-actions` con i pulsanti (il primo `btn btn-ink`, gli altri `btn btn-line`: "Read the paper" col DOI, eventuali link a software o progetti);
+  - colonna `aside.side`: "In this post" (link agli `h2`), "Paper" (DOI) e "Related" (due post vicini).
 - **Contenuto:** leggi il PDF dell'articolo (cartella dei PDF; altrimenti online: abstract, introduzione, conclusioni) e spiega in modo divulgativo il problema, il contributo e perché conta. Nomina i coautori. Non inventare risultati che non sono nel paper. Per un premio, usa il testo del CV e, se esiste, il paper premiato.
-- **Tono:** in inglese, in prima persona, caldo ma sobrio, come i post esistenti. 4–8 paragrafi, 2–3 sottotitoli.
+- **Tono:** in inglese, in prima persona, caldo ma sobrio, come i post esistenti. 4–8 paragrafi, 2–3 sottotitoli. Il primo paragrafo ha il capolettera; se comincia con "I'm" o simili, scrivi `<p class="nodrop">`.
 
 ### Regole sulle immagini
 
-**Anteprima Latest News (homepage): mai immagini.** La card è solo testo:
-
-```html
-<a href="blog/<slug>/" class="news-card">
-    <div class="news-body">
-        <div class="news-meta">
-            <span class="news-tag tag-paper">Paper</span>
-            <span class="news-date"><i class="far fa-calendar"></i> 8 Aug 2026</span>
-        </div>
-        <span class="news-title">Titolo breve</span>
-        <span class="news-excerpt">Una o due frasi.</span>
-        <span class="news-more">Read more <i class="fas fa-arrow-right"></i></span>
-    </div>
-</a>
-```
-
 **Articolo del blog: tre casi, in quest'ordine.**
 
-1. **Luca ha fornito immagini** (nel prompt o in una cartella indicata): usale. La prima fa da copertina (`.article-cover cover-doc` per screenshot di documenti o certificati, `cover-photo` per le foto), le altre vanno nel testo come `<figure class="article-fig">` con `<figcaption>`.
+1. **Luca ha fornito immagini** (nel prompt o in una cartella indicata): usale. La prima fa da copertina (`<figure class="article-cover">` per screenshot di documenti o certificati, `<figure class="article-cover photo">` per le foto), le altre vanno nel testo come `<figure>` con `<figcaption>`.
 2. **Nessuna immagine fornita:** crea tu la copertina dall'intestazione della prima pagina del paper (rivista, titolo, autori), come in `assets/blog/refmatch-cover.png`. Puoi aggiungere una figura significativa del paper, con didascalia.
    - **Prima cerca il PDF** in `$HOME/mnt/06. Pubblicazioni/<anno>/` (per sigla della rivista, inizio del titolo o DOI). Se c'è, nella shell del Mac renderizza la parte alta della prima pagina direttamente in `assets/blog/`:
      ```python
@@ -296,52 +332,42 @@ Se introduci un tipo nuovo, aggiungi il colore in `css/style.css` (blocco "Cover
      Regola l'altezza del ritaglio in modo da includere titolo e autori, non l'abstract. Per una figura, usa `clip` sul suo riquadro nella pagina giusta.
    - **Se il PDF non c'è:** apri la pagina dell'articolo (DOI) nel browser integrato, fai uno screenshot e ritaglia con PIL solo il blocco titolo/autori; poi copialo in `assets/blog/` con `device_commit_files` (sezione 1).
    - **Controlla sempre l'immagine prima di usarla** (se è sul Mac, portala nella sessione con `device_stage_files` e guardala con Read): deve essere leggibile e non mostrare paywall, captcha, banner dei cookie o errori ("JavaScript is disabled", "Access denied"). Se non va bene, passa al caso 3.
-3. **Nessuna immagine utilizzabile:** niente `.article-cover` e niente figure. Descrivi la news in modo più dettagliato: contesto, cosa è successo, perché conta, coautori, citazione e link.
+3. **Nessuna immagine utilizzabile:** niente copertina e niente figure. Descrivi la news in modo più dettagliato: contesto, cosa è successo, perché conta, coautori, citazione e link.
 
-Le immagini vanno in `assets/blog/` come `<slug>-cover.png` e `<slug>-<cosa>.png`.
+Le immagini vanno in `assets/blog/` come `<slug>-cover.png` e `<slug>-<cosa>.png`. Dall'articolo si raggiungono con `../../assets/blog/…`, da `blog.html` con `assets/blog/…`.
 
-### Card in `blog.html`: segue l'articolo
+### Card in `blog.html`
 
-Se l'articolo ha una copertina, la card usa la stessa immagine:
-
-```html
-<article class="blog-post reveal-up" data-type="paper">
-    <div class="blog-cover cover-doc">
-        <span class="blog-cover-tag tag-paper">Paper</span>
-        <img src="assets/blog/<slug>-cover.png" alt="...">
-    </div>
-    <div class="blog-post-body">
-        <span class="blog-date"><i class="far fa-calendar"></i> 8 August 2026 · New publication</span>
-        <h2 class="blog-post-title"><a href="blog/<slug>/">Titolo</a></h2>
-        <p class="blog-excerpt">…</p>
-        <a href="blog/<slug>/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-    </div>
-</article>
-```
-
-Se l'articolo non ha immagini, usa la variante `no-cover`, con il tag dentro il corpo:
+Con copertina (per una foto: `class="post-cover photo"`):
 
 ```html
-<article class="blog-post no-cover reveal-up" data-type="paper">
-    <div class="blog-post-body">
-        <span class="blog-post-tag tag-paper">Paper</span>
-        <span class="blog-date"><i class="far fa-calendar"></i> 8 August 2026 · New publication</span>
-        <h2 class="blog-post-title"><a href="blog/<slug>/">Titolo</a></h2>
-        <p class="blog-excerpt">…</p>
-        <a href="blog/<slug>/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-    </div>
-</article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/<slug>/" tabindex="-1" aria-hidden="true"><img src="assets/blog/<slug>-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>8 August 2026</span></div>
+                                <h2><a href="blog/<slug>/">Titolo</a></h2>
+                                <p>Una o due frasi.</p>
+                                <a class="arrow-link" href="blog/<slug>/"><span>Read the post</span><svg class="arr-r" …></svg></a>
+                            </div>
+                        </article>
 ```
+
+Senza immagini: `<article class="post no-cover" …>` e niente `<a class="post-cover">`.
+
+### "On my desk" (`blog.html` › `#now`)
+
+Elenco dei lavori in corso (`.desk`, una voce `<li>` con `.status`, titolo, una riga di dettagli e link). Quando il CV cambia lo stato di una voce (es. un lavoro "Accepted" ora pubblicato, un'organizzazione conclusa), aggiorna o togli la voce e segnalalo nel report; aggiorna "Updated <Month YYYY>". Non aggiungere voci nuove senza segnalarle in "Da decidere".
 
 ## 14. Verifica
 
-Nella shell del Mac, dalla radice del repo:
+Nella shell del Mac, dalla radice del repo, dopo le modifiche:
 
 ```sh
-cd "$HOME/mnt/lucadaniello.github.io" && python3 tools/check_site.py
+cd "$HOME/mnt/lucadaniello.github.io" && python3 tools/site/refresh.py && python3 tools/check_site.py
 ```
 
-Lo script controlla che i tag siano bilanciati in tutte le pagine (blog compreso), che i link e le immagini locali esistano, che non ci siano DOI, titoli, corsi o convegni duplicati, che il carousel abbia al massimo 8 news, che ogni tipo del blog abbia colore e filtro e che non siano finiti sul sito dati privati. Se esce con errori, correggili e rilancialo finché stampa `OK`. Riporta nel report i conteggi che stampa (card per gruppo, badge Fascia A, news) e gli eventuali avvisi.
+- `tools/site/refresh.py` ricalcola i dati derivati (mappa tematica, rete dei coautori, cifre e contatori, riga "Latest", post nella ricerca rapida, "Last updated" nei footer; la base della mappa `js/geo.js` se compare un paese nuovo, scaricando i confini da GitHub la prima volta). Stampa i numeri e i file cambiati. Se si ferma con "not found in the page", hai alterato un elemento che lo script cerca: ripristinalo come nei template.
+- `tools/check_site.py` controlla che i tag siano bilanciati in tutte le pagine (blog compreso), che i link e le immagini locali esistano, che non ci siano DOI, titoli, corsi o convegni duplicati, che ogni convegno abbia gli attributi per la mappa, che blog e card coincidano, che ogni tipo del blog abbia colore e filtro, che i dati derivati siano aggiornati e che non siano finiti sul sito dati privati. Se esce con errori, correggili e rilancialo finché stampa `OK`. Riporta nel report i conteggi che stampa e gli eventuali avvisi.
 
 Infine controlla con `git -C "$HOME/mnt/lucadaniello.github.io" diff --stat` che siano cambiati solo i file attesi.
 
@@ -355,8 +381,8 @@ Concludi ogni esecuzione con un report in italiano, **salvato anche in `tools/ul
 - **Da decidere:**
   - differenze che non hai applicato (es. voci presenti sul sito ma non nel CV, metriche Scholar non leggibili);
   - sezioni nuove proposte;
-  - casi dubbi (es. un lavoro di cui non è chiaro se sia medico, una relazione senza "international"/"national").
-- **Verifica:** l'output riassunto di `tools/check_site.py`.
+  - casi dubbi (es. un lavoro di cui non è chiaro se sia medico, una relazione senza "international"/"national", un lavoro che non ricade in nessun tema della mappa).
+- **Verifica:** l'output riassunto di `tools/site/refresh.py` e di `tools/check_site.py`.
 - **File toccati:** l'elenco (da `git diff --stat` e `git status --short`), così che Luca possa controllare il diff prima di caricare.
 
-Se non c'era niente da aggiornare, dillo in una riga e aggiorna comunque `tools/ultimo-aggiornamento.txt` e le metriche Scholar (se leggibili).
+Se non c'era niente da aggiornare, dillo in una riga, esegui comunque `tools/site/refresh.py`, aggiorna `tools/ultimo-aggiornamento.txt` e le metriche Scholar (se leggibili).

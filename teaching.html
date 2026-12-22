@@ -2,349 +2,149 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teaching activities of Luca D'Aniello: courses, seminars, and doctoral training.">
-    <title>Teaching | Luca D'Aniello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teaching · Luca D'Aniello</title>
+    <meta name="description" content="University courses, doctoral courses, summer schools and seminars taught by Luca D'Aniello.">
+    <script>(function(){try{var t=localStorage.getItem('ld-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
-<body class="inner-page">
-
-    <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">Luca D'Aniello</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="research.html" class="nav-link">Research</a></li>
-                <li><a href="software.html" class="nav-link">Software</a></li>
-                <li><a href="teaching.html" class="nav-link active">Teaching</a></li>
-                <li><a href="outreach.html" class="nav-link">Outreach</a></li>
-                <li><a href="blog.html" class="nav-link">Blog</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="page-header">
-        <div class="page-header-bg"></div>
-        <div class="container">
-            <span class="page-tag reveal-up">Education</span>
-            <h1 class="page-title reveal-up delay-1">Teaching</h1>
+<body data-page="teaching" data-root="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html" aria-label="Luca D'Aniello, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="m-tile" width="40" height="40" rx="9"/><path class="m-txt" d="M5.735999999999997 27.4V12.639999999999999H8.892999999999997V27.4ZM7.211999999999996 27.4V24.980999999999998H15.985999999999997V27.4Z M19.142999999999994 27.4V24.939999999999998H22.873999999999995Q24.472999999999995 24.939999999999998 25.590249999999997 24.294249999999998Q26.707499999999996 23.6485 27.291749999999997 22.521Q27.875999999999998 21.3935 27.875999999999998 19.938Q27.875999999999998 18.503 27.301999999999996 17.4165Q26.727999999999994 16.33 25.610749999999996 15.714999999999998Q24.493499999999997 15.099999999999998 22.873999999999995 15.099999999999998H19.204499999999996V12.639999999999999H22.873999999999995Q25.354499999999994 12.639999999999999 27.199499999999993 13.531749999999999Q29.044499999999996 14.423499999999999 30.05925 16.073749999999997Q31.073999999999998 17.723999999999997 31.073999999999998 19.979Q31.073999999999998 22.233999999999998 30.048999999999996 23.90475Q29.023999999999994 25.575499999999998 27.189249999999994 26.48775Q25.354499999999994 27.4 22.894499999999994 27.4ZM17.215999999999994 27.4V12.639999999999999H20.372999999999998V27.4Z"/><circle class="m-dot" cx="33.4" cy="25.4" r="2.4"/></svg><span class="brand-name">Luca D’Aniello</span></a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="software.html">Software</a></li>
+                <li><a href="teaching.html" aria-current="page">Teaching</a></li>
+                <li><a href="outreach.html">Outreach</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button class="tool" type="button" data-find aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+                <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+            </div>
         </div>
     </header>
 
-    <!-- University Courses -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">Courses</span>
-                <h2 class="section-title">University Courses</h2>
+    <main id="main">
+        <header class="page-head wrap">
+            <p class="kicker hero-fade">§ Teaching</p>
+            <h1 class="page-title" data-reveal>Courses, schools and <em>seminars</em></h1>
+            <p class="page-lede" data-reveal>Statistics and data science at the University of Naples Federico II, from the first statistics course to doctoral programmes and summer schools in Italy and abroad.</p>
+        </header>
+
+        <section class="sec" id="courses">
+            <div class="wrap sec-grid">
+                <div class="rail"><span class="rail-no"><small>§</small>1</span><span class="rail-label">University</span></div>
+                <div>
+                    <h2 class="sec-title" data-reveal>University <em>courses</em></h2>
+                    <p class="prose" data-reveal style="margin-bottom:2rem"><span style="color:var(--ink-2)">Undergraduate and graduate courses at the Department of Economics and Statistics and the Department of Social Sciences, as lecturer or teaching assistant. Italian titles in italics.</span></p>
+                    <ol class="course-index">
+                        <li data-reveal><div><div class="en">Sample Survey Methods <span class="now">This year</span></div><div class="it">Indagini Campionarie</div><div class="meta">Lecturer since 2026/27 · assistant 2023/24–2025/26 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Quantitative Methods</div><div class="it">Metodi Quantitativi</div><div class="meta">Assistant 2020/21–2025/26 · Tourism Sciences</div></div></li>
+                        <li data-reveal><div><div class="en">Statistical Methods for Social Research <span class="now">This year</span></div><div class="it">Metodi Statistici per la Ricerca Sociale</div><div class="meta">Assistant since 2025/26 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Statistical Methods for Evaluation</div><div class="it">Metodi Statistici per la Valutazione</div><div class="meta">Assistant 2020/21–2024/25 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Statistical Analysis of Net Communities</div><div class="it">Analisi Statistica delle Net Communities</div><div class="meta">Assistant 2021/22–2024/25 · Digital Sociology and Web Analysis</div></div></li>
+                        <li data-reveal><div><div class="en">Statistical Methods for Data Mining</div><div class="it">Metodi Statistici per il Data Mining</div><div class="meta">Assistant 2020/21–2024/25 · Economics and Business; Digital Sociology</div></div></li>
+                        <li data-reveal><div><div class="en">Multivariate Analysis</div><div class="it">Analisi Multivariata</div><div class="meta">Assistant 2020/21 and 2025/26 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Machine Learning &amp; Text Mining with R Lab <span class="now">This year</span></div><div class="it">Laboratorio di Machine Learning e Text Mining con R</div><div class="meta">Assistant since 2020/21 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">R Lab: Syntax and Tools for Data Analysis <span class="now">This year</span></div><div class="it">R Lab: sintassi e strumenti per l'analisi dei dati</div><div class="meta">Lecturer since 2026/27 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">SPSS Laboratory</div><div class="it">Laboratorio di SPSS</div><div class="meta">Lecturer 2025/26 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Computer Science <span class="now">This year</span></div><div class="it">Informatica</div><div class="meta">Lecturer since 2026/27 · Financial Companies</div></div></li>
+                        <li data-reveal><div><div class="en">Social Statistics <span class="now">This year</span></div><div class="it">Statistica Sociale</div><div class="meta">Assistant since 2026/27 · Tourism Sciences</div></div></li>
+                        <li data-reveal><div><div class="en">Statistics</div><div class="it">Statistica</div><div class="meta">Supplementary teaching contract 2020/21 · Economics and Business</div></div></li>
+                    </ol>
+                </div>
             </div>
-            <p class="teaching-intro reveal-up">I teach a range of statistical and data science courses at the University of Naples Federico II at undergraduate and graduate levels.</p>
+        </section>
 
-            <div class="teaching-cards-grid">
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Sample Survey Methods</h4>
-                    <p class="teaching-card-it">Indagini Campionarie</p>
+        <section class="sec sec-tint" id="seminars">
+            <div class="wrap sec-grid">
+                <div class="rail"><span class="rail-no"><small>§</small>2</span><span class="rail-label">Advanced</span></div>
+                <div>
+                    <div class="sec-head" data-reveal>
+                        <h2 class="sec-title">Doctoral courses &amp; <em>seminars</em></h2>
+                        <p class="stamp">20 entries since 2022</p>
+                    </div>
+                    <table class="ledger">
+                        <thead><tr><th>When</th><th>What and where</th><th>Role</th></tr></thead>
+                        <tbody>
+                            <tr data-reveal><td class="d">2026/27</td><td class="t"><b>Web Scraping and Statistical Methods for Tourism</b>IFTS course · ENAIP Impresa Sociale, Campania Region · 20 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">Nov 2026</td><td class="t"><b>Dai dati alle decisioni: un’analisi bibliometrica della produzione scientifica dell’Area 13a LUISS, 2016–2025</b>With M. Aria and C. Cuccurullo · Governance, Research Funding &amp; Third Mission Office · LUISS Guido Carli University</td><td class="k"><span class="type">Seminar</span></td></tr>
+                            <tr data-reveal><td class="d">Oct 2026</td><td class="t"><b>Systematic Literature Review con Bibliometrix e Biblioshiny: i database bibliografici</b>PhD Program in Entrepreneurship and Innovation · University of Naples Parthenope · 4 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                            <tr data-reveal><td class="d">May 2026</td><td class="t"><b>Summer School in Science Mapping, 4th Italian edition: AI-Enhanced Knowledge Synthesis</b>K-Synth &amp; DiSES · University of Naples Federico II · 12 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">May 2026</td><td class="t"><b>Text Mining module, Master in Artificial Intelligence &amp; Data Science (3rd edition)</b>2nd-level University Master · University of Calabria · 4 hours</td><td class="k"><span class="type">Lecture</span></td></tr>
+                            <tr data-reveal><td class="d">Feb 2026</td><td class="t"><b>A Comprehensive Assessment of Scientific, Social, and Industrial Impact in Academic Health Centres</b>Workshop of the PRIN 2022 PNRR project on Academic Health Science Centres · DiSES, University of Naples Federico II</td><td class="k"><span class="type">Keynote</span></td></tr>
+                            <tr data-reveal><td class="d">Feb 2026</td><td class="t"><b>The Academic Health Science Centers: Insights from Italian Settings · SciK-Health: an open-data dashboard</b>Workshop SciK-Health: Scientific Knowledge in Health (PRIN 2022) · DiSES, University of Naples Federico II</td><td class="k"><span class="type">Keynote</span></td></tr>
+                            <tr data-reveal><td class="d">Jan 2026</td><td class="t"><b>Bibliometric Literature Review</b>PhD Program in Management Accounting and Finance · University of Bergamo · 3 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                            <tr data-reveal><td class="d">Dec 2025</td><td class="t"><b>Mapping the Frontiers of Knowledge: New Directions in Bibliometrix Research and Open Science Analytics</b>Workshop of the DISA-MIS and DiSPS departments · University of Salerno</td><td class="k"><span class="type">Keynote</span></td></tr>
+                            <tr data-reveal><td class="d">Dec 2025</td><td class="t"><b>Bibliometrix AI: an R tool for comprehensive science mapping analysis</b>Course Statistical Analysis of Net Communities · Department of Social Sciences, University of Naples Federico II · 3 hours</td><td class="k"><span class="type">Seminar</span></td></tr>
+                            <tr data-reveal><td class="d">Jun 2025</td><td class="t"><b>Summer School in Science Mapping, 1st international edition: Conducting Systematic Literature Reviews with Bibliometrix and Biblioshiny</b>K-Synth &amp; DiSES · University of Naples Federico II · 10 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">May 2025</td><td class="t"><b>Summer School in Science Mapping, 3rd Italian edition: Produrre Systematic Literature Review con Bibliometrix e Biblioshiny</b>K-Synth &amp; DiSES · University of Naples Federico II · 10 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">May 2025</td><td class="t"><b>Text Mining module, Master in Artificial Intelligence &amp; Data Science (2nd edition)</b>2nd-level University Master · University of Calabria · 4 hours</td><td class="k"><span class="type">Lecture</span></td></tr>
+                            <tr data-reveal><td class="d">Apr 2025</td><td class="t"><b>Bibliometric Literature Review</b>PhD Program in Management Accounting and Finance · University of Bergamo · 3 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                            <tr data-reveal><td class="d">Mar 2025</td><td class="t"><b>Systematic Literature Review con Bibliometrix e Biblioshiny</b>PhD Program in Entrepreneurship and Innovation · University of Campania Luigi Vanvitelli and University of Naples Parthenope · 8 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                            <tr data-reveal><td class="d">Feb 2025</td><td class="t"><b>Bridging Research, Innovation, and Knowledge Translation: Computational Approaches to Knowledge Synthesis and Visualization</b>U-CHASS research group, Department of Information and Communication · University of Granada, Spain · 2 hours</td><td class="k"><span class="type">Invited seminar</span></td></tr>
+                            <tr data-reveal><td class="d">May 2024</td><td class="t"><b>Summer School in Science Mapping, 2nd Italian edition: Produrre Systematic Literature Review con Bibliometrix e Biblioshiny</b>K-Synth &amp; DiSES · University of Naples Federico II · 10 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">Jun 2023</td><td class="t"><b>Summer School in Science Mapping, 1st Italian edition: Produrre Systematic Literature Review con Bibliometrix e Biblioshiny</b>K-Synth &amp; DiSES · University of Naples Federico II · 10 hours</td><td class="k"><span class="type">Lecturer</span></td></tr>
+                            <tr data-reveal><td class="d">Apr 2023</td><td class="t"><b>Systematic Literature Review con Biblioshiny</b>PhD Program in Business and Management · University of Turin · 6 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                            <tr data-reveal><td class="d">Apr 2022</td><td class="t"><b>Systematic Literature Review con Biblioshiny</b>PhD Program in Entrepreneurship and Innovation · University of Campania Luigi Vanvitelli and University of Naples Parthenope · 4 hours</td><td class="k"><span class="type">Doctoral course</span></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Quantitative Methods</h4>
-                    <p class="teaching-card-it">Metodi Quantitativi</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Statistical Methods for Social Research</h4>
-                    <p class="teaching-card-it">Metodi Statistici per la Ricerca Sociale</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Statistical Methods for Evaluation</h4>
-                    <p class="teaching-card-it">Metodi Statistici per la Valutazione</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Statistical Analysis of Net Communities</h4>
-                    <p class="teaching-card-it">Analisi Statistica delle Net Communities</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Statistical Methods for Data Mining</h4>
-                    <p class="teaching-card-it">Metodi Statistici per il Data Mining</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Multivariate Analysis</h4>
-                    <p class="teaching-card-it">Analisi Multivariata</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Machine Learning &amp; Text Mining with R Lab</h4>
-                    <p class="teaching-card-it">Laboratorio di Machine Learning e Text Mining con R</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">R Lab: Syntax and Tools for Data Analysis</h4>
-                    <p class="teaching-card-it">R Lab: sintassi e strumenti per l'analisi dei dati</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">SPSS Laboratory</h4>
-                    <p class="teaching-card-it">Laboratorio di SPSS</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Computer Science</h4>
-                    <p class="teaching-card-it">Informatica</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Social Statistics</h4>
-                    <p class="teaching-card-it">Statistica Sociale</p>
-                </div>
-
-                <div class="teaching-card reveal-up">
-                    <h4 class="teaching-card-title">Statistics</h4>
-                    <p class="teaching-card-it">Statistica</p>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Doctoral & Advanced Training -->
-    <section class="section section-alt">
-        <div class="container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">Advanced Training</span>
-                <h2 class="section-title">Doctoral Courses &amp; Seminars</h2>
+    <footer class="colophon">
+        <div class="wrap">
+            <div class="colo-grid">
+                <div>
+                    <p class="colo-name">Luca D’Aniello</p>
+                    <p>Assistant Professor (RTD-A) in Statistics for the Social Sciences, Department of Economics and Statistics, University of Naples Federico II.</p>
+                    <a class="colo-mail" href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="teaching.html">Teaching</a></li>
+                        <li><a href="outreach.html">Outreach</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Elsewhere</h4>
+                    <ul>
+                        <li><a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0000-0003-1019-9212" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://www.researchgate.net/profile/Luca-Daniello" target="_blank" rel="noopener">ResearchGate</a></li>
+                        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" target="_blank" rel="noopener">Scopus</a></li>
+                        <li><a href="https://github.com/lucadaniello" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
             </div>
-            <p class="teaching-intro reveal-up">I regularly deliver lectures and workshops at doctoral programs and advanced training schools in Italy and abroad.</p>
-
-            <div class="timeline">
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">2026/27</div>
-                    <div class="timeline-content">
-                        <h3>Web Scraping and Statistical Methods for Tourism</h3>
-                        <p class="timeline-place">IFTS Course "Tecnico superiore delle produzioni multimediali per la valorizzazione del turismo culturale" (2nd Edition) · ENAIP Impresa Sociale, Campania Region</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Nov 2026</div>
-                    <div class="timeline-content">
-                        <h3>Dai dati alle decisioni: Un'analisi bibliometrica della produzione scientifica dell'Area 13a LUISS, 2016–2025</h3>
-                        <p class="timeline-place">Governance, Research Funding &amp; Third Mission Office (with M. Aria and C. Cuccurullo) · LUISS Guido Carli University</p>
-                        <p>Seminar</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Oct 2026</div>
-                    <div class="timeline-content">
-                        <h3>Systematic Literature Review con Bibliometrix e Biblioshiny — I database bibliografici</h3>
-                        <p class="timeline-place">PhD Program in Entrepreneurship and Innovation · University of Naples Parthenope</p>
-                        <p>Doctoral course</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">May 2026</div>
-                    <div class="timeline-content">
-                        <h3>Summer School in Science Mapping (Italian Edition IV)</h3>
-                        <p class="timeline-place">AI-Enhanced Knowledge Synthesis: SLR, Content Analysis e Text Analysis in un unico ecosistema · K-Synth &amp; DiSES, University of Naples Federico II</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">May 2026</div>
-                    <div class="timeline-content">
-                        <h3>Text Mining — Master's Module</h3>
-                        <p class="timeline-place">Master Universitario di II livello in Artificial Intelligence &amp; Data Science (3rd Edition) · University of Calabria</p>
-                        <p>Lecture</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Feb 2026</div>
-                    <div class="timeline-content">
-                        <h3>A Comprehensive Assessment of Scientific, Social, and Industrial Impact in Academic Health Centres</h3>
-                        <p class="timeline-place">Workshop "The Value of Scientific Production for Patient Care in Academic Health Science Centres" (PRIN 2022 PNRR) · DiSES, University of Naples Federico II</p>
-                        <p>Keynote</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Feb 2026</div>
-                    <div class="timeline-content">
-                        <h3>The Academic Health Science Centers: Insights from Italian Settings; SciK-Health: An Open-Data Dashboard for the Multidimensional Evaluation of Italian Academic Health Science Centers</h3>
-                        <p class="timeline-place">Workshop "SciK-Health: Scientific Knowledge in Health" (PRIN 2022) · DiSES, University of Naples Federico II</p>
-                        <p>Keynote</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Jan 2026</div>
-                    <div class="timeline-content">
-                        <h3>Bibliometric Literature Review</h3>
-                        <p class="timeline-place">PhD Program in Management Accounting and Finance · University of Bergamo</p>
-                        <p>Lecture</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Dec 2025</div>
-                    <div class="timeline-content">
-                        <h3>Keynote Speaker</h3>
-                        <p class="timeline-place">Workshop "Mapping the Frontiers of Knowledge — New Directions in Bibliometrix Research and Open Science Analytics" · Departments DISA-MIS and DiSPS, University of Salerno</p>
-                        <p>Invited talk</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Dec 2025</div>
-                    <div class="timeline-content">
-                        <h3>Bibliometrix AI: An R-tool for Comprehensive Science Mapping Analysis</h3>
-                        <p class="timeline-place">Course "Analisi Statistica delle Net Communities" · Dept. of Social Sciences, University of Naples Federico II</p>
-                        <p>Seminar</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Jun 2025</div>
-                    <div class="timeline-content">
-                        <h3>Summer School in Science Mapping (International Edition)</h3>
-                        <p class="timeline-place">Conducting Systematic Literature Reviews with Bibliometrix &amp; Biblioshiny · K-Synth &amp; DiSES, University of Naples Federico II</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">May 2025</div>
-                    <div class="timeline-content">
-                        <h3>Summer School in Science Mapping (Italian Edition III)</h3>
-                        <p class="timeline-place">Systematic Literature Review con Bibliometrix e Biblioshiny · K-Synth &amp; DiSES, University of Naples Federico II</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">May 2025</div>
-                    <div class="timeline-content">
-                        <h3>Text Mining — Master's Module</h3>
-                        <p class="timeline-place">Master Universitario di II livello in Artificial Intelligence &amp; Data Science (2nd Edition) · University of Calabria</p>
-                        <p>Lecture</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Apr 2025</div>
-                    <div class="timeline-content">
-                        <h3>Bibliometric Literature Review</h3>
-                        <p class="timeline-place">PhD Program in Management Accounting and Finance · University of Bergamo</p>
-                        <p>Lecture</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Mar 2025</div>
-                    <div class="timeline-content">
-                        <h3>Systematic Literature Review with Bibliometrix &amp; Biblioshiny</h3>
-                        <p class="timeline-place">PhD Program in Entrepreneurship and Innovation · University of Campania Luigi Vanvitelli &amp; University Parthenope</p>
-                        <p>Doctoral course</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Feb 2025</div>
-                    <div class="timeline-content">
-                        <h3>Bridging Research, Innovation, and Knowledge Translation</h3>
-                        <p class="timeline-place">Seminar on Computational Approaches to Knowledge Synthesis and Visualization · U-CHASS Group, University of Granada, Spain</p>
-                        <p>Invited seminar</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">May 2024</div>
-                    <div class="timeline-content">
-                        <h3>Summer School in Science Mapping (Italian Edition II)</h3>
-                        <p class="timeline-place">Systematic Literature Review con Bibliometrix e Biblioshiny · K-Synth &amp; DiSES, University of Naples Federico II</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Jun 2023</div>
-                    <div class="timeline-content">
-                        <h3>Summer School in Science Mapping (Italian Edition I)</h3>
-                        <p class="timeline-place">Systematic Literature Review con Bibliometrix e Biblioshiny · K-Synth &amp; DiSES, University of Naples Federico II</p>
-                        <p>Lecturer</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Apr 2023</div>
-                    <div class="timeline-content">
-                        <h3>Systematic Literature Review con Biblioshiny</h3>
-                        <p class="timeline-place">PhD Program in Business and Management · University of Turin</p>
-                        <p>Doctoral course</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-marker blue"></div>
-                    <div class="timeline-years">Apr 2022</div>
-                    <div class="timeline-content">
-                        <h3>Systematic Literature Review con Biblioshiny</h3>
-                        <p class="timeline-place">PhD Program in Entrepreneurship and Innovation · University of Campania Luigi Vanvitelli &amp; University Parthenope</p>
-                        <p>Doctoral course</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <p class="footer-name">Luca D'Aniello</p>
-                <p class="footer-sub">Assistant Professor (RTD-A) · University of Naples Federico II<br>
-                <a href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a></p>
-                <p class="footer-copy">&copy; <span class="year"></span> Luca D'Aniello</p>
+            <div class="colo-base">
+                <span>© <span data-this-year>2026</span> Luca D’Aniello · Last updated December 2026</span>
+                <span>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

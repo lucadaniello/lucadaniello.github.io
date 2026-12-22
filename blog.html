@@ -2,187 +2,231 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blog and news: updates, publications, talks, and awards from Luca D'Aniello.">
-    <title>Blog | Luca D'Aniello</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog · Luca D'Aniello</title>
+    <meta name="description" content="What Luca D'Aniello is working on, and news about papers, awards and milestones.">
+    <script>(function(){try{var t=localStorage.getItem('ld-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
-<body class="inner-page">
-
-    <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">Luca D'Aniello</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="research.html" class="nav-link">Research</a></li>
-                <li><a href="software.html" class="nav-link">Software</a></li>
-                <li><a href="teaching.html" class="nav-link">Teaching</a></li>
-                <li><a href="outreach.html" class="nav-link">Outreach</a></li>
-                <li><a href="blog.html" class="nav-link active">Blog</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="page-header">
-        <div class="page-header-bg"></div>
-        <div class="container">
-            <span class="page-tag reveal-up">News &amp; Updates</span>
-            <h1 class="page-title reveal-up delay-1">Blog</h1>
+<body data-page="blog" data-root="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="index.html" aria-label="Luca D'Aniello, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="m-tile" width="40" height="40" rx="9"/><path class="m-txt" d="M5.735999999999997 27.4V12.639999999999999H8.892999999999997V27.4ZM7.211999999999996 27.4V24.980999999999998H15.985999999999997V27.4Z M19.142999999999994 27.4V24.939999999999998H22.873999999999995Q24.472999999999995 24.939999999999998 25.590249999999997 24.294249999999998Q26.707499999999996 23.6485 27.291749999999997 22.521Q27.875999999999998 21.3935 27.875999999999998 19.938Q27.875999999999998 18.503 27.301999999999996 17.4165Q26.727999999999994 16.33 25.610749999999996 15.714999999999998Q24.493499999999997 15.099999999999998 22.873999999999995 15.099999999999998H19.204499999999996V12.639999999999999H22.873999999999995Q25.354499999999994 12.639999999999999 27.199499999999993 13.531749999999999Q29.044499999999996 14.423499999999999 30.05925 16.073749999999997Q31.073999999999998 17.723999999999997 31.073999999999998 19.979Q31.073999999999998 22.233999999999998 30.048999999999996 23.90475Q29.023999999999994 25.575499999999998 27.189249999999994 26.48775Q25.354499999999994 27.4 22.894499999999994 27.4ZM17.215999999999994 27.4V12.639999999999999H20.372999999999998V27.4Z"/><circle class="m-dot" cx="33.4" cy="25.4" r="2.4"/></svg><span class="brand-name">Luca D’Aniello</span></a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="software.html">Software</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="outreach.html">Outreach</a></li>
+                <li><a href="blog.html" aria-current="page">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button class="tool" type="button" data-find aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+                <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+            </div>
         </div>
     </header>
 
-    <section class="section">
-        <div class="container">
-            <div class="blog-filters reveal-up" id="blogFilters">
-                <button class="pub-filter active" data-filter="all">All</button>
-                <button class="pub-filter" data-filter="paper">Papers</button>
-                <button class="pub-filter" data-filter="award">Awards</button>
-                <button class="pub-filter" data-filter="milestone">Milestones</button>
+    <main id="main">
+        <header class="page-head wrap">
+            <p class="kicker hero-fade">§ Blog</p>
+            <h1 class="page-title" data-reveal>Notes from the <em>lab</em></h1>
+            <p class="page-lede" data-reveal>What I am working on right now, and the news worth telling: new papers, awards and milestones, in plain words.</p>
+        </header>
+
+        <section class="sec sec-tint" id="now">
+            <div class="wrap sec-grid">
+                <div class="rail"><span class="rail-no"><small>§</small>1</span><span class="rail-label">Currently</span></div>
+                <div>
+                    <div class="sec-head" data-reveal>
+                        <h2 class="sec-title">On my <em>desk</em></h2>
+                        <p class="stamp"><span class="dot"></span>Updated December 2026</p>
+                    </div>
+                    <ol class="desk">
+                        <li data-reveal>
+                            <span class="status s-open">Survey open</span>
+                            <div><h3>Nomophobia among students in Italy</h3><p>Scientific lead of “Tu e il tuo smartphone”, with the universities of Salerno, Federico II and Salento. A national survey with Demetra Opinioni follows the Demetra Research Support 2026 award.</p></div>
+                            <span class="go"><a href="blog/nomophobia-demetra-award/" aria-label="More about: Nomophobia among students in Italy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                        <li data-reveal>
+                            <span class="status s-review">Under review</span>
+                            <div><h3>Between Performance and Responsibility: the evolving intellectual structure of AI research in management</h3><p>Working paper with I. Ariante, P. Sarnacchiaro and M. Aria.</p></div>
+                            <span class="go"><a href="publications.html" aria-label="More about: Between Performance and Responsibility: the evolving intellectual structure of AI research in management"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                        <li data-reveal>
+                            <span class="status s-accepted">Accepted</span>
+                            <div><h3>Consumer perceptions of neuromarketing: a knowledge-management interpretation of a SNeR-based model</h3><p><em>Journal of Knowledge Management</em> (Emerald), with V. Basile, F. Caboni, A. Papa and D. Vrontis.</p></div>
+                            <span class="go"><a href="publications.html" aria-label="More about: Consumer perceptions of neuromarketing: a knowledge-management interpretation of a SNeR-based model"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                        <li data-reveal>
+                            <span class="status s-org">Organising</span>
+                            <div><h3>SIS 2027 Intermediate Conference</h3><p>Member of the Local Organizing Committee · Naples, 15–18 June 2027.</p></div>
+                            <span class="go"><a href="outreach.html#roles" aria-label="More about: SIS 2027 Intermediate Conference"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                        <li data-reveal>
+                            <span class="status s-teach">Teaching</span>
+                            <div><h3>Web scraping and statistical methods for tourism</h3><p>IFTS course for ENAIP Impresa Sociale, Campania Region, 2026/27.</p></div>
+                            <span class="go"><a href="teaching.html#seminars" aria-label="More about: Web scraping and statistical methods for tourism"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                        <li data-reveal>
+                            <span class="status s-pre">Preprint</span>
+                            <div><h3>Decoding knowledge claims</h3><p>Evaluating the contribution of scientific papers through semantic analysis, with N. Robinson-Garcia, M. Aria and C. Cuccurullo.</p></div>
+                            <span class="go"><a href="https://doi.org/10.48550/arXiv.2407.18646" target="_blank" rel="noopener" aria-label="More about: Decoding knowledge claims"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+                        </li>
+                    </ol>
+                </div>
             </div>
-            <p class="blog-empty" id="blogEmpty"><i class="fas fa-circle-info"></i> No posts in this category yet.</p>
+        </section>
 
-            <div class="blog-list">
-
-                <article class="blog-post reveal-up" data-type="award">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-award">Award</span>
-                        <img src="assets/blog/nomophobia-demetra-award-cover.png" alt="Tu e il tuo smartphone: Indagine statistica sulla nomofobia, header of the survey poster">
+        <section class="sec" id="posts">
+            <div class="wrap sec-grid">
+                <div class="rail"><span class="rail-no"><small>§</small>2</span><span class="rail-label">Posts</span></div>
+                <div>
+                    <div class="sec-head" data-reveal>
+                        <h2 class="sec-title">News &amp; <em>notes</em></h2>
+                        <div class="chips" id="postFilters" role="group" aria-label="Filter posts">
+                            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                            <button class="chip" type="button" data-filter="paper" aria-pressed="false">Papers</button>
+                            <button class="chip" type="button" data-filter="award" aria-pressed="false">Awards</button>
+                            <button class="chip" type="button" data-filter="milestone" aria-pressed="false">Milestones</button>
+                        </div>
                     </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 17 December 2026 · Award</span>
-                        <h2 class="blog-post-title"><a href="blog/nomophobia-demetra-award/">Nomophobia: an award and a survey</a></h2>
-                        <p class="blog-excerpt">My research idea on nomophobia won the <strong>Demetra Research Support 2026</strong> award at the ASA 2026 Conference in Teramo, with a national survey run by Demetra Opinioni. In parallel, I am scientific lead of a survey on nomophobia among students in Italy: the questionnaire is open.</p>
-                        <a href="blog/nomophobia-demetra-award/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
+                    <div class="post-list">
+                        <article class="post" data-type="award" data-reveal>
+                            <a class="post-cover" href="blog/nomophobia-demetra-award/" tabindex="-1" aria-hidden="true"><img src="assets/blog/nomophobia-demetra-award-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-award">Award</span><span>17 December 2026</span></div>
+                                <h2><a href="blog/nomophobia-demetra-award/">Nomophobia: an award and a survey</a></h2>
+                                <p>My research idea on nomophobia won the <strong>Demetra Research Support 2026</strong> award at the ASA 2026 Conference in Teramo, with a national survey run by Demetra Opinioni. In parallel, I am scientific lead of a survey on nomophobia among students in Italy: the questionnaire is open.</p>
+                                <a class="arrow-link" href="blog/nomophobia-demetra-award/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/thematic-evolution/" tabindex="-1" aria-hidden="true"><img src="assets/blog/thematic-evolution-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>14 September 2026</span></div>
+                                <h2><a href="blog/thematic-evolution/">Rethinking thematic evolution in science mapping</a></h2>
+                                <p>Out in the <em>Journal of Informetrics</em> (open access): an integrated framework that reconstructs thematic lineages within the same weighted network used to detect themes, using fuzzy document affiliation and a new lineage-strength measure. Tested on the full history of the journal itself, 2007–2025.</p>
+                                <a class="arrow-link" href="blog/thematic-evolution/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/energy-transition/" tabindex="-1" aria-hidden="true"><img src="assets/blog/energy-transition-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>5 September 2026</span></div>
+                                <h2><a href="blog/energy-transition/">Energy transition as the core of climate discourse</a></h2>
+                                <p>Published in <em>Energy Research &amp; Social Science</em> (open access): using <strong>ThemeScope</strong> on 537,953 Reddit comments from 2025, we show that online climate discourse is anchored to energy systems, with politics, science and moral contestation as salient interpretative layers.</p>
+                                <a class="arrow-link" href="blog/energy-transition/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/reference-matching/" tabindex="-1" aria-hidden="true"><img src="assets/blog/refmatch-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>8 August 2026</span></div>
+                                <h2><a href="blog/reference-matching/">A multi-phase reference matching algorithm for bibliometric analysis</a></h2>
+                                <p>Out in <em>Scientometrics</em>: an unsupervised, seven-phase algorithm that consolidates cited-reference variants with no training data, no external APIs, and no network access. By integrating the ISO 4 LTWA directly into the pipeline, it recovers citations that journal-name fragmentation had scattered. Already available in <strong>bibliometrix</strong> and <strong>Biblioshiny</strong>.</p>
+                                <a class="arrow-link" href="blog/reference-matching/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/themescope/" tabindex="-1" aria-hidden="true"><img src="assets/blog/themescope-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>17 July 2026</span></div>
+                                <h2><a href="blog/themescope/">ThemeScope: mapping social representations in digital arenas</a></h2>
+                                <p>Our new quantitative thematic-analysis method, ThemeScope, has been published in <em>Journal of Information Science</em>. It builds sentence-level co-occurrence networks and maps thematic communities onto a strategic diagram grounded in Social Representation Theory, and comes with the open-source <strong>themescopeR</strong> package.</p>
+                                <a class="arrow-link" href="blog/themescope/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="award" data-reveal>
+                            <a class="post-cover photo" href="blog/jadt-2026-award/" tabindex="-1" aria-hidden="true"><img src="assets/blog/jadt-award.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-award">Award</span><span>10 July 2026</span></div>
+                                <h2><a href="blog/jadt-2026-award/">VADISTAT – Per Simona Balbi Young Award at JADT 2026</a></h2>
+                                <p>At JADT 2026 in Palermo I received the <strong>VADISTAT – Per Simona Balbi Young Award</strong> for the contribution "Constructing Climate Change Discourse in the Digital Public Sphere: A Computational Analysis of Social Representations."</p>
+                                <a class="arrow-link" href="blog/jadt-2026-award/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="milestone" data-reveal>
+                            <a class="post-cover" href="blog/asn-associate-professor/" tabindex="-1" aria-hidden="true"><img src="assets/blog/asn-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-milestone">Milestone</span><span>12 June 2026</span></div>
+                                <h2><a href="blog/asn-associate-professor/">National Scientific Qualification as Associate Professor</a></h2>
+                                <p>I have achieved the <strong>Abilitazione Scientifica Nazionale (ASN)</strong> as Associate Professor, awarded in the 2023/2025 call for the disciplinary field <strong>13/D3 – Demography and Social Statistics</strong>. Not a position, but the national recognition that makes one eligible for associate professorships across Italy.</p>
+                                <a class="arrow-link" href="blog/asn-associate-professor/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/biblioshiny-saas/" tabindex="-1" aria-hidden="true"><img src="assets/blog/biblioshiny-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>1 June 2026</span></div>
+                                <h2><a href="blog/biblioshiny-saas/">Biblioshiny and the SAAS Workflow</a></h2>
+                                <p>Published in <em>Journal of Informetrics</em>, this paper presents an integrated framework for transparent and reproducible science mapping through Biblioshiny, demonstrated by fully replicating an existing study step by step.</p>
+                                <a class="arrow-link" href="blog/biblioshiny-saas/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="post" data-type="paper" data-reveal>
+                            <a class="post-cover" href="blog/tall/" tabindex="-1" aria-hidden="true"><img src="assets/blog/tall-cover.png" alt="" loading="lazy"></a>
+                            <div>
+                                <div class="post-meta"><span class="type t-paper">Paper</span><span>6 March 2026</span></div>
+                                <h2><a href="blog/tall/">TALL: Text Analysis for All, published in SoftwareX</a></h2>
+                                <p>After more than a year of work and a warm reception on CRAN, our official paper on <strong>TALL</strong> is out in <em>SoftwareX</em>. The paper walks through the app's core workflow, a robust framework built to support a wide range of options and advanced text-analysis features, all without any coding.</p>
+                                <a class="arrow-link" href="blog/tall/"><span>Read the post</span><svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                            </div>
+                        </article>
                     </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/thematic-evolution-cover.png" alt="Rethinking thematic evolution in science mapping paper in the Journal of Informetrics">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 14 September 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/thematic-evolution/">Rethinking thematic evolution in science mapping</a></h2>
-                        <p class="blog-excerpt">Out in the <em>Journal of Informetrics</em> (open access): an integrated framework that reconstructs thematic lineages within the same weighted network used to detect themes, using fuzzy document affiliation and a new lineage-strength measure. Tested on the full history of the journal itself, 2007–2025.</p>
-                        <a href="blog/thematic-evolution/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/energy-transition-cover.png" alt="Energy transition as the core of climate discourse paper in Energy Research &amp; Social Science">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 5 September 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/energy-transition/">Energy transition as the core of climate discourse</a></h2>
-                        <p class="blog-excerpt">Published in <em>Energy Research &amp; Social Science</em> (open access): using <strong>ThemeScope</strong> on 537,953 Reddit comments from 2025, we show that online climate discourse is anchored to energy systems, with politics, science and moral contestation as salient interpretative layers.</p>
-                        <a href="blog/energy-transition/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/refmatch-cover.png" alt="A multi-phase reference matching algorithm paper in Scientometrics">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 8 August 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/reference-matching/">A multi-phase reference matching algorithm for bibliometric analysis</a></h2>
-                        <p class="blog-excerpt">Out in <em>Scientometrics</em>: an unsupervised, seven-phase algorithm that consolidates cited-reference variants with no training data, no external APIs, and no network access. By integrating the ISO 4 LTWA directly into the pipeline, it recovers citations that journal-name fragmentation had scattered. Already available in <strong>bibliometrix</strong> and <strong>Biblioshiny</strong>.</p>
-                        <a href="blog/reference-matching/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/themescope-cover.png" alt="ThemeScope paper in Journal of Information Science">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 17 July 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/themescope/">ThemeScope: mapping social representations in digital arenas</a></h2>
-                        <p class="blog-excerpt">Our new quantitative thematic-analysis method, ThemeScope, has been published in <em>Journal of Information Science</em>. It builds sentence-level co-occurrence networks and maps thematic communities onto a strategic diagram grounded in Social Representation Theory, and comes with the open-source <strong>themescopeR</strong> package.</p>
-                        <a href="blog/themescope/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="award">
-                    <div class="blog-cover cover-photo">
-                        <span class="blog-cover-tag tag-award">Award</span>
-                        <img src="assets/blog/jadt-award.png" alt="VADISTAT – Per Simona Balbi Young Award certificate">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 10 July 2026 · Award</span>
-                        <h2 class="blog-post-title"><a href="blog/jadt-2026-award/">VADISTAT – Per Simona Balbi Young Award at JADT 2026</a></h2>
-                        <p class="blog-excerpt">At JADT 2026 in Palermo I received the <strong>VADISTAT – Per Simona Balbi Young Award</strong> for the contribution "Constructing Climate Change Discourse in the Digital Public Sphere: A Computational Analysis of Social Representations."</p>
-                        <a href="blog/jadt-2026-award/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="milestone">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-milestone">Milestone</span>
-                        <img src="assets/blog/asn-cover.png" alt="Certificate of the National Scientific Qualification as Associate Professor">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 12 June 2026 · Career milestone</span>
-                        <h2 class="blog-post-title"><a href="blog/asn-associate-professor/">National Scientific Qualification as Associate Professor</a></h2>
-                        <p class="blog-excerpt">I have achieved the <strong>Abilitazione Scientifica Nazionale (ASN)</strong> as Associate Professor, awarded in the 2023/2025 call for the disciplinary field <strong>13/D3 – Demography and Social Statistics</strong>. Not a position, but the national recognition that makes one eligible for associate professorships across Italy.</p>
-                        <a href="blog/asn-associate-professor/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/biblioshiny-cover.png" alt="Biblioshiny and the SAAS Workflow paper in Journal of Informetrics">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 1 June 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/biblioshiny-saas/">Biblioshiny and the SAAS Workflow</a></h2>
-                        <p class="blog-excerpt">Published in <em>Journal of Informetrics</em>, this paper presents an integrated framework for transparent and reproducible science mapping through Biblioshiny, demonstrated by fully replicating an existing study step by step.</p>
-                        <a href="blog/biblioshiny-saas/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
-                <article class="blog-post reveal-up" data-type="paper">
-                    <div class="blog-cover cover-doc">
-                        <span class="blog-cover-tag tag-paper">Paper</span>
-                        <img src="assets/blog/tall-cover.png" alt="TALL paper in SoftwareX">
-                    </div>
-                    <div class="blog-post-body">
-                        <span class="blog-date"><i class="far fa-calendar"></i> 6 March 2026 · New publication</span>
-                        <h2 class="blog-post-title"><a href="blog/tall/">TALL: Text Analysis for All, published in SoftwareX</a></h2>
-                        <p class="blog-excerpt">After more than a year of work and a warm reception on CRAN, our official paper on <strong>TALL</strong> is out in <em>SoftwareX</em>. The paper walks through the app's core workflow, a robust framework built to support a wide range of options and advanced text-analysis features, all without any coding.</p>
-                        <a href="blog/tall/" class="blog-readmore">Read more <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <p class="footer-name">Luca D'Aniello</p>
-                <p class="footer-sub">Assistant Professor (RTD-A) · University of Naples Federico II<br>
-                <a href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a></p>
-                <p class="footer-copy">&copy; <span class="year"></span> Luca D'Aniello</p>
+    <footer class="colophon">
+        <div class="wrap">
+            <div class="colo-grid">
+                <div>
+                    <p class="colo-name">Luca D’Aniello</p>
+                    <p>Assistant Professor (RTD-A) in Statistics for the Social Sciences, Department of Economics and Statistics, University of Naples Federico II.</p>
+                    <a class="colo-mail" href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                        <li><a href="software.html">Software</a></li>
+                        <li><a href="teaching.html">Teaching</a></li>
+                        <li><a href="outreach.html">Outreach</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Elsewhere</h4>
+                    <ul>
+                        <li><a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0000-0003-1019-9212" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://www.researchgate.net/profile/Luca-Daniello" target="_blank" rel="noopener">ResearchGate</a></li>
+                        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" target="_blank" rel="noopener">Scopus</a></li>
+                        <li><a href="https://github.com/lucadaniello" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="colo-base">
+                <span>© <span data-this-year>2026</span> Luca D’Aniello · Last updated December 2026</span>
+                <span>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono</span>
             </div>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/site.js" defer></script>
 </body>
 </html>

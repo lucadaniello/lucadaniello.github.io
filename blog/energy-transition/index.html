@@ -2,103 +2,119 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Energy transition as the core of climate discourse · Blog · Luca D'Aniello</title>
     <meta name="description" content="Energy transition as the core of climate discourse: mapping social representations of climate change on Reddit with ThemeScope, published in Energy Research &amp; Social Science.">
-    <title>Energy transition as the core of climate discourse | Blog · Luca D'Aniello</title>
+    <script>(function(){try{var t=localStorage.getItem('ld-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../../css/site.css">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 </head>
-<body class="inner-page">
-
-    <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="../../index.html" class="nav-brand">Luca D'Aniello</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="../../research.html" class="nav-link">Research</a></li>
-                <li><a href="../../software.html" class="nav-link">Software</a></li>
-                <li><a href="../../teaching.html" class="nav-link">Teaching</a></li>
-                <li><a href="../../outreach.html" class="nav-link">Outreach</a></li>
-                <li><a href="../../blog.html" class="nav-link active">Blog</a></li>
-                <li><a href="../../contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="page-header">
-        <div class="page-header-bg"></div>
-        <div class="container">
-            <span class="page-tag reveal-up">New Publication</span>
-            <h1 class="page-title reveal-up delay-1">Energy Transition</h1>
+<body data-page="blog" data-root="../../">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="masthead">
+        <div class="wrap masthead-inner">
+            <a class="brand" href="../../index.html" aria-label="Luca D'Aniello, home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="m-tile" width="40" height="40" rx="9"/><path class="m-txt" d="M5.735999999999997 27.4V12.639999999999999H8.892999999999997V27.4ZM7.211999999999996 27.4V24.980999999999998H15.985999999999997V27.4Z M19.142999999999994 27.4V24.939999999999998H22.873999999999995Q24.472999999999995 24.939999999999998 25.590249999999997 24.294249999999998Q26.707499999999996 23.6485 27.291749999999997 22.521Q27.875999999999998 21.3935 27.875999999999998 19.938Q27.875999999999998 18.503 27.301999999999996 17.4165Q26.727999999999994 16.33 25.610749999999996 15.714999999999998Q24.493499999999997 15.099999999999998 22.873999999999995 15.099999999999998H19.204499999999996V12.639999999999999H22.873999999999995Q25.354499999999994 12.639999999999999 27.199499999999993 13.531749999999999Q29.044499999999996 14.423499999999999 30.05925 16.073749999999997Q31.073999999999998 17.723999999999997 31.073999999999998 19.979Q31.073999999999998 22.233999999999998 30.048999999999996 23.90475Q29.023999999999994 25.575499999999998 27.189249999999994 26.48775Q25.354499999999994 27.4 22.894499999999994 27.4ZM17.215999999999994 27.4V12.639999999999999H20.372999999999998V27.4Z"/><circle class="m-dot" cx="33.4" cy="25.4" r="2.4"/></svg><span class="brand-name">Luca D’Aniello</span></a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <ul>
+                <li><a href="../../research.html">Research</a></li>
+                <li><a href="../../publications.html">Publications</a></li>
+                <li><a href="../../software.html">Software</a></li>
+                <li><a href="../../teaching.html">Teaching</a></li>
+                <li><a href="../../outreach.html">Outreach</a></li>
+                <li><a href="../../blog.html" aria-current="page">Blog</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="tools">
+                <button class="tool" type="button" data-find aria-label="Search the site (press /)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><kbd>/</kbd></button>
+                <button class="tool theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+                <button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+            </div>
         </div>
     </header>
 
-    <section class="section">
-        <div class="container">
-            <div class="article-wrap reveal-up">
-                <a href="../../blog.html" class="back-to-blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
-
-                <div class="article-meta">
-                    <span><i class="far fa-calendar"></i> 5 September 2026</span>
-                    <span><i class="fas fa-book-open"></i> Energy Research &amp; Social Science · Elsevier</span>
-                    <span><i class="fas fa-users"></i> Misuraca, M., Spano, M., D'Aniello, L.</span>
-                </div>
-
-                <div class="article-cover cover-doc">
-                    <img src="../../assets/blog/energy-transition-cover.png" alt="Energy transition as the core of climate discourse: Mapping social representations in digital public debate — Energy Research &amp; Social Science">
-                </div>
-
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+        <article>
+            <header class="article-head wrap">
+                <a class="back" href="../../blog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> All posts</a>
+                <p class="kicker">New publication · Energy Research & Social Science · Elsevier</p>
+                <h1 class="article-title">Energy transition as the core of climate <em>discourse</em></h1>
+                <div class="byline"><span><b>5 September 2026</b></span><span>Energy Research & Social Science · Elsevier</span><span>Misuraca, M., Spano, M., D'Aniello, L.</span><span>2 min read</span></div>
+                <figure class="article-cover"><img src="../../assets/blog/energy-transition-cover.png" alt="Energy transition as the core of climate discourse: Mapping social representations in digital public debate — Energy Research &amp; Social Science"></figure>
+            </header>
+            <div class="wrap article-grid">
                 <div class="article-body">
                     <p>Our paper <em>"Energy transition as the core of climate discourse: Mapping social representations in digital public debate"</em> has been published, open access, in <strong>Energy Research &amp; Social Science</strong> (Elsevier), written together with Michelangelo Misuraca and Maria Spano.</p>
-
-                    <h2>How do people talk about climate change online?</h2>
-
+                    <h2 id="how-do-people-talk-about-climate-change-">How do people talk about climate change online?</h2>
                     <p>Climate change is a biophysical phenomenon, but the societal response to it unfolds mostly through energy transitions: the reorganisation of how energy is produced, distributed and consumed. Whether those transitions are accepted depends not only on technology, but also on how the public interprets them. Those interpretations are still poorly mapped.</p>
-
                     <p>Drawing on <strong>Social Representation Theory</strong>, we analysed <strong>537,953 Reddit comments</strong> on climate change posted during 2025. The analysis relies on <strong>ThemeScope</strong>, the network-based method we recently introduced (and implemented in the <a href="../../software.html">themescopeR</a> package), which combines community detection with a two-dimensional map of structural salience and lexical concreteness.</p>
-
-                    <h2>Energy at the centre</h2>
-
+                    <h2 id="energy-at-the-centre">Energy at the centre</h2>
                     <p>The results show a differentiated, hierarchically organised architecture of meaning. The theme <em>Energy Transition and Political Economy of Decarbonisation</em> emerges as the most materially grounded and structurally central domain: climate change is mostly discussed through infrastructures, markets, industrial strategy and energy security. Institutional politics, scientific legitimacy and moral-epistemic contestation form highly salient interpretative layers, while vulnerability narratives, geopolitical framings, media reflexivity and environmental monitoring occupy more peripheral or supporting positions.</p>
-
-                    <h2>Why it matters</h2>
-
+                    <h2 id="why-it-matters">Why it matters</h2>
                     <p>Within this digital public, energy systems act as the main symbolic anchors through which broader institutional, ideological and societal tensions are interpreted. The policy implication is that the legitimacy of climate measures depends not only on their technological feasibility, but also on how well they resonate with these structurally central domains of meaning. By bringing together socio-technical transition theory and large-scale discourse mapping, the study offers a scalable framework to analyse how energy transitions are debated and legitimised.</p>
-
                     <p>It is also a nice confirmation that ThemeScope travels well beyond the case it was designed on. Many thanks to Michelangelo and Maria for another great piece of teamwork.</p>
-
-
-                    <div class="article-callout">
-                        <p class="cite"><strong>Cite:</strong> Misuraca, M., Spano, M., &amp; D'Aniello, L. (2026). Energy transition as the core of climate discourse: Mapping social representations in digital public debate. <em>Energy Research &amp; Social Science</em>, 140, 104945. DOI: 10.1016/j.erss.2026.104945</p>
+                    <div class="cite-box">
+                        <h4>How to cite <button class="copy" type="button" data-copy="#cite-energy-transition">Copy</button></h4>
+                        <p id="cite-energy-transition">Misuraca, M., Spano, M., &amp; D'Aniello, L. (2026). Energy transition as the core of climate discourse: Mapping social representations in digital public debate. <em>Energy Research &amp; Social Science</em>, 140, 104945. DOI: 10.1016/j.erss.2026.104945</p>
                     </div>
-
                     <div class="article-actions">
-                        <a href="https://doi.org/10.1016/j.erss.2026.104945" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Read the paper</a>
-                        <a href="../../blog/themescope/" class="btn btn-outline"><i class="fas fa-newspaper"></i> About ThemeScope</a>
-                        <a href="../../software.html" class="btn btn-outline"><i class="fas fa-cube"></i> Software page</a>
+                        <a class="btn btn-ink" href="https://doi.org/10.1016/j.erss.2026.104945" target="_blank" rel="noopener">Read the paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="btn btn-line" href="../../blog/themescope/">About ThemeScope <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                        <a class="btn btn-line" href="../../software.html">Software page <svg class="arr-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                     </div>
                 </div>
+                <aside class="side">
+                    <div class="side-block">
+                        <div><h4>In this post</h4><a href="#how-do-people-talk-about-climate-change-">How do people talk about climate change online?</a><a href="#energy-at-the-centre">Energy at the centre</a><a href="#why-it-matters">Why it matters</a></div><div><h4>Paper</h4><a href="https://doi.org/10.1016/j.erss.2026.104945" target="_blank" rel="noopener">Energy Research & Social Science ↗</a></div><div><h4>Related</h4><a href="../../blog/thematic-evolution/">Rethinking thematic evolution in science mapping</a><a href="../../blog/reference-matching/">A multi-phase reference matching algorithm for bibliometric analysis</a></div>
+                    </div>
+                </aside>
             </div>
-        </div>
-    </section>
+        </article>
+    </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <p class="footer-name">Luca D'Aniello</p>
-                <p class="footer-sub">Assistant Professor (RTD-A) · University of Naples Federico II<br>
-                <a href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a></p>
-                <p class="footer-copy">&copy; <span class="year"></span> Luca D'Aniello</p>
+    <footer class="colophon">
+        <div class="wrap">
+            <div class="colo-grid">
+                <div>
+                    <p class="colo-name">Luca D’Aniello</p>
+                    <p>Assistant Professor (RTD-A) in Statistics for the Social Sciences, Department of Economics and Statistics, University of Naples Federico II.</p>
+                    <a class="colo-mail" href="mailto:luca.daniello@unina.it">luca.daniello@unina.it</a>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="../../research.html">Research</a></li>
+                        <li><a href="../../publications.html">Publications</a></li>
+                        <li><a href="../../software.html">Software</a></li>
+                        <li><a href="../../teaching.html">Teaching</a></li>
+                        <li><a href="../../outreach.html">Outreach</a></li>
+                        <li><a href="../../blog.html">Blog</a></li>
+                        <li><a href="../../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Elsewhere</h4>
+                    <ul>
+                        <li><a href="https://scholar.google.com/citations?user=IXJxh0MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+                        <li><a href="https://orcid.org/0000-0003-1019-9212" target="_blank" rel="noopener">ORCID</a></li>
+                        <li><a href="https://www.researchgate.net/profile/Luca-Daniello" target="_blank" rel="noopener">ResearchGate</a></li>
+                        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57243936600" target="_blank" rel="noopener">Scopus</a></li>
+                        <li><a href="https://github.com/lucadaniello" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/luca-d-aniello-173941175/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="colo-base">
+                <span>© <span data-this-year>2026</span> Luca D’Aniello · Last updated December 2026</span>
+                <span>Set in Fraunces, Instrument Sans &amp; IBM Plex Mono</span>
             </div>
         </div>
     </footer>
 
-    <script src="../../js/main.js"></script>
+    <script src="../../js/site.js" defer></script>
 </body>
 </html>
