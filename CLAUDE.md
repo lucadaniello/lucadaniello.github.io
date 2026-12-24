@@ -1,7 +1,7 @@
 # Sito di Luca D'Aniello: istruzioni per l'aggiornamento
 
 Sito accademico personale, statico (HTML/CSS/JS puro, nessuna build), pubblicato con GitHub Pages su <https://lucadaniello.github.io>.
-Una volta al mese un'attività programmata di Claude legge il CV LaTeX di Luca e aggiorna il sito in autonomia. Questo file contiene tutto quello che serve per farlo.
+Una volta al mese un'attività programmata di Claude legge il CV LaTeX di Luca, aggiorna il sito in autonomia e lo pubblica (commit e push su GitHub tramite GitHub Desktop, sezione 16). Questo file contiene tutto quello che serve per farlo.
 
 Il sito attuale è online dal 21 dicembre 2026 (carta calda, inchiostro, giallo di Napoli; font Fraunces, Instrument Sans, IBM Plex Mono). Il sito precedente non è più nel repository: resta nella storia git (ultimo commit del vecchio sito: `e61fec9`) e in una copia che Luca conserva fuori dal repo. Non va ripristinato né aggiornato.
 
@@ -23,14 +23,15 @@ Regole pratiche:
 - **Rete:** la shell del Mac raggiunge GitHub e PyPI, ma **non** Google Scholar, doi.org e i siti degli editori. Per il web usa WebSearch/WebFetch oppure il browser integrato dell'app (strumenti `Claude_Browser`).
 - **PyMuPDF** (per le copertine dai PDF) si installa nella shell del Mac con `pip3 install --user -q pymupdf`.
 - **Immagini prese dal browser:** lo screenshot viene salvato nella sessione cloud. Ritaglialo lì con PIL e copialo nel repo con `device_commit_files` (destinazione: `/Users/lucadaniello/Documents/GitHub/lucadaniello.github.io/assets/blog/<nome>.png`).
-- **Niente commit e niente push.** Lascia le modifiche nella working tree: Luca le controlla e le carica lui con git.
+- **Pubblicazione: commit e push li fai tu, ma solo con GitHub Desktop** (sezione 16), dopo che `tools/check_site.py` stampa `OK`. Dalla shell del Mac **non usare mai** `git commit`, `git add`, `git pull`, `git fetch`, `git reset`, `git checkout` o `git stash`: la shell non può cancellare i file di lock di git e lascerebbe la repo bloccata; `git push` è comunque rifiutato dalla piattaforma ("only git clone, git fetch … not git push"). Dalla shell sono ammessi solo comandi git di lettura: `git status`, `git diff`, `git log`, `git rev-parse`, `git ls-remote`.
+- **Se la pubblicazione non riesce** (GitHub Desktop non autorizzato o non risponde, conflitti, errori), lascia le modifiche nella working tree, scrivi il motivo nel report e avvisa Luca: le caricherà lui.
 
 ## 2. Cadenza mensile
 
-Il task è programmato **ogni settimana**, così se il Mac è spento il lunedì, ci riprova la settimana dopo. Il file `tools/ultimo-aggiornamento.txt` fa sì che l'aggiornamento vero avvenga una volta al mese.
+Il task è programmato **ogni settimana**, così se il Mac è spento quel giorno, ci riprova la settimana dopo. Il file `tools/ultimo-aggiornamento.txt` fa sì che l'aggiornamento vero avvenga una volta al mese.
 
 - **All'inizio** (dopo il controllo delle cartelle): leggi il file. Se contiene una data di meno di 28 giorni fa, fermati subito senza toccare nulla e rispondi solo "Aggiornamento non dovuto: ultimo il <data>". Se il file manca, procedi.
-- **Alla fine:** scrivici la data di oggi (`AAAA-MM-GG`).
+- **Alla fine**, prima della pubblicazione (così entra nel commit): scrivici la data di oggi (`AAAA-MM-GG`).
 - **Se Luca chiede esplicitamente di aggiornare adesso**, ignora il controllo dei 28 giorni.
 
 ## 3. Regole generali
@@ -269,6 +270,8 @@ Tre colonne con voci `<li><b>Nome</b>Dettagli</li>`, dalla più recente: "Organi
                         <article class="group-card" data-reveal><span class="since">From 2022 · International</span><h3>Nome del gruppo</h3><p>Una o due frasi.</p><span class="where">Sede</span></article>
 ```
 
+Dopo l'anno, in `.since`, va il tipo di gruppo, scelto tra quelli già usati: `Development team`, `Academic spin-off`, `Institutional`, `International`.
+
 ## 12. Homepage (`index.html`) e Contact
 
 - **Hero:** nome, ruolo e dipartimento in `.hero-role`. Aggiornali se cambia la posizione (e in quel caso aggiorna anche il footer di tutte le pagine, sezione 7).
@@ -302,7 +305,7 @@ La riga "Latest" della homepage e la ricerca rapida si aggiornano da sole con lo
 
 Formato data: nella card e nell'articolo `8 August 2026`. Usa la data di pubblicazione online dell'articolo (o dell'evento); se non la trovi, usa la data dell'aggiornamento.
 
-Se introduci un tipo nuovo, aggiungi il colore in `css/site.css` (blocco `.type.t-paper::before …`: `.type.t-x::before { background: … }`) e un bottone filtro in `blog.html` (`#postFilters`: `<button class="chip" type="button" data-filter="x" aria-pressed="false">Xs</button>`).
+Oggi il filtro ha i bottoni Papers, Awards e Milestones. Il tipo `software` ha già il colore (`.type.t-software`) ma non il bottone: al primo post di tipo `software` aggiungi in `#postFilters` `<button class="chip" type="button" data-filter="software" aria-pressed="false">Software</button>` (per `talk` servono sia il colore sia il bottone). Se introduci un tipo nuovo, aggiungi il colore in `css/site.css` (blocco `.type.t-paper::before …`: `.type.t-x::before { background: … }`) e un bottone filtro in `blog.html` (`#postFilters`: `<button class="chip" type="button" data-filter="x" aria-pressed="false">Xs</button>`).
 
 ### Scrivere il post
 
@@ -369,7 +372,7 @@ cd "$HOME/mnt/lucadaniello.github.io" && python3 tools/site/refresh.py && python
 - `tools/site/refresh.py` ricalcola i dati derivati (mappa tematica, rete dei coautori, cifre e contatori, riga "Latest", post nella ricerca rapida, "Last updated" nei footer; la base della mappa `js/geo.js` se compare un paese nuovo, scaricando i confini da GitHub la prima volta). Stampa i numeri e i file cambiati. Se si ferma con "not found in the page", hai alterato un elemento che lo script cerca: ripristinalo come nei template.
 - `tools/check_site.py` controlla che i tag siano bilanciati in tutte le pagine (blog compreso), che i link e le immagini locali esistano, che non ci siano DOI, titoli, corsi o convegni duplicati, che ogni convegno abbia gli attributi per la mappa, che blog e card coincidano, che ogni tipo del blog abbia colore e filtro, che i dati derivati siano aggiornati e che non siano finiti sul sito dati privati. Se esce con errori, correggili e rilancialo finché stampa `OK`. Riporta nel report i conteggi che stampa e gli eventuali avvisi.
 
-Infine controlla con `git -C "$HOME/mnt/lucadaniello.github.io" diff --stat` che siano cambiati solo i file attesi.
+Infine controlla con `git -C "$HOME/mnt/lucadaniello.github.io" diff --stat` e `git -C "$HOME/mnt/lucadaniello.github.io" status --short` che siano cambiati solo i file attesi. I `.DS_Store` modificati o cancellati (li crea il Finder) vanno bene; qualsiasi altro file inatteso blocca la pubblicazione: segnalalo nel report.
 
 ## 15. Report finale
 
@@ -383,6 +386,26 @@ Concludi ogni esecuzione con un report in italiano, **salvato anche in `tools/ul
   - sezioni nuove proposte;
   - casi dubbi (es. un lavoro di cui non è chiaro se sia medico, una relazione senza "international"/"national", un lavoro che non ricade in nessun tema della mappa).
 - **Verifica:** l'output riassunto di `tools/site/refresh.py` e di `tools/check_site.py`.
-- **File toccati:** l'elenco (da `git diff --stat` e `git status --short`), così che Luca possa controllare il diff prima di caricare.
+- **File toccati:** l'elenco (da `git diff --stat` e `git status --short`).
+- **Pubblicazione:** l'hash del commit e l'esito del push e del deploy di GitHub Pages, oppure "Pubblicazione non eseguita: <motivo>" (in quel caso le modifiche restano nella working tree e Luca le carica lui).
 
-Se non c'era niente da aggiornare, dillo in una riga, esegui comunque `tools/site/refresh.py`, aggiorna `tools/ultimo-aggiornamento.txt` e le metriche Scholar (se leggibili).
+Scrivi il report in `tools/ultimo-report.md` **prima** di pubblicare, con "Pubblicazione: in corso" (così entra nel commit); dopo il push aggiorna solo quella riga nel file (resterà come modifica locale fino al commit successivo) e riporta l'esito nella risposta finale.
+
+Se non c'era niente da aggiornare, dillo in una riga, esegui comunque `tools/site/refresh.py`, aggiorna `tools/ultimo-aggiornamento.txt` e le metriche Scholar (se leggibili), e pubblica se qualcosa è cambiato.
+
+## 16. Pubblicazione (commit e push con GitHub Desktop)
+
+Il push non si può fare dalla shell (sezione 1). Si fa con l'uso del computer (strumenti `computer_*`) nell'app **GitHub Desktop** del Mac, dove Luca ha già fatto l'accesso a GitHub. Il Terminale non serve e non va usato (per l'uso del computer è in sola lettura).
+
+**Prima di cominciare:** `tools/check_site.py` stampa `OK`, `git status --short` mostra solo i file attesi (sezione 14) e il report è salvato. Annota `git rev-parse HEAD` (commit di partenza).
+
+1. **Accesso:** `computer_resolve_access` con `["GitHub Desktop"]`, poi `computer_request_access` con la voce restituita e il motivo "Pubblicare l'aggiornamento mensile del sito con commit e push". Se l'accesso viene negato, non arriva risposta o l'uso del computer non è attivo, **fermati qui**: pubblicazione non eseguita.
+2. **Apri GitHub Desktop** (`computer_open_application`) e lavora con gli strumenti in background (`computer_app_screenshot`, `computer_app_click`, `computer_app_type`). Controlla nello screenshot che *Current Repository* sia `lucadaniello.github.io` e *Current Branch* sia `main`; se no, selezionali dai rispettivi menu a tendina.
+3. **Allinea col remoto:** clicca *Fetch origin*. Se il pulsante diventa *Pull origin* (ci sono commit su GitHub che il Mac non ha), **non fare pull né merge**: fermati, pubblicazione non eseguita ("il remoto ha commit nuovi: serve un pull di Luca").
+4. **Controlla i file** nella colonna *Changes*: devono essere quelli di `git status --short` (più eventuali `.DS_Store`). Se compare un file inatteso, toglici la spunta e segnalalo nel report. `.claude/` è in `.gitignore` e non deve comparire.
+5. **Commit:** nel campo *Summary* scrivi `Aggiornamento mensile AAAA-MM-GG` (con la data di oggi). Nel campo *Description* scrivi in 2–5 righe cosa è cambiato (es. "2 pubblicazioni, 1 convegno, metriche Scholar"), poi una riga vuota e le righe di attribuzione richieste per i commit (`Co-Authored-By: …`). Clicca *Commit 1 file to main* / *Commit N files to main*.
+6. **Push:** clicca *Push origin*. Aspetta qualche secondo e fai uno screenshot: il pulsante deve tornare a *Fetch origin* senza frecce né numeri. Se GitHub Desktop mostra un errore (credenziali, rete, conflitto), riportalo testualmente nel report e fermati.
+7. **Verifica dalla shell:** `git -C "$HOME/mnt/lucadaniello.github.io" rev-parse HEAD` deve essere diverso dal commit di partenza e uguale a `git -C "$HOME/mnt/lucadaniello.github.io" ls-remote origin refs/heads/main`. Poi controlla il deploy (repo pubblica, nessun accesso richiesto): `curl -s "https://api.github.com/repos/lucadaniello/lucadaniello.github.io/actions/runs?per_page=1"` e leggi `head_sha`, `status`, `conclusion` (se è ancora `in_progress`, riprova dopo un minuto, al massimo 5 volte). Riporta nel report hash, esito del push e del deploy.
+8. Chiudi GitHub Desktop solo se l'hai aperto tu.
+
+**Regole:** un solo commit per esecuzione, solo sul branch `main`, mai force push, mai *Discard changes*, *Undo*, *Revert* o modifiche alla history; non toccare le impostazioni di GitHub Desktop né l'account. Se qualcosa non torna, fermati: è meglio lasciare le modifiche a Luca che pubblicare qualcosa di sbagliato.

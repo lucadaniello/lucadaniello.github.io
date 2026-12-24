@@ -8,3 +8,7 @@
 # map sources, downloaded again by tools/site/geo.py when missing
 tools/site/geo/
 __pycache__/
+
+# Claude Code (memorie e handoff locali)
+.claude/
+.DS_Store
