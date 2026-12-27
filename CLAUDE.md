@@ -192,7 +192,7 @@ Una `<section class="pkg" id="…">` per pacchetto (TALL, bibliometrix, themesco
 - a destra `.prose`: frase d'apertura (`.lead`), testo, riquadro di installazione (`.code`), funzioni (`.features`), figura (`.shot`) o riquadro del paper (`.cite-box`).
 
 - **Aggiorna** le cifre di installazione (riga `Installs` della scheda, testo, biosketch in `index.html` e voce del pacchetto nella ricerca rapida in `js/site.js`, es. `'R package & Shiny app · 6,000+ installs'`), i link e il paper di riferimento quando il CV li cambia.
-- **Pacchetto nuovo:** aggiungi una sezione con la stessa struttura, in fondo. Il logo va preso dal sito o dal repository del pacchetto e salvato in `loghi/`; se non lo trovi, metti nel riquadro `.pkg-logo` il nome del pacchetto in testo. La cifra "Open-source R packages" della homepage la aggiorna lo script.
+- **Pacchetto nuovo:** aggiungi una sezione con la stessa struttura, in fondo. Il logo va preso dal sito o dal repository del pacchetto e salvato in `loghi/`; se non lo trovi, metti nel riquadro `.pkg-logo` il nome del pacchetto in testo. La classe `pad` (`.pkg-logo pad`) riduce il logo al 76% del riquadro: usala solo per un logo che arriva fino ai bordi dell'immagine (come TALL); un logo che ha già margini propri (come themescopeR) va senza `pad`, così appare grande come gli altri. La cifra "Open-source R packages" della homepage la aggiorna lo script.
 
 ## 10. Teaching (`teaching.html`)
 
@@ -201,11 +201,11 @@ Una `<section class="pkg" id="…">` per pacchetto (TALL, bibliometrix, themesco
 Un `<li>` per insegnamento nella lista `.course-index`, con titolo inglese (`.en`), titolo italiano (`.it`) e una riga `.meta` con ruolo, anni accademici e corso di laurea:
 
 ```html
-                        <li data-reveal><div><div class="en">Sample Survey Methods <span class="now">This year</span></div><div class="it">Indagini Campionarie</div><div class="meta">Lecturer since 2026/27 · assistant 2023/24–2025/26 · Economics and Business</div></div></li>
+                        <li data-reveal><div><div class="en">Sample Survey Methods</div><div class="it">Indagini Campionarie</div><div class="meta">Lecturer since 2026/27 · assistant 2023/24–2025/26 · Economics and Business</div></div></li>
 ```
 
 - Un insegnamento compare una sola volta, anche se tenuto in più anni o sia come titolare sia come assistente (es. Sample Surveys): unisci i ruoli nella riga `.meta` ("Lecturer since …", "Assistant 2020/21–2024/25").
-- `<span class="now">This year</span>` va sui corsi tenuti nell'anno accademico in corso (nel CV "– ongoing"); toglilo quando il corso non è più in corso.
+- Niente etichetta "This year" sui corsi (Luca l'ha tolta a dicembre 2026): l'anno in corso si legge già nella riga `.meta`.
 - I nuovi insegnamenti vanno in coda, con il titolo italiano preso dalla stessa riga della tabella in `CV_LucaDAniello_IT_v4.tex`.
 
 Corrispondenza tra titoli del CV e titoli del sito (usa sempre quelli del sito):
@@ -276,7 +276,7 @@ Dopo l'anno, in `.since`, va il tipo di gruppo, scelto tra quelli già usati: `D
 
 - **Hero:** nome, ruolo e dipartimento in `.hero-role`. Aggiornali se cambia la posizione (e in quel caso aggiorna anche il footer di tutte le pagine, sezione 7).
 - **Riga "Latest"** sopra il nome: punta sempre al post più recente di `blog.html`; la aggiorna lo script.
-- **Mappa tematica e quattro cifre** (Publications, Co-authors, Conference talks, Open-source R packages): le aggiorna lo script.
+- **Mappa tematica e quattro cifre** (Publications, Co-authors, Conference talks, Open-source R packages): le aggiorna lo script. La didascalia sotto la mappa (`.tm-note`, "The topics of my publications, …") non contiene il numero delle pubblicazioni: non rimetterlo.
 - **Biosketch (`#abstract`):** allinea i fatti al CV (posizione, abilitazione, dottorato, numero di installazioni dei software, ruoli) senza riscrivere lo stile del testo. La riga `.facts` ha tre voci (Position, Qualification, PhD): aggiornale se cambiano.
 - **Contact (`contact.html`):** email istituzionale, indirizzo dell'ufficio, profili accademici (Scholar, ORCID, ResearchGate, Scopus, GitHub, LinkedIn) e siti dei progetti. Aggiorna solo se il CV cambia un link; i profili sono ripetuti nella colonna "Elsewhere" del footer di tutte le pagine.
 

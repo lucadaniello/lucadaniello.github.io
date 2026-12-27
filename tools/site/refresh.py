@@ -167,7 +167,6 @@ desc = 'Thematic map, 2024–26. ' + ' '.join(f"{q} themes: {', '.join(v)}." for
 s = home
 s = sub1(r'(<script type="application/json" id="tmap-data">).*?(</script>)', lambda m: m.group(1) + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + m.group(2), s, 'map data')
 s = sub1(r'(<p class="visually-hidden" id="tm-desc">).*?(</p>)', lambda m: m.group(1) + desc + m.group(2), s, 'map description')
-s = sub1(r'(The topics of my )\d+( publications)', rf'\g<1>{d["total"]}\g<2>', s, 'map note')
 n_pkgs = len(re.findall(r'<section class="pkg" id=', rd('software.html')))
 figs = {'Publications': (n_pubs, ''), 'Co-authors': (n_coauthors // 10 * 10, '+'),
         'Conference talks': (n_conf // 5 * 5, '+'), 'Open-source R packages': (n_pkgs, '')}
