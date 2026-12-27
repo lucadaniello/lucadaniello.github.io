@@ -1,36 +1,38 @@
 # Sito di Luca D'Aniello: istruzioni per l'aggiornamento
 
 Sito accademico personale, statico (HTML/CSS/JS puro, nessuna build), pubblicato con GitHub Pages su <https://lucadaniello.github.io>.
-Una volta al mese un'attività programmata di Claude legge il CV LaTeX di Luca, aggiorna il sito in autonomia e lo pubblica (commit e push su GitHub tramite GitHub Desktop, sezione 16). Questo file contiene tutto quello che serve per farlo.
+Una volta al mese un'attività programmata di Claude legge il CV LaTeX di Luca, aggiorna il sito in autonomia e lo pubblica (commit e push su GitHub, sezione 16). Questo file contiene tutto quello che serve per farlo.
 
 Il sito attuale è online dal 21 dicembre 2026 (carta calda, inchiostro, giallo di Napoli; font Fraunces, Instrument Sans, IBM Plex Mono). Il sito precedente non è più nel repository: resta nella storia git (ultimo commit del vecchio sito: `e61fec9`) e in una copia che Luca conserva fuori dal repo. Non va ripristinato né aggiornato.
 
 ## 1. Dove gira il task e come si lavora
 
-Il task gira in una sessione collegata al Mac di Luca tramite l'app desktop di Claude, che deve essere aperta e online. I file stanno **sul Mac**: lavora lì con la shell del Mac (`device_bash`), dove le cartelle collegate sono montate in `$HOME/mnt/<nome cartella>`.
+Il task è un'**attività programmata locale di Claude Code** (app desktop di Claude, scheda **Code** › **Scheduled**, opzione "Only on this computer"). Gira direttamente sul Mac di Luca, con la radice del repo come cartella di lavoro: usa i normali strumenti di Claude Code (Read, Edit, Write, Bash). Parte solo se l'app è aperta e il Mac è sveglio; se il Mac dormiva all'ora prevista, al risveglio parte un'unica esecuzione di recupero.
 
-| Cosa | Percorso sul Mac | Nella shell del Mac | Accesso |
-|---|---|---|---|
-| Repo del sito | `/Users/lucadaniello/Documents/GitHub/lucadaniello.github.io` | `$HOME/mnt/lucadaniello.github.io` | lettura e scrittura |
-| CV LaTeX | `/Users/lucadaniello/Library/CloudStorage/Dropbox/08. Personali/0. Curriculum Vitae/CV_LD/CV_LaTeX` | `$HOME/mnt/CV_LaTeX` | sola lettura |
-| PDF delle pubblicazioni | `/Users/lucadaniello/Library/CloudStorage/Dropbox/06. Pubblicazioni` | `$HOME/mnt/06. Pubblicazioni` | sola lettura |
+| Cosa | Percorso sul Mac | Accesso |
+|---|---|---|
+| Repo del sito (cartella di lavoro) | `/Users/lucadaniello/Documents/GitHub/lucadaniello.github.io` | lettura e scrittura |
+| CV LaTeX | `/Users/lucadaniello/Library/CloudStorage/Dropbox/08. Personali/0. Curriculum Vitae/CV_LD/CV_LaTeX` | sola lettura |
+| PDF delle pubblicazioni | `/Users/lucadaniello/Library/CloudStorage/Dropbox/06. Pubblicazioni` | sola lettura |
+
+Le due cartelle Dropbox sono fuori dal repo: sono autorizzate in `.claude/settings.local.json` (`additionalDirectories`). Mettile sempre tra virgolette nei comandi (contengono spazi). Se un file Dropbox è solo online, leggerlo lo scarica.
 
 Regole pratiche:
 
-- **Prima di tutto** esegui `ls "$HOME/mnt/"`. Se una delle tre cartelle manca o la shell del Mac non risponde (Mac spento, in stop o app chiusa), **fermati** e rispondi solo: "Aggiornamento non eseguito: <cartella> non raggiungibile". Non clonare il repo da GitHub e non lavorare su una copia nel cloud: le modifiche devono finire nella working tree del Mac.
-- **Modificare i file:** usa `python3` (leggi, modifica, riscrivi) o `sed -i` direttamente sui file del repo. Non riscrivere mai un file intero ricopiandolo dall'output di un comando, che può essere troncato.
-- **Non cancellare file** (nella shell `rm` è bloccato e non serve). I file temporanei vanno in `$HOME/tmp`, mai dentro `mnt/`.
-- **Rete:** la shell del Mac raggiunge GitHub e PyPI, ma **non** Google Scholar, doi.org e i siti degli editori. Per il web usa WebSearch/WebFetch oppure il browser integrato dell'app (strumenti `Claude_Browser`).
-- **PyMuPDF** (per le copertine dai PDF) si installa nella shell del Mac con `pip3 install --user -q pymupdf`.
-- **Immagini prese dal browser:** lo screenshot viene salvato nella sessione cloud. Ritaglialo lì con PIL e copialo nel repo con `device_commit_files` (destinazione: `/Users/lucadaniello/Documents/GitHub/lucadaniello.github.io/assets/blog/<nome>.png`).
-- **Pubblicazione: commit e push li fai tu, ma solo con GitHub Desktop** (sezione 16), dopo che `tools/check_site.py` stampa `OK`. Dalla shell del Mac **non usare mai** `git commit`, `git add`, `git pull`, `git fetch`, `git reset`, `git checkout` o `git stash`: la shell non può cancellare i file di lock di git e lascerebbe la repo bloccata; `git push` è comunque rifiutato dalla piattaforma ("only git clone, git fetch … not git push"). Dalla shell sono ammessi solo comandi git di lettura: `git status`, `git diff`, `git log`, `git rev-parse`, `git ls-remote`.
-- **Se la pubblicazione non riesce** (GitHub Desktop non autorizzato o non risponde, conflitti, errori), lascia le modifiche nella working tree, scrivi il motivo nel report e avvisa Luca: le caricherà lui.
+- **Prima di tutto** controlla che la cartella di lavoro sia il repo (`git rev-parse --show-toplevel`) e che le due cartelle Dropbox esistano (`ls "<percorso>"`). Se una manca, **fermati** e rispondi solo: "Aggiornamento non eseguito: <cartella> non raggiungibile".
+- **Modificare i file:** con Edit/Write oppure `python3` (leggi, modifica, riscrivi). Non riscrivere mai un file intero ricopiandolo dall'output di un comando, che può essere troncato.
+- **Non cancellare file del sito** se non è richiesto da queste istruzioni (es. la card di un preprint diventato articolo). I file temporanei vanno in `/tmp`, mai dentro il repo.
+- **Rete:** per Google Scholar usa Claude in Chrome (sezione 8); per DOI, siti degli editori e ricerche usa WebFetch/WebSearch.
+- **Python:** per le copertine dai PDF servono PyMuPDF e Pillow: `python3 -c "import fitz, PIL"`; se mancano, `pip3 install --user -q pymupdf pillow` (se pip rifiuta con "externally-managed-environment", crea un ambiente: `python3 -m venv /tmp/sitevenv && /tmp/sitevenv/bin/pip install -q pymupdf pillow` e usa `/tmp/sitevenv/bin/python`).
+- **Git:** lo usi normalmente da Bash; sul Mac `gh` è già autenticato come `lucadaniello`. Commit e push solo come descritto nella sezione 16. Mai `git push --force`, `git reset --hard`, `git checkout -- .`, `git clean`, `git stash`, `git rebase` o modifiche alla history. `.claude/` è in `.gitignore` e non va mai committata.
+- **Se la pubblicazione non riesce** (conflitti, errori di rete o di credenziali), lascia le modifiche nella working tree, scrivi il motivo nel report e avvisa Luca (sezione 15): le caricherà lui.
 
 ## 2. Cadenza mensile
 
-Il task è programmato **ogni settimana**, così se il Mac è spento quel giorno, ci riprova la settimana dopo. Il file `tools/ultimo-aggiornamento.txt` fa sì che l'aggiornamento vero avvenga una volta al mese.
+Il task è programmato **ogni settimana** (lunedì mattina), così se il Mac è spento o l'app chiusa, ci riprova all'esecuzione di recupero o la settimana dopo. Il file `tools/ultimo-aggiornamento.txt` fa sì che l'aggiornamento vero avvenga una volta al mese.
 
 - **All'inizio** (dopo il controllo delle cartelle): leggi il file. Se contiene una data di meno di 28 giorni fa, fermati subito senza toccare nulla e rispondi solo "Aggiornamento non dovuto: ultimo il <data>". Se il file manca, procedi.
+- **Poi allinea il repo** (sezione 16, "Prima di modificare").
 - **Alla fine**, prima della pubblicazione (così entra nel commit): scrivici la data di oggi (`AAAA-MM-GG`).
 - **Se Luca chiede esplicitamente di aggiornare adesso**, ignora il controllo dei 28 giorni.
 
@@ -47,11 +49,11 @@ Il task è programmato **ogni settimana**, così se il Mac è spento quel giorno
 
 ## 4. Input
 
-- **CV:** `$HOME/mnt/CV_LaTeX/CV_LucaDAniello_EN_v4.tex`. È il sorgente LaTeX del CV in inglese, sempre aggiornato, ed è l'unica fonte da leggere.
+- **CV:** `/Users/lucadaniello/Library/CloudStorage/Dropbox/08. Personali/0. Curriculum Vitae/CV_LD/CV_LaTeX/CV_LucaDAniello_EN_v4.tex`. È il sorgente LaTeX del CV in inglese, sempre aggiornato, ed è l'unica fonte da leggere.
   - `CV_LucaDAniello_IT_v4.tex` (stessa cartella) serve **solo** per i titoli italiani dei corsi (`.it` in Teaching).
   - Ignora i PDF, i `.log`, i file `cvstyle*.sty`, le cartelle `Archive/` e `img/`.
   - Se il nome del file cambia (es. `_v5.tex`), usa il `.tex` inglese più recente in quella cartella e segnalalo nel report.
-- **PDF delle pubblicazioni:** `$HOME/mnt/06. Pubblicazioni/`.
+- **PDF delle pubblicazioni:** `/Users/lucadaniello/Library/CloudStorage/Dropbox/06. Pubblicazioni/`.
   - Sottocartelle per anno; dentro ogni anno una cartella per lavoro, chiamata `<SIGLA RIVISTA> - <inizio del titolo>` (es. `2026/ERSS - Energy transition as the core/`).
   - I preprint stanno in cartelle `ARXIV - …`, i proceedings in `CONVEGNO …` o `<SIGLA CONVEGNO> - Proceedings`.
   - Se in una cartella ci sono più file, usa la versione pubblicata dall'editore (es. `1-s2.0-…-main.pdf` per Elsevier, oppure il file col titolo dell'articolo). Controlla sulla prima pagina che il titolo corrisponda.
@@ -161,8 +163,8 @@ Quattro blocchi `<div class="pub-group" data-pub-group="…">` = `journal` | `bo
 
 Stanno nel righello in cima a `publications.html` (`.ruler`) e vengono da **Google Scholar**, non dal CV. Google blocca spesso gli accessi automatici, quindi:
 
-1. Apri il profilo Scholar con il browser integrato (`Claude_Browser__preview_start` con l'URL del profilo) e leggi la tabella delle metriche con `Claude_Browser__get_page_text`. Prendi la colonna **"All"** di *Citations* e *h-index*. Poi chiudi la scheda.
-2. Se compare un captcha, una pagina "unusual traffic" / `google.com/sorry`, un errore 429 o il browser non è disponibile, **non insistere e non provare altre strade**: lascia i valori come sono e scrivi nel report "Metriche Scholar non aggiornate: <motivo>", con i valori attuali del sito, così Luca le aggiorna a mano.
+1. Apri il profilo Scholar con **Claude in Chrome** (strumenti `mcp__claude-in-chrome__*`: carica `tabs_context_mcp`, `navigate`, `get_page_text`, `tabs_close_mcp` con un'unica ToolSearch; lavora in una scheda nuova) e leggi la tabella delle metriche con `get_page_text`. Prendi la colonna **"All"** di *Citations* e *h-index*. Poi chiudi la scheda. Se gli strumenti di Chrome non ci sono, prova una sola volta WebFetch sull'URL del profilo.
+2. Se compare un captcha, una pagina "unusual traffic" / `google.com/sorry`, un errore 429 o né Chrome né WebFetch funzionano, **non insistere e non provare altre strade**: lascia i valori come sono e scrivi nel report "Metriche Scholar non aggiornate: <motivo>", con i valori attuali del sito, così Luca le aggiorna a mano.
 3. Se li hai letti, aggiorna i due blocchi del righello: `<div class="n" data-count="15">15</div><div class="l">h-index</div>` e quello delle citazioni (valore esatto, es. `<div class="n" data-count="1234">1,234</div><div class="l">Citations</div>`, senza `data-suffix`). Nel testo `.src` accanto aggiorna "Google Scholar, <Month YYYY>" col mese corrente in inglese.
 
 ### Research Projects (`research.html` › `#projects`)
@@ -326,15 +328,15 @@ Oggi il filtro ha i bottoni Papers, Awards e Milestones. Il tipo `software` ha g
 
 1. **Luca ha fornito immagini** (nel prompt o in una cartella indicata): usale. La prima fa da copertina (`<figure class="article-cover">` per screenshot di documenti o certificati, `<figure class="article-cover photo">` per le foto), le altre vanno nel testo come `<figure>` con `<figcaption>`.
 2. **Nessuna immagine fornita:** crea tu la copertina dall'intestazione della prima pagina del paper (rivista, titolo, autori), come in `assets/blog/refmatch-cover.png`. Puoi aggiungere una figura significativa del paper, con didascalia.
-   - **Prima cerca il PDF** in `$HOME/mnt/06. Pubblicazioni/<anno>/` (per sigla della rivista, inizio del titolo o DOI). Se c'è, nella shell del Mac renderizza la parte alta della prima pagina direttamente in `assets/blog/`:
+   - **Prima cerca il PDF** in `<cartella dei PDF>/<anno>/` (per sigla della rivista, inizio del titolo o DOI). Se c'è, con `python3` renderizza la parte alta della prima pagina direttamente in `assets/blog/`:
      ```python
-     import fitz  # pip3 install --user -q pymupdf
+     import fitz  # PyMuPDF (sezione 1)
      page = fitz.open(pdf)[0]; r = page.rect
      page.get_pixmap(dpi=200, clip=fitz.Rect(r.x0, r.y0, r.x1, r.y0 + r.height * 0.33)).save(out)
      ```
      Regola l'altezza del ritaglio in modo da includere titolo e autori, non l'abstract. Per una figura, usa `clip` sul suo riquadro nella pagina giusta.
-   - **Se il PDF non c'è:** apri la pagina dell'articolo (DOI) nel browser integrato, fai uno screenshot e ritaglia con PIL solo il blocco titolo/autori; poi copialo in `assets/blog/` con `device_commit_files` (sezione 1).
-   - **Controlla sempre l'immagine prima di usarla** (se è sul Mac, portala nella sessione con `device_stage_files` e guardala con Read): deve essere leggibile e non mostrare paywall, captcha, banner dei cookie o errori ("JavaScript is disabled", "Access denied"). Se non va bene, passa al caso 3.
+   - **Se il PDF non c'è:** apri la pagina dell'articolo (DOI) con Claude in Chrome, fai uno screenshot salvato su disco (`save_to_disk`) e ritaglia con Pillow solo il blocco titolo/autori, salvandolo direttamente in `assets/blog/`.
+   - **Controlla sempre l'immagine prima di usarla** (aprila con Read): deve essere leggibile e non mostrare paywall, captcha, banner dei cookie o errori ("JavaScript is disabled", "Access denied"). Se non va bene, passa al caso 3.
 3. **Nessuna immagine utilizzabile:** niente copertina e niente figure. Descrivi la news in modo più dettagliato: contesto, cosa è successo, perché conta, coautori, citazione e link.
 
 Le immagini vanno in `assets/blog/` come `<slug>-cover.png` e `<slug>-<cosa>.png`. Dall'articolo si raggiungono con `../../assets/blog/…`, da `blog.html` con `assets/blog/…`.
@@ -363,16 +365,16 @@ Elenco dei lavori in corso (`.desk`, una voce `<li>` con `.status`, titolo, una 
 
 ## 14. Verifica
 
-Nella shell del Mac, dalla radice del repo, dopo le modifiche:
+Dalla radice del repo, dopo le modifiche:
 
 ```sh
-cd "$HOME/mnt/lucadaniello.github.io" && python3 tools/site/refresh.py && python3 tools/check_site.py
+python3 tools/site/refresh.py && python3 tools/check_site.py
 ```
 
 - `tools/site/refresh.py` ricalcola i dati derivati (mappa tematica, rete dei coautori, cifre e contatori, riga "Latest", post nella ricerca rapida, "Last updated" nei footer; la base della mappa `js/geo.js` se compare un paese nuovo, scaricando i confini da GitHub la prima volta). Stampa i numeri e i file cambiati. Se si ferma con "not found in the page", hai alterato un elemento che lo script cerca: ripristinalo come nei template.
 - `tools/check_site.py` controlla che i tag siano bilanciati in tutte le pagine (blog compreso), che i link e le immagini locali esistano, che non ci siano DOI, titoli, corsi o convegni duplicati, che ogni convegno abbia gli attributi per la mappa, che blog e card coincidano, che ogni tipo del blog abbia colore e filtro, che i dati derivati siano aggiornati e che non siano finiti sul sito dati privati. Se esce con errori, correggili e rilancialo finché stampa `OK`. Riporta nel report i conteggi che stampa e gli eventuali avvisi.
 
-Infine controlla con `git -C "$HOME/mnt/lucadaniello.github.io" diff --stat` e `git -C "$HOME/mnt/lucadaniello.github.io" status --short` che siano cambiati solo i file attesi. I `.DS_Store` modificati o cancellati (li crea il Finder) vanno bene; qualsiasi altro file inatteso blocca la pubblicazione: segnalalo nel report.
+Infine controlla con `git diff --stat` e `git status --short` che siano cambiati solo i file attesi. I `.DS_Store` modificati o cancellati (li crea il Finder) vanno bene; qualsiasi altro file inatteso blocca la pubblicazione: segnalalo nel report.
 
 ## 15. Report finale
 
@@ -391,21 +393,33 @@ Concludi ogni esecuzione con un report in italiano, **salvato anche in `tools/ul
 
 Scrivi il report in `tools/ultimo-report.md` **prima** di pubblicare, con "Pubblicazione: in corso" (così entra nel commit); dopo il push aggiorna solo quella riga nel file (resterà come modifica locale fino al commit successivo) e riporta l'esito nella risposta finale.
 
+**Avviso a Luca:** se il sito è stato aggiornato o qualcosa è andato storto, alla fine manda una notifica del Mac con l'esito in una riga, per esempio:
+
+```sh
+osascript -e 'display notification "Pubblicato 3f2a1bc: 2 pubblicazioni, 1 convegno" with title "Sito aggiornato"'
+```
+
+Se l'aggiornamento non era dovuto, niente notifica.
+
 Se non c'era niente da aggiornare, dillo in una riga, esegui comunque `tools/site/refresh.py`, aggiorna `tools/ultimo-aggiornamento.txt` e le metriche Scholar (se leggibili), e pubblica se qualcosa è cambiato.
 
-## 16. Pubblicazione (commit e push con GitHub Desktop)
+## 16. Pubblicazione (commit e push)
 
-Il push non si può fare dalla shell (sezione 1). Si fa con l'uso del computer (strumenti `computer_*`) nell'app **GitHub Desktop** del Mac, dove Luca ha già fatto l'accesso a GitHub. Il Terminale non serve e non va usato (per l'uso del computer è in sola lettura).
+**Prima di modificare** (all'inizio, subito dopo il controllo dei 28 giorni):
 
-**Prima di cominciare:** `tools/check_site.py` stampa `OK`, `git status --short` mostra solo i file attesi (sezione 14) e il report è salvato. Annota `git rev-parse HEAD` (commit di partenza).
+1. `git rev-parse --abbrev-ref HEAD` deve essere `main`. Se no, Luca sta lavorando su un altro branch: fermati senza modificare nulla e rispondi "Aggiornamento non eseguito: il repo è sul branch <nome>" (con la notifica del Mac).
+2. `git status --short`: annota i file già modificati prima di cominciare. Sono attesi solo `.DS_Store` e `tools/ultimo-report.md` (la riga "Pubblicazione" del mese prima). Se c'è altro, sono lavori di Luca non ancora caricati: aggiorna pure il sito, ma **non pubblicare**, e nel report elenca quei file.
+3. `git fetch origin`, poi `git status -sb`. Se il branch è dietro a `origin/main` (`[behind N]`), esegui `git pull --ff-only`. Se non riesce, fermati senza modificare nulla: pubblicazione non eseguita ("il remoto ha commit che non si possono integrare in avanti: serve Luca").
 
-1. **Accesso:** `computer_resolve_access` con `["GitHub Desktop"]`, poi `computer_request_access` con la voce restituita e il motivo "Pubblicare l'aggiornamento mensile del sito con commit e push". Se l'accesso viene negato, non arriva risposta o l'uso del computer non è attivo, **fermati qui**: pubblicazione non eseguita.
-2. **Apri GitHub Desktop** (`computer_open_application`) e lavora con gli strumenti in background (`computer_app_screenshot`, `computer_app_click`, `computer_app_type`). Controlla nello screenshot che *Current Repository* sia `lucadaniello.github.io` e *Current Branch* sia `main`; se no, selezionali dai rispettivi menu a tendina.
-3. **Allinea col remoto:** clicca *Fetch origin*. Se il pulsante diventa *Pull origin* (ci sono commit su GitHub che il Mac non ha), **non fare pull né merge**: fermati, pubblicazione non eseguita ("il remoto ha commit nuovi: serve un pull di Luca").
-4. **Controlla i file** nella colonna *Changes*: devono essere quelli di `git status --short` (più eventuali `.DS_Store`). Se compare un file inatteso, toglici la spunta e segnalalo nel report. `.claude/` è in `.gitignore` e non deve comparire.
-5. **Commit:** nel campo *Summary* scrivi `Aggiornamento mensile AAAA-MM-GG` (con la data di oggi). Nel campo *Description* scrivi in 2–5 righe cosa è cambiato (es. "2 pubblicazioni, 1 convegno, metriche Scholar"), poi una riga vuota e le righe di attribuzione richieste per i commit (`Co-Authored-By: …`). Clicca *Commit 1 file to main* / *Commit N files to main*.
-6. **Push:** clicca *Push origin*. Aspetta qualche secondo e fai uno screenshot: il pulsante deve tornare a *Fetch origin* senza frecce né numeri. Se GitHub Desktop mostra un errore (credenziali, rete, conflitto), riportalo testualmente nel report e fermati.
-7. **Verifica dalla shell:** `git -C "$HOME/mnt/lucadaniello.github.io" rev-parse HEAD` deve essere diverso dal commit di partenza e uguale a `git -C "$HOME/mnt/lucadaniello.github.io" ls-remote origin refs/heads/main`. Poi controlla il deploy (repo pubblica, nessun accesso richiesto): `curl -s "https://api.github.com/repos/lucadaniello/lucadaniello.github.io/actions/runs?per_page=1"` e leggi `head_sha`, `status`, `conclusion` (se è ancora `in_progress`, riprova dopo un minuto, al massimo 5 volte). Riporta nel report hash, esito del push e del deploy.
-8. Chiudi GitHub Desktop solo se l'hai aperto tu.
+**Dopo la verifica** (sezione 14: `check_site.py` stampa `OK`, `git status --short` mostra solo i file attesi, report salvato):
 
-**Regole:** un solo commit per esecuzione, solo sul branch `main`, mai force push, mai *Discard changes*, *Undo*, *Revert* o modifiche alla history; non toccare le impostazioni di GitHub Desktop né l'account. Se qualcosa non torna, fermati: è meglio lasciare le modifiche a Luca che pubblicare qualcosa di sbagliato.
+4. `git add -A` (`.claude/` e `.DS_Store` nuovi sono ignorati da `.gitignore`), poi `git diff --cached --stat` per ricontrollare.
+5. Commit con un messaggio così:
+   ```sh
+   git commit -m "Aggiornamento mensile AAAA-MM-GG" -m "2–5 righe su cosa è cambiato (es. 2 pubblicazioni, 1 convegno, metriche Scholar)." -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+   ```
+   (con la data di oggi; usa le righe di attribuzione che Claude Code indica per i commit, se ne indica).
+6. `git push origin main`. Se viene rifiutato (il remoto è cambiato nel frattempo), **non** usare force push né rebase: riporta l'errore testualmente nel report e fermati; il commit resta in locale e Luca lo carica lui.
+7. **Verifica:** `git status -sb` non deve dire `ahead`; `git rev-parse HEAD` deve coincidere con `git ls-remote origin refs/heads/main`. Poi controlla il deploy con `gh run list --limit 1` (oppure `curl -s "https://api.github.com/repos/lucadaniello/lucadaniello.github.io/actions/runs?per_page=1"` e leggi `head_sha`, `status`, `conclusion`); se è ancora in corso, riprova dopo un minuto, al massimo 5 volte. Riporta nel report hash, esito del push e del deploy.
+
+**Regole:** un solo commit per esecuzione, solo sul branch `main`, mai force push, rebase, reset o modifiche alla history. Se qualcosa non torna, fermati: è meglio lasciare le modifiche a Luca che pubblicare qualcosa di sbagliato.
