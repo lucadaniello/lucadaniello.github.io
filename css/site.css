@@ -743,62 +743,70 @@ figcaption, .caption {
 }
 .seg button + button { border-left: 1px solid var(--rule-strong); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.netfig { --g-bib: #2366B4; --g-txt: #2A8A4A; --g-hlt: #7B4FA0; --g-tour: #B98300; --g-med: #B23F2A; --g-oth: var(--ink-3); --g-me: var(--marker); }
+.netfig { --g-bib: #2366B4; --g-txt: #2A8A4A; --g-hlt: #7B4FA0; --g-tour: #B98300; --g-med: #B23F2A; --g-oth: var(--ink-3); }
 :root[data-theme="dark"] .netfig { --g-bib: #4A88D4; --g-txt: #3AA05E; --g-hlt: #9672D6; --g-tour: #C08C08; --g-med: #D24F3A; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .netfig { --g-bib: #4A88D4; --g-txt: #3AA05E; --g-hlt: #9672D6; --g-tour: #C08C08; --g-med: #D24F3A; } }
-.net-svg { width: 100%; height: auto; aspect-ratio: 960 / 620; touch-action: manipulation; }
-.net-svg.narrow { aspect-ratio: 600 / 720; }
-.net-svg.narrow .node text { font-size: 19px; stroke-width: 4px; }
-.net-svg.narrow .node.me text { font-size: 24px; }
-.net-svg .edge { fill: none; stroke: var(--ink); stroke-opacity: .08; transition: stroke-opacity .25s, stroke .25s; }
-.net-svg .edge.me { stroke-opacity: .32; }
-.net-svg .edge.me.g-med { stroke-opacity: .12; }
-.net-svg .edge.mm { stroke-opacity: .035; }
-.net-svg .edge.g-bib, .net-svg .node.g-bib circle { stroke: var(--g-bib); }
+.net-svg { display: block; width: 100%; height: auto; aspect-ratio: 960 / 620; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.net-svg.narrow { aspect-ratio: 600 / 760; }
+.net-svg .edge, .net-svg .tie { fill: none; stroke-linecap: round; }
+.net-svg .edge { opacity: .5; transition: opacity .3s ease; }
+.net-svg .edge.g-med { opacity: .22; }
+.net-svg .edge.g-bib { stroke: var(--g-bib); }
+.net-svg .edge.g-txt { stroke: var(--g-txt); }
+.net-svg .edge.g-hlt { stroke: var(--g-hlt); }
+.net-svg .edge.g-tour { stroke: var(--g-tour); }
+.net-svg .edge.g-med { stroke: var(--g-med); }
+.net-svg .edge.g-oth { stroke: var(--g-oth); }
+.net-svg .tie { stroke: var(--ink-3); stroke-width: 1; opacity: .6; }
+.net-svg .node, .net-svg .hub { cursor: grab; outline: none; }
+.net-svg.dragging, .net-svg.dragging .node, .net-svg.dragging .hub { cursor: grabbing; }
+.net-svg .node circle { stroke: var(--card); stroke-width: 2; transition: opacity .3s ease; }
 .net-svg .node.g-bib circle { fill: var(--g-bib); }
-.net-svg .edge.g-txt, .net-svg .node.g-txt circle { stroke: var(--g-txt); }
 .net-svg .node.g-txt circle { fill: var(--g-txt); }
-.net-svg .edge.g-hlt, .net-svg .node.g-hlt circle { stroke: var(--g-hlt); }
 .net-svg .node.g-hlt circle { fill: var(--g-hlt); }
-.net-svg .edge.g-tour, .net-svg .node.g-tour circle { stroke: var(--g-tour); }
 .net-svg .node.g-tour circle { fill: var(--g-tour); }
-.net-svg .edge.g-med, .net-svg .node.g-med circle { stroke: var(--g-med); }
 .net-svg .node.g-med circle { fill: var(--g-med); }
-.net-svg .edge.g-oth, .net-svg .node.g-oth circle { stroke: var(--g-oth); }
 .net-svg .node.g-oth circle { fill: var(--g-oth); }
-.net-svg .node circle { stroke: var(--card) !important; stroke-width: 1.5; transition: opacity .25s; cursor: pointer; }
-.net-svg .node.me circle { fill: var(--marker); stroke: var(--ink) !important; stroke-width: 2; }
-.net-svg .node.g-med:not(.named) circle { opacity: .45; }
+.net-svg .node.g-med:not(.named) circle { fill-opacity: .5; }
 .net-svg .node text {
-    font-family: var(--f-mono); font-size: 10.5px; fill: var(--ink-2);
-    paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round;
-    cursor: pointer; transition: opacity .25s;
+    font-family: var(--f-text); text-anchor: middle; fill: var(--ink);
+    paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round;
+    transition: opacity .4s ease;
 }
-.net-svg .node.me text { font-family: var(--f-display); font-size: 15px; font-style: italic; fill: var(--ink); }
-.net-svg.has-focus .edge { stroke-opacity: .04; }
-.net-svg.has-focus .edge.on { stroke-opacity: .75; stroke: var(--ink); }
-.net-svg.has-focus .node { opacity: .25; }
-.net-svg.has-focus .node.on { opacity: 1; }
-.net-svg.has-focus .node.on circle { opacity: 1; }
-.net-svg.has-focus .node.on text { fill: var(--ink); }
+.net-svg.narrow .node text { stroke-width: 6px; }
+.net-svg .node.g-med text { fill: var(--ink-2); }
+.net-svg .node:hover text, .net-svg .node:focus-visible text { font-weight: 600; }
+.net-svg .node:focus-visible circle { stroke: var(--ink); }
+.net-svg .node.away text { opacity: 0; transition: none; }
+.net-svg .hub circle { fill: var(--marker); stroke: var(--card); stroke-width: 2; }
+.net-svg .hub text { font-family: var(--f-display); font-weight: 500; text-anchor: middle; fill: #1C2433; pointer-events: none; }
+.net-svg .edge.lit { opacity: 1; }
+.net-svg .edge.dim { opacity: .07; }
+.net-svg .node.dim circle, .net-svg .node.dim text { opacity: .13; }
 .net-groups { display: contents; }
-.net-legend small { font-family: var(--f-mono); color: var(--ink-3); margin-left: 2px; }
+.net-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; font-size: .8rem; color: var(--ink-2); margin: 6px 2px 0; }
+.net-legend button {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 0;
+    border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.net-legend button:hover { color: var(--ink); }
+.net-legend button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.net-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .net-legend i.g-bib { background: var(--g-bib); }
 .net-legend i.g-txt { background: var(--g-txt); }
 .net-legend i.g-hlt { background: var(--g-hlt); }
 .net-legend i.g-tour { background: var(--g-tour); }
 .net-legend i.g-med { background: var(--g-med); }
 .net-legend i.g-oth { background: var(--g-oth); }
-.net-legend i.g-me { background: var(--marker); border: 1.5px solid var(--ink); }
-.net-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--ink-2); margin: 6px 2px 0; }
-.net-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .net-tip {
-    position: absolute; pointer-events: none; z-index: 5;
-    background: var(--ink); color: var(--paper); font-size: .78rem; line-height: 1.4;
-    padding: 6px 9px; border-radius: 6px; white-space: nowrap;
-    transform: translate(-50%, calc(-100% - 12px));
+    position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5;
+    width: max-content; max-width: 250px;
+    background: var(--ink); color: var(--paper); font-size: .78rem; line-height: 1.45;
+    padding: 8px 11px; border-radius: 6px;
     opacity: 0; transition: opacity .15s;
 }
+.net-tip b, .net-tip span { display: block; }
+.net-tip span { opacity: .75; }
 .net-tip.is-on { opacity: 1; }
 .net-wrap { position: relative; }
 

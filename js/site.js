@@ -533,29 +533,25 @@
         });
     }
 
-    /* ── Co-authorship network (computed from the list above) ── */
+    /* ── Co-authorship network (computed from the list above) ──
+       Drawn like the network of lucrezialaccetti.github.io: I sit in the middle and
+       a curved line runs to every co-author; topics take turns around me and names
+       never overlap. The drawing opens out of the centre when it comes into view,
+       drifts gently, and every dot can be dragged: the people who wrote with it
+       follow, and everything springs back when it is let go. */
     function initNetwork(cards, setCoauthor) {
         const fig = $('#netfig');
         if (!fig) return;
-        const svg = $('.net-svg', fig);
-        const tip = $('.net-tip', fig);
+        const svg = $('.net-svg', fig), tip = $('.net-tip', fig), frameEl = $('.net-wrap', fig);
+        const ns = 'http://www.w3.org/2000/svg';
+        const mk = (tag, attrs = {}) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+        const f1 = v => v.toFixed(1);
+        const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
         const ME = "d'aniello,l";
-        let W = 960, H = 540, narrow = false;
-        // phones get a portrait drawing with the two communities stacked
-        function dims() {
-            narrow = (svg.getBoundingClientRect().width || 960) < 620;
-            W = narrow ? 600 : 960; H = narrow ? 720 : 620;
-            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-            svg.classList.toggle('narrow', narrow);
-        }
-        let rT = 0;
-        window.addEventListener('resize', () => {
-            clearTimeout(rT);
-            rT = setTimeout(() => { const was = narrow; dims(); if (was !== narrow) draw(); }, 200);
-        });
+        const still = reduceMotion;
 
-        // count joint works and co-occurrences
-        const nodes = new Map(); const edges = new Map();
+        // count joint works, and who wrote with whom
+        const nodes = new Map(), pairs = new Set();
         cards.forEach(c => {
             const ks = [...new Set(c._authors.map(keyOf))];
             c._authors.forEach(n => {
@@ -565,23 +561,7 @@
             const med = c.dataset.med === '1';
             const tg = c.g || (med ? 'med' : 'oth');
             ks.forEach(k => { const nd = nodes.get(k); nd.w++; med ? nd.med++ : nd.stat++; nd.gc[tg] = (nd.gc[tg] || 0) + 1; });
-            for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) {
-                const a = ks[i] < ks[j] ? ks[i] : ks[j], b = ks[i] < ks[j] ? ks[j] : ks[i];
-                const id = a + '|' + b; edges.set(id, (edges.get(id) || 0) + 1);
-            }
-        });
-
-        let minW = 2;
-        const segBtns = $$('.seg button', fig);
-        segBtns.forEach(b => b.addEventListener('click', () => {
-            minW = +b.dataset.min;
-            segBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-            draw();
-        }));
-        document.addEventListener('coauthor', e => {
-            const a = e.detail;
-            svg.classList.toggle('has-focus', !!a);
-            if (a) focus(a.key, true); else clearFocus();
+            ks.forEach(a => ks.forEach(b => { if (a !== b) pairs.add(a + '|' + b); }));
         });
 
         // each co-author takes the broad topic of most of our joint papers
@@ -590,198 +570,372 @@
             ['hlt', 'Health systems & academic hospitals'], ['tour', 'Tourism & sustainability'],
             ['oth', 'Other topics'], ['med', 'Oral medicine']
         ];
-        const GORDER = GROUPS.map(g => g[0]);
+        const GORDER = GROUPS.map(g => g[0]), GNAME = Object.fromEntries(GROUPS);
         // in oral medicine only these names are written; the others stay small and quiet
         const SHOW_MED = new Set(['adamo,d', 'calabria,e', 'canfora,f', 'celentano,a']);
-        nodes.forEach(n => {
-            if (n.key === ME) { n.g = 'me'; return; }
+        const people = [...nodes.values()].filter(n => n.key !== ME);
+        people.forEach(n => {
             // oral medicine only for people whose joint papers are mostly medical
             if (n.med && n.med >= n.stat) { n.g = 'med'; return; }
             const own = GORDER.filter(g => g !== 'med');
             n.g = own.reduce((best, g) => ((n.gc[g] || 0) > (n.gc[best] || 0) ? g : best), own[0]);
             if (!n.gc[n.g]) n.g = 'oth';
         });
-        const wmax = Math.max(2, ...[...nodes.values()].filter(n => n.key !== ME).map(n => n.w));
 
-        let N = [], E = [], focusKey = null;
-        function draw() {
-            N = [...nodes.values()].filter(n => n.key === ME || n.w >= minW);
-            const keep = new Set(N.map(n => n.key));
-            E = [...edges.entries()].map(([id, w]) => { const [a, b] = id.split('|'); return { a, b, w }; })
-                .filter(e => keep.has(e.a) && keep.has(e.b));
-            layout();
-            render();
+        // the drawing starts from the filter pressed in the page (Everyone)
+        let W = 960, H = 620, narrow = false, minW = +($('.seg button[aria-pressed="true"]', fig)?.dataset.min || 1), chosen = null;
+        let N = [], ties = [], gTies = null, hovered = null, drag = null, justDragged = false;
+        const hub = { ox: 0, oy: 0, vx: 0, vy: 0 };
+        // phones get a portrait drawing, with oral medicine at the bottom
+        function dims() {
+            narrow = (svg.getBoundingClientRect().width || 960) < 620;
+            W = narrow ? 600 : 960; H = narrow ? 760 : 620;
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.classList.toggle('narrow', narrow);
         }
 
-        // an organic ego network: I sit in the middle and each co-author hangs on a
-        // spring that gets shorter with every paper we wrote together; each topic
-        // gathers around its own spot, and oral medicine stays compact on one side
-        const SPOTS = {   // [x, y] as shares of the drawing: wide, then narrow
-            bib: [[.25, .42], [.24, .2]], txt: [[.33, .84], [.78, .2]], tour: [[.34, .1], [.12, .5]],
-            hlt: [[.55, .08], [.88, .5]], oth: [[.55, .92], [.5, .05]], med: [[.86, .5], [.5, .87]]
-        };
+        // names are measured in the font of the page, so that the layout can keep them apart
+        const FONT = getComputedStyle(fig).getPropertyValue('--f-text').trim() || 'sans-serif';
+        const ctx = document.createElement('canvas').getContext('2d');
+        const textW = (s, px) => { ctx.font = `${px}px ${FONT}`; return ctx.measureText(s).width; };
+
+        // the line from the centre to (x, y): a cubic that bends to one side
+        const BENDS = [.3, -.3, .5, -.5, .72, -.72, .12, -.12];
+        function ctrl(x, y, bend, cx, cy) {
+            const dx = x - cx, dy = y - cy;
+            return [cx + .42 * (dx - bend * dy), cy + .42 * (dy + bend * dx), cx + .8 * dx - .34 * bend * dy, cy + .8 * dy + .34 * bend * dx];
+        }
+
         function layout() {
-            const me = N.find(n => n.key === ME);
-            const cx = W * (narrow ? .5 : .54), cy = H * (narrow ? .46 : .5);
-            me.x = cx; me.y = cy; me.r = 14;
-            const others = N.filter(n => n !== me);
-            let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-            others.forEach(n => {
-                const sp = (SPOTS[n.g] || SPOTS.oth)[narrow ? 1 : 0];
-                n.sx = sp[0] * W; n.sy = sp[1] * H;
-                n.x = n.sx + (rnd() - .5) * 140; n.y = n.sy + (rnd() - .5) * 140;
-                n.r = n.g === 'med' ? 2.5 + Math.sqrt(n.w) * 1.45 : 3.6 + Math.sqrt(n.w) * 2.3;
-                n.room = n.g === 'med' && !SHOW_MED.has(n.key) ? 3 : (minW > 1 || n.w >= 2 ? 12 : 6);
+            const s = narrow ? 1.35 : 1, fs = narrow ? 21 : 14;
+            const CX = W / 2, CY = H * .49;
+            Object.assign(hub, { bx: CX, by: CY, r: 40 * s, fs: narrow ? 20 : 15 });
+            let seed = 41; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+            const wmin = Math.min(...N.map(n => n.w)), wmax = Math.max(wmin + 1, ...N.map(n => n.w));
+            N.forEach(n => {
+                const med = n.g === 'med';
+                n.r = (med ? 3 + 2.1 * Math.sqrt(n.w) : 5 + 3 * Math.sqrt(n.w)) * s;
+                // on phones the people with a single joint work are dots without a name
+                n.named = med ? SHOW_MED.has(n.key) : !(narrow && n.w < 2);
+                n.label = n.name.replace(/,.*/, '');
+                n.fs = fs; n.ty = n.r + fs;
+                n.hw = n.named ? Math.max(n.r, textW(n.label, fs) / 2) + 6 * s : n.r + 2.5 * s;
+                n.hh = n.named ? n.r + fs + 2 : n.r + 2.5 * s;
             });
-            const byKey = new Map(N.map(n => [n.key, n]));
-            const links = E.filter(e => e.a !== ME && e.b !== ME).map(e => [byKey.get(e.a), byKey.get(e.b), e.w]);
-            const k = Math.sqrt((W * H) / Math.max(N.length, 10)) * .7;
-            const len = n => (80 + 220 * (1 - Math.log(n.w) / Math.log(wmax))) * (n.g === 'med' ? .85 : 1);
-            const IT = 450;
+            // around the circle: one topic after the other, the most frequent co-authors in the middle of theirs
+            const order = [];
+            GORDER.forEach(g => {
+                const line = [];
+                N.filter(n => n.g === g).sort((a, b) => b.w - a.w || a.label.localeCompare(b.label))
+                    .forEach((n, i) => (i % 2 ? line.unshift(n) : line.push(n)));
+                order.push(...line);
+            });
+            // each person takes an arc as wide as their name, and oral medicine at most a third of the circle
+            const topics = GORDER.filter(g => order.some(n => n.g === g));
+            const gap = .8 * order.reduce((t, n) => t + n.hw, 0) / Math.max(1, order.length);
+            const medR = order.filter(n => n.g === 'med').reduce((t, n) => t + n.hw, 0);
+            const othR = order.filter(n => n.g !== 'med').reduce((t, n) => t + n.hw, 0) + gap * topics.length;
+            const squeeze = order.some(n => n.g !== 'med') && medR / (medR + othR) > .34 ? .34 * othR / (.66 * medR) : 1;
+            const room = n => n.hw * (n.g === 'med' ? squeeze : 1);
+            let at = 0, last = null, medFrom = null;
+            order.forEach(n => {
+                if (n.g !== last) { at += gap; last = n.g; if (n.g === 'med') medFrom = at; }
+                n.mid = at + room(n) / 2; at += room(n);
+            });
+            const k = 2 * Math.PI / at;
+            // turn the circle so that oral medicine sits on the right (at the bottom on phones)
+            const a0 = medFrom === null ? 2.06 : (narrow ? Math.PI / 2 : 0) - k * (medFrom + medR * squeeze / 2);
+            const RX = W / 2 * .93, RY = H / 2 * .9;
+            order.forEach((n, i) => {
+                const a = a0 + k * n.mid + (rnd() - .5) * Math.min(.18, k * room(n));
+                // the more joint works, the closer to me; the others spread out to fill the space
+                const near = Math.log(n.w / wmin) / Math.log(wmax / wmin);
+                const f = .36 + .64 * (1 - near) * (.15 + .85 * ((i * .618034 + rnd() * .25) % 1));
+                n.hx = CX + RX * f * Math.cos(a); n.hy = CY + RY * f * Math.sin(a);
+                n.bx = n.hx; n.by = n.hy;
+            });
+            // a few hundred rounds: everybody keeps near their spot, boxes (dot and name) push each other apart
+            const IT = 420;
             for (let it = 0; it < IT; it++) {
-                const t = 1 - it / IT;
-                others.forEach(n => { n.vx = 0; n.vy = 0; });
-                for (let i = 0; i < others.length; i++) for (let j = i + 1; j < others.length; j++) {
-                    const a = others[i], b = others[j];
-                    let dx = a.x - b.x, dy = a.y - b.y; const d = Math.hypot(dx, dy) || .01;
-                    if (d > 3 * k) continue;
-                    // co-authors push each other away; medical ones less, so they stay a compact cloud
-                    let f = (k * k) / d * (a.g === 'med' && b.g === 'med' ? .3 : 1);
-                    const minD = a.r + b.r + Math.max(a.room, b.room);
-                    if (d < minD) f += (minD - d) * 40;
-                    dx /= d; dy /= d;
-                    a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+                const cool = 1 - it / IT;
+                order.forEach(n => { n.bx += .05 * cool * (n.hx - n.bx); n.by += .05 * cool * (n.hy - n.by); });
+                for (let i = 0; i < order.length; i++) {
+                    const a = order[i];
+                    for (let j = i + 1; j < order.length; j++) {
+                        const b = order[j], dx = b.bx - a.bx, dy = b.by - a.by;
+                        const ox = a.hw + b.hw - Math.abs(dx), oy = a.hh + b.hh - Math.abs(dy);
+                        if (ox <= 0 || oy <= 0) continue;
+                        if (ox * .8 < oy) { const m = (dx < 0 ? -1 : 1) * ox * .26; a.bx -= m; b.bx += m; }
+                        else { const m = (dy < 0 ? -1 : 1) * oy * .26; a.by -= m; b.by += m; }
+                    }
                 }
-                others.forEach(n => {
-                    // a spring to me, shorter for frequent co-authors
-                    const dx = n.x - cx, dy = n.y - cy, d = Math.hypot(dx, dy) || .01, f = (d - len(n)) * 1.4;
-                    n.vx -= dx / d * f; n.vy -= dy / d * f;
-                    if (d < me.r + n.r + 18) { n.vx += dx / d * 400; n.vy += dy / d * 400; }
-                    // and a pull towards the spot of the topic
-                    const p = n.g === 'med' ? 2 : 1.2;
-                    n.vx += (n.sx - n.x) * p; n.vy += (n.sy - n.y) * p;
-                });
-                links.forEach(([a, b, w]) => {
-                    // people who wrote together are drawn together
-                    let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy) || .01;
-                    const f = d * d / k * (.04 + .02 * Math.min(w, 4));
-                    dx /= d; dy /= d;
-                    a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
-                });
-                others.forEach(n => {
-                    const v = Math.hypot(n.vx, n.vy) || 1, step = Math.min(v, 30 * t + .5);
-                    n.x += n.vx / v * step; n.y += n.vy / v * step;
+                order.forEach(n => {
+                    const dx = n.bx - CX, dy = n.by - CY, d = Math.hypot(dx, dy) || 1;
+                    const need = hub.r + 34 * s + Math.max(n.r, n.hw * Math.abs(dx) / d);
+                    if (d < need) { n.bx = CX + dx / d * need; n.by = CY + dy / d * need; }
+                    n.bx = Math.min(Math.max(n.bx, n.hw + 4), W - n.hw - 4);
+                    n.by = Math.min(Math.max(n.by, n.hh), H - n.hh - 8);
                 });
             }
-            // fit the drawing to the box around me, leaving room for the names
-            if (!others.length) return;
-            const mL = narrow ? 40 : 90, mR = narrow ? 40 : 110, mT = narrow ? 30 : 26, mB = narrow ? 40 : 26;
-            const sx = Math.min(...others.map(n => (n.x < cx ? (cx - mL) / Math.max(1, cx - n.x) : (W - mR - cx) / Math.max(1, n.x - cx))));
-            const sy = Math.min(...others.map(n => (n.y < cy ? (cy - mT) / Math.max(1, cy - n.y) : (H - mB - cy) / Math.max(1, n.y - cy))));
-            const s = Math.min(sx, sy * 1.6), t2 = Math.min(sy, sx * 1.6);
-            others.forEach(n => { n.x = cx + (n.x - cx) * s; n.y = cy + (n.y - cy) * t2; });
+            // with few people the drawing is stretched around me, so that it fills the box
+            let fit = 1.35;
+            order.forEach(n => {
+                const dx = n.bx - CX, dy = n.by - CY;
+                if (Math.abs(dx) > 1) fit = Math.min(fit, (dx > 0 ? W - n.hw - 4 - CX : CX - n.hw - 4) / Math.abs(dx));
+                if (Math.abs(dy) > 1) fit = Math.min(fit, (dy > 0 ? H - n.hh - 8 - CY : CY - n.hh) / Math.abs(dy));
+            });
+            if (fit > 1) order.forEach(n => { n.bx = CX + (n.bx - CX) * fit; n.by = CY + (n.by - CY) * fit; });
+            // a name that still overlaps a busier co-author loses its label (the tooltip still has it)
+            const clash = (a, b) => Math.abs(a.bx - b.bx) < a.hw + b.hw - 2 && Math.abs(a.by - b.by) < a.hh + b.hh - 2;
+            const placed = [];
+            order.slice().sort((a, b) => b.w - a.w).forEach(n => {
+                if (n.named && !SHOW_MED.has(n.key) && placed.some(m => clash(n, m))) { n.named = false; n.hw = n.hh = n.r + 2.5 * s; }
+                placed.push(n);
+            });
+            // each line bends the way that crosses the fewest other people
+            order.forEach(n => {
+                let best = null;
+                BENDS.forEach((b, j) => {
+                    const c = ctrl(n.bx, n.by, b, CX, CY);
+                    let hits = j * .12;
+                    for (let q = 3; q < 24; q++) {
+                        const t = q / 25, u = 1 - t;
+                        const qx = u * u * u * CX + 3 * u * u * t * c[0] + 3 * u * t * t * c[2] + t * t * t * n.bx;
+                        const qy = u * u * u * CY + 3 * u * u * t * c[1] + 3 * u * t * t * c[3] + t * t * t * n.by;
+                        order.forEach(o => {
+                            if (o === n || Math.abs(qx - o.bx) >= (o.named ? o.hw - 6 * s : o.r + 3)) return;
+                            const dy = qy - o.by;
+                            if (dy > -o.r - 3 && dy < (o.named ? o.ty + 5 : o.r + 3)) hits++;
+                        });
+                    }
+                    if (!best || hits < best[0]) best = [hits, b];
+                });
+                n.bend = best[1];
+            });
+            N.forEach(n => { n.team = new Set(N.filter(m => m !== n && pairs.has(n.key + '|' + m.key))); });
         }
 
         function render() {
-            const ns = 'http://www.w3.org/2000/svg';
-            const mk = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-            const f = v => v.toFixed(1), me = N.find(n => n.key === ME);
             svg.innerHTML = '';
-            const gE = mk('g', {}), gN = mk('g', {});
-            svg.append(gE, gN);
-            const pos = new Map(N.map(n => [n.key, n]));
-            // every link bends the same way, by a share of its length
-            const curve = (a, b, bend) => {
-                const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
-                return `M${f(a.x)} ${f(a.y)} Q${f(mx - dy * bend)} ${f(my + dx * bend)} ${f(b.x)} ${f(b.y)}`;
-            };
-            E.forEach(e => {
-                const a = pos.get(e.a), b = pos.get(e.b), withMe = e.a === ME || e.b === ME, o = withMe ? (e.a === ME ? b : a) : null;
-                const p = mk('path', { d: withMe ? curve(me, o, .14) : curve(a, b, .2),
-                    class: 'edge' + (withMe ? ' me g-' + o.g : (a.g === 'med' || b.g === 'med' ? ' mm' : '')),
-                    'stroke-width': (0.5 + Math.sqrt(e.w) * 0.55).toFixed(2) });
-                p.dataset.a = e.a; p.dataset.b = e.b;
-                gE.appendChild(p);
+            hovered = null; ties = [];
+            tip && tip.classList.remove('is-on');
+            const s = narrow ? 1.35 : 1;
+            gTies = mk('g');
+            const gE = mk('g'), gN = mk('g');
+            hub.el = mk('g', { class: 'hub' });
+            hub.el.appendChild(mk('circle', { r: f1(hub.r) }));
+            ['Luca', 'D’Aniello'].forEach((t, i) => {
+                const e = mk('text', { y: f1(hub.fs * (i ? .93 : -.2)), 'font-size': hub.fs });
+                e.textContent = t; hub.el.appendChild(e);
             });
-            const wants = n => n.key === ME || n.g !== 'med' || SHOW_MED.has(n.key);   // names that find no room stay hidden
-            N.slice().sort((a, b) => a.w - b.w).forEach(n => {
-                const named = n.g !== 'med' || SHOW_MED.has(n.key);
-                const g = mk('g', { class: `node g-${n.g}${n.key === ME ? ' me' : ''}${named ? ' named' : ''}`, transform: `translate(${f(n.x)} ${f(n.y)})`,
-                    tabindex: n.key === ME ? '-1' : '0', role: 'button', 'aria-label': `${n.name}: ${n.w} joint ${n.w === 1 ? 'work' : 'works'}` });
-                g.dataset.key = n.key;
-                g.appendChild(mk('circle', { r: f(n.r) }));
-                n.t = null;
-                if (wants(n)) { n.t = mk('text', {}); n.t.textContent = n.key === ME ? 'Luca' : n.name.replace(/,.*/, ''); g.appendChild(n.t); }
-                gN.appendChild(g);
-                if (n.key === ME) return;
-                g.addEventListener('mouseenter', () => { focus(n.key); showTip(n); });
-                g.addEventListener('mouseleave', () => { if (!focusKey) clearFocus(); else focus(focusKey, true); hideTip(); });
-                g.addEventListener('focus', () => { focus(n.key); showTip(n); });
-                g.addEventListener('blur', () => { if (!focusKey) clearFocus(); hideTip(); });
+            // the busiest co-authors are drawn last, on top; I sit above everybody, so the opening starts under me
+            svg.append(gTies, gE, gN, hub.el);
+            N.forEach((n, i) => {
+                n.edge = mk('path', { class: `edge g-${n.g}`, 'stroke-width': ((1 + .8 * Math.sqrt(n.w)) * s).toFixed(2) });
+                gE.appendChild(n.edge);
+                n.el = mk('g', { class: `node g-${n.g}${n.named ? ' named' : ''}`, tabindex: '0', role: 'button',
+                    'aria-label': `${n.name}: ${n.w} joint ${n.w === 1 ? 'work' : 'works'}` });
+                n.el.appendChild(mk('circle', { r: f1(n.r) }));
+                if (n.named) { const t = mk('text', { y: f1(n.ty), 'font-size': n.fs }); t.textContent = n.label; n.el.appendChild(t); }
+                gN.appendChild(n.el);
+                Object.assign(n, { x: n.bx, y: n.by, ox: 0, oy: 0, vx: 0, vy: 0, wait: 0, reveal: 0, opening: false, phase: i * 2.4, pace: .00042 + (i % 7) * .00005 });
+                n.el.addEventListener('pointerenter', () => { if (!drag) show(n); });
+                n.el.addEventListener('pointerleave', hide);
+                n.el.addEventListener('focus', () => { if (!drag) show(n); });
+                n.el.addEventListener('blur', hide);
                 const pick = () => setCoauthor({ key: n.key, name: n.name });
-                g.addEventListener('click', pick);
-                g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+                n.el.addEventListener('click', () => { if (!justDragged) pick(); });
+                n.el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+                draggable(n);
             });
-            // names: the most frequent co-authors first, each on a free side of its dot
-            const dots = N.map(n => [n.x - n.r - 2, n.y - n.r - 2, n.x + n.r + 2, n.y + n.r + 2]), taken = [];
-            const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-            N.filter(n => n.t).sort((a, b) => (b === me) - (a === me) || b.w - a.w).forEach(n => {
-                const tw = n.t.getComputedTextLength() || n.t.textContent.length * 6.5, th = narrow ? 20 : 13, o = n.r + 5;
-                const opts = n === me ? [['middle', 0, n.r + (narrow ? 26 : 19)]]
-                    : [['start', o, th * .32], ['end', -o, th * .32], ['middle', 0, -(n.r + 5)], ['middle', 0, n.r + 5 + th * .8]];
-                const box = ([an, dx, dy]) => {
-                    const x0 = n.x + dx - (an === 'end' ? tw : an === 'middle' ? tw / 2 : 0), y1 = n.y + dy + th * .25;
-                    return [x0 - 2, y1 - th, x0 + tw + 2, y1];
-                };
-                let fit = opts.find(op => {
-                    const b = box(op);
-                    return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= H - 2
-                        && !dots.some((c, i) => N[i] !== n && hit(b, c)) && !taken.some(p => hit(b, p));
-                });
-                if (!fit && (n === me || n.g === 'med')) fit = opts[0];   // me and the few medical names always show
-                if (!fit) { n.t.remove(); return; }
-                taken.push(box(fit));
-                n.t.setAttribute('text-anchor', fit[0]); n.t.setAttribute('x', f(fit[1])); n.t.setAttribute('y', f(fit[2]));
+            Object.assign(hub, { x: hub.bx, y: hub.by, ox: 0, oy: 0, vx: 0, vy: 0 });
+            draggable(hub);
+            legend();
+            paint();
+        }
+
+        // ── motion: springs, a gentle drift, and the loop that runs only while the drawing is on screen
+        function draw(t) {
+            hub.x = hub.bx + hub.ox; hub.y = hub.by + hub.oy;
+            hub.el.setAttribute('transform', `translate(${f1(hub.x)} ${f1(hub.y)})`);
+            const ax = narrow ? 8 : 5.5, ay = narrow ? 7 : 4.5;
+            N.forEach(n => {
+                const held = still || (drag && drag.moved && drag.n === n);
+                n.x = n.bx + n.ox + (held ? 0 : ax * Math.sin(t * n.pace + n.phase));
+                n.y = n.by + n.oy + (held ? 0 : ay * Math.cos(t * n.pace * 1.3 + n.phase));
+                n.el.setAttribute('transform', `translate(${f1(n.x)} ${f1(n.y)})`);
+                const c = ctrl(n.x, n.y, n.bend, hub.x, hub.y);
+                n.edge.setAttribute('d', `M${f1(hub.x)} ${f1(hub.y)}C${f1(c[0])} ${f1(c[1])} ${f1(c[2])} ${f1(c[3])} ${f1(n.x)} ${f1(n.y)}`);
             });
-            const lg = $('.net-groups', fig);
-            if (lg) {
-                const cnt = g => N.filter(n => n.g === g).length;
-                lg.innerHTML = '<span><i class="g-me"></i>Me</span>' + GROUPS.filter(([g]) => cnt(g))
-                    .map(([g, t]) => `<span><i class="g-${g}"></i>${t} <small>${cnt(g)}</small></span>`).join('');
+            ties.forEach(l => {
+                const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
+                l.el.setAttribute('d', `M${f1(l.a.x)} ${f1(l.a.y)}Q${f1(l.a.x + dx / 2 - dy * .16)} ${f1(l.a.y + dy / 2 + dx * .16)} ${f1(l.b.x)} ${f1(l.b.y)}`);
+            });
+        }
+        // the opening uses a softer spring, about a fifth slower than the one after a drag
+        function spring(o, tx, ty) {
+            const k = o.opening ? .0135 : .02, fr = o.opening ? .856 : .83;
+            o.vx = (o.vx + (tx - o.ox) * k) * fr;
+            o.vy = (o.vy + (ty - o.oy) * k) * fr;
+            o.ox += o.vx; o.oy += o.vy;
+            if (o.opening && Math.abs(o.ox) + Math.abs(o.oy) + Math.abs(o.vx) + Math.abs(o.vy) < .5) o.opening = false;
+        }
+        function step() {
+            const d = drag && drag.moved ? drag.n : null;
+            if (d !== hub) spring(hub, 0, 0);
+            N.forEach(n => {
+                if (n === d) return;
+                // the name appears a few steps after the dot has set off
+                if (n.wait > 0) { if (--n.wait === 0) n.reveal = 9; return; }
+                if (n.reveal > 0 && --n.reveal === 0) n.el.classList.remove('away');
+                // the co-authors of the dot being dragged follow it, everybody else a little
+                const pull = !d ? 0 : d === hub ? .45 : n.team.has(d) ? .3 : .05;
+                spring(n, d ? d.ox * pull : 0, d ? d.oy * pull : 0);
+            });
+        }
+        let running = false, onScreen = false, opened = still, last = 0, debt = 0, clock = 0;
+        const calm = o => Math.abs(o.ox) + Math.abs(o.oy) + Math.abs(o.vx) + Math.abs(o.vy) < .1;
+        function loop(t) {
+            if (!onScreen) { running = false; return; }
+            debt = Math.min(debt + (last ? t - last : 16), 60);
+            last = t; clock = t;
+            while (debt >= 16) { step(); debt -= 16; }
+            draw(t);
+            if (still && !drag && calm(hub) && N.every(calm)) { running = false; return; }
+            requestAnimationFrame(loop);
+        }
+        function run() { if (!running && onScreen) { running = true; last = 0; requestAnimationFrame(loop); } }
+        // before the opening everybody waits inside the centre; then they leave it, the nearest first
+        function close() {
+            N.forEach(n => { n.ox = hub.bx - n.bx; n.oy = hub.by - n.by; n.vx = n.vy = 0; n.wait = Infinity; n.el.classList.add('away'); });
+        }
+        function open() {
+            opened = true;
+            const unit = W / 75;
+            N.forEach(n => { n.opening = true; n.wait = 5 + Math.round(Math.hypot(n.bx - hub.bx, n.by - hub.by) / unit); });
+        }
+
+        // ── highlight: hover a dot to see who else wrote with it, or pick a topic in the legend
+        function paint() {
+            ties.forEach(l => l.el.remove());
+            ties = [];
+            const h = hovered;
+            N.forEach(n => {
+                const main = h === n, mate = !!h && h.team.has(n);
+                const on = h ? main || mate : !chosen || n.g === chosen;
+                n.el.classList.toggle('dim', !on);
+                n.edge.classList.toggle('dim', h ? !main : !on);
+                n.edge.classList.toggle('lit', main || (!h && !!chosen && on));
+                if (mate) { const el = mk('path', { class: 'tie' }); gTies.appendChild(el); ties.push({ el, a: h, b: n }); }
+            });
+            if (!running) draw(clock);
+        }
+        function show(n) {
+            hovered = n;
+            if (tip) {
+                tip.innerHTML = `<b>${esc(n.name)}</b><span>${esc(GNAME[n.g])}</span><span>${n.w} joint ${n.w === 1 ? 'work' : 'works'} · click to see them</span>`;
+                tip.classList.add('is-on');
+                // the tooltip opens towards the centre, clear of the name
+                const f = frameEl.getBoundingClientRect(), c = $('circle', n.el).getBoundingClientRect();
+                const x = c.left + c.width / 2 < f.left + f.width / 2 ? c.right - f.left + 12 : c.left - f.left - tip.offsetWidth - 12;
+                tip.style.left = Math.min(Math.max(4, x), Math.max(4, f.width - tip.offsetWidth - 4)) + 'px';
+                tip.style.top = Math.max(4, c.top + c.height / 2 - f.top - tip.offsetHeight - 6) + 'px';
             }
-            if (focusKey) focus(focusKey, true);
+            paint();
+        }
+        function hide() {
+            if (drag && drag.moved) return;
+            hovered = null;
+            tip && tip.classList.remove('is-on');
+            paint();
         }
 
-        function focus(key, sticky) {
-            if (sticky) focusKey = key;
-            svg.classList.add('has-focus');
-            const on = new Set([key, ME]);
-            $$('.edge', svg).forEach(l => {
-                const hit = l.dataset.a === key || l.dataset.b === key;
-                l.classList.toggle('on', hit);
-                if (hit) { on.add(l.dataset.a); on.add(l.dataset.b); }
+        // ── dragging with the mouse or a pen (on touch screens the finger scrolls the page)
+        function point(ev) {
+            const m = svg.getScreenCTM();
+            return { x: (ev.clientX - m.e) / m.a, y: (ev.clientY - m.f) / m.d };
+        }
+        function draggable(n) {
+            n.el.addEventListener('pointerdown', ev => {
+                if (ev.pointerType === 'touch' || ev.button) return;
+                ev.preventDefault();
+                const p = point(ev);
+                drag = { n, dx: n.x - p.x, dy: n.y - p.y, sx: ev.clientX, sy: ev.clientY, moved: false };
+                n.el.setPointerCapture(ev.pointerId);
             });
-            $$('.node', svg).forEach(g => g.classList.toggle('on', on.has(g.dataset.key)));
+            n.el.addEventListener('pointermove', ev => {
+                if (!drag || drag.n !== n) return;
+                if (!drag.moved) {
+                    if (Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 4) return;
+                    drag.moved = true;
+                    svg.classList.add('dragging');
+                    tip && tip.classList.remove('is-on');
+                    run();
+                }
+                const p = point(ev);
+                n.ox = p.x + drag.dx - n.bx; n.oy = p.y + drag.dy - n.by;
+                n.vx = n.vy = 0;
+            });
+            ['pointerup', 'pointercancel'].forEach(type => n.el.addEventListener(type, () => {
+                if (!drag || drag.n !== n) return;
+                const moved = drag.moved;
+                drag = null;
+                svg.classList.remove('dragging');
+                // a drag is not a click
+                if (moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); hide(); }
+            }));
         }
-        function clearFocus() {
-            focusKey = null;
-            svg.classList.remove('has-focus');
-            $$('.edge.on, .node.on', svg).forEach(x => x.classList.remove('on'));
-        }
-        function showTip(n) {
-            if (!tip) return;
-            const b = svg.getBoundingClientRect(), w = fig.querySelector('.net-wrap').getBoundingClientRect();
-            tip.innerHTML = `<b>${n.name}</b><br>${n.w} joint ${n.w === 1 ? 'work' : 'works'} · click to see them`;
-            tip.style.left = (b.left - w.left + n.x / W * b.width) + 'px';
-            tip.style.top = (b.top - w.top + n.y / H * b.height - n.r) + 'px';
-            tip.classList.add('is-on');
-        }
-        function hideTip() { tip && tip.classList.remove('is-on'); }
 
+        function legend() {
+            const lg = $('.net-groups', fig);
+            if (!lg) return;
+            const here = GROUPS.filter(([g]) => N.some(n => n.g === g));
+            if (!here.some(([g]) => g === chosen)) chosen = null;
+            lg.innerHTML = here.map(([g, t]) => `<button type="button" data-g="${g}" aria-pressed="${g === chosen}"><i class="g-${g}"></i>${esc(t)}</button>`).join('');
+            $$('button', lg).forEach(b => b.addEventListener('click', () => {
+                chosen = chosen === b.dataset.g ? null : b.dataset.g;
+                $$('button', lg).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.g === chosen)));
+                paint();
+            }));
+        }
+
+        // build the drawing; with `replay` it opens out of the centre again
+        function build(replay) {
+            N = people.filter(n => n.w >= minW).sort((a, b) => a.w - b.w);
+            layout();
+            render();
+            if (!still && (replay || !opened)) {
+                close();
+                if (onScreen) open(); else opened = false;
+            }
+            draw(clock);
+            run();
+        }
+
+        const segBtns = $$('.seg button', fig);
+        segBtns.forEach(b => b.addEventListener('click', () => {
+            if (+b.dataset.min === minW) return;
+            minW = +b.dataset.min;
+            segBtns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+            build(true);
+        }));
+        let rT = 0;
+        window.addEventListener('resize', () => {
+            clearTimeout(rT);
+            rT = setTimeout(() => { const was = narrow; dims(); if (was !== narrow) build(false); }, 200);
+        });
         const cap = $('#netCount');
-        if (cap) cap.textContent = `${nodes.size - 1} co-authors · ${cards.length} works`;
+        if (cap) cap.textContent = `${people.length} co-authors · ${cards.length} works`;
+
         dims();
-        draw();
+        // wait for the fonts, so that the names are measured right
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+            build(false);
+            new IntersectionObserver(entries => {
+                onScreen = entries[entries.length - 1].isIntersecting;
+                if (onScreen) { if (!opened) open(); run(); }
+            }, { threshold: .08 }).observe(svg);
+        });
     }
 
     /* ── Conference map (outreach) ──────────────────────────────
