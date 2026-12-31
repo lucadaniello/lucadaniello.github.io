@@ -925,7 +925,7 @@ figcaption, .caption {
 .pkg:nth-of-type(even) { background: var(--paper-2); border-top: 0; }
 .pkg-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .pkg-side { position: sticky; top: calc(var(--head-h) + 28px); }
-.pkg-logo { width: 112px; height: 112px; border-radius: 22px; background: #fff; border: 1px solid var(--rule); display: grid; place-items: center; overflow: hidden; margin-bottom: 22px; }
+.pkg-logo { width: 112px; height: 112px; border-radius: 22px; background: #fff; border: 1px solid var(--rule); display: grid; grid-template: 100% / 100%; place-items: center; overflow: hidden; margin-bottom: 22px; }
 .pkg-logo img { width: 100%; height: 100%; object-fit: contain; }
 .pkg-logo.pad img { width: 76%; height: 76%; }
 .pkg-name { font-family: var(--f-mono); font-size: 2.2rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
